@@ -2,7 +2,8 @@
 
 > **Hệ thống Chuẩn hóa Dữ liệu Vận hành Điện gió, Dashboard KPI Quản trị & Kiểm chứng AI Có trách nhiệm**  
 > Thiết kế chuyên biệt cho **Ban Tái cơ cấu và Chuyển đổi AI — Công ty Cổ phần Đầu tư EMI (`https://emi.com.vn`)**  
-> Vị trí mục tiêu: **TRANS-06 — Thực tập sinh Chuyển đổi số và AI (*Business Transformation & AI Intern*)**
+> Vị trí mục tiêu: **TRANS-06 — Thực tập sinh Chuyển đổi số và AI (*Business Transformation & AI Intern*)**  
+> **Live Web Dashboard (GitHub Pages):** https://anhtt2801work-wq.github.io/emi/
 
 ---
 
