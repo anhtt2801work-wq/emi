@@ -1088,17 +1088,17 @@
           </div>
 
           <div class="asset-hero">
-            <div class="asset-hero-img" onclick="openLightbox('./assets/nhon_hoa_wind_farm.jpg', 'Minh họa cụm điện gió Tây Nguyên (Gia Lai) & TBA 220kV')">
-              <img src="./assets/nhon_hoa_wind_farm.jpg" alt="Minh họa cụm nhà máy điện gió Nhơn Hòa 1 & 2 tại Gia Lai" loading="lazy" />
-              <span class="asset-hero-badge">Chư Pưh, Gia Lai · Ảnh minh họa thực địa</span>
+            <div class="asset-hero-img" id="assetHeroWrap" onclick="openLightbox(document.getElementById('assetHeroImg').src, document.getElementById('assetHeroImg').alt)">
+              <img id="assetHeroImg" src="./assets/real_nhon_hoa_1.jpg" alt="Ảnh thực tế Nhà máy Điện gió Nhơn Hòa 1 (Chư Pưh, Gia Lai — Nguồn: emi.com.vn)" loading="lazy" />
+              <span class="asset-hero-badge" id="assetHeroBadge">Ảnh thực tế Nhơn Hòa 1 · Nguồn: emi.com.vn</span>
             </div>
             <div class="asset-hero-info">
-              <h3>Cụm Nhà máy Điện gió Nhơn Hòa 1 &amp; Nhơn Hòa 2 (Tham chiếu EMI)</h3>
-              <p>Hiệu chuẩn theo thông số công khai trên <strong>emi.com.vn</strong> (~332.000 MWh/năm, giảm ~256.000 tấn CO2/năm). Bấm vào hình để phóng to; dùng Filter Chips phía trên để lọc theo từng nhà máy hoặc quý.</p>
+              <h3 id="assetHeroTitle">Cụm Nhà máy Điện gió Nhơn Hòa 1 &amp; Nhơn Hòa 2 (EMI — Gia Lai)</h3>
+              <p>Ảnh thực tế công trình từ <strong>emi.com.vn</strong>; số liệu vận hành bên dưới là dữ liệu giả lập hiệu chuẩn theo mốc công khai (~332.000 MWh/năm, ~256.000 tấn CO2). Bấm vào ảnh để phóng to hoặc chọn Filter Chip để đổi nhà máy.</p>
               <div class="asset-specs">
                 <span class="asset-spec-pill"><span class="ms" style="font-size:15px;color:var(--accent);">bolt</span>100 MW (50 MW × 2)</span>
                 <span class="asset-spec-pill"><span class="ms" style="font-size:15px;color:var(--accent);">wind_power</span>24 × Vestas V150-4.2MW</span>
-                <span class="asset-spec-pill"><span class="ms" style="font-size:15px;color:var(--accent);">electrical_services</span>TBA 33/220kV (1×63MVA)</span>
+                <span class="asset-spec-pill"><span class="ms" style="font-size:15px;color:var(--accent);">electrical_services</span>TBA 33/220kV (Đấu nối Pleiku 2 – Krông Buk)</span>
                 <span class="asset-spec-pill"><span class="ms" style="font-size:15px;color:var(--accent);">event</span>COD: 10/2021 (FIT 8,5 US¢)</span>
               </div>
             </div>
@@ -1670,6 +1670,27 @@
     }
 
     function renderOverview() {
+      const heroImg = document.getElementById('assetHeroImg');
+      const heroBadge = document.getElementById('assetHeroBadge');
+      const heroTitle = document.getElementById('assetHeroTitle');
+      if (heroImg) {
+        if (selectedFarm === 'NH2') {
+          heroImg.src = './assets/real_nhon_hoa_2.jpg';
+          heroImg.alt = 'Ảnh thực tế Nhà máy Điện gió Nhơn Hòa 2 & TBA 220kV (Gia Lai — Nguồn: emi.com.vn)';
+          heroBadge.textContent = 'Ảnh thực tế Nhơn Hòa 2 · Nguồn: emi.com.vn';
+          heroTitle.textContent = 'Nhà máy Điện gió Nhơn Hòa 2 (50 MW · 12 × Vestas V150 — Gia Lai)';
+        } else if (selectedFarm === 'NH1') {
+          heroImg.src = './assets/real_nhon_hoa_1.jpg';
+          heroImg.alt = 'Ảnh thực tế Nhà máy Điện gió Nhơn Hòa 1 (Ia Phang, Chư Pưh, Gia Lai — Nguồn: emi.com.vn)';
+          heroBadge.textContent = 'Ảnh thực tế Nhơn Hòa 1 · Nguồn: emi.com.vn';
+          heroTitle.textContent = 'Nhà máy Điện gió Nhơn Hòa 1 (50 MW · 12 × Vestas V150 — Gia Lai)';
+        } else {
+          heroImg.src = './assets/real_nhon_hoa_1.jpg';
+          heroImg.alt = 'Ảnh thực tế Cụm Điện gió Nhơn Hòa 1 & 2 (Chư Pưh, Gia Lai — Nguồn: emi.com.vn)';
+          heroBadge.textContent = 'Ảnh thực tế Nhơn Hòa 1 & 2 · Nguồn: emi.com.vn';
+          heroTitle.textContent = 'Cụm Nhà máy Điện gió Nhơn Hòa 1 & Nhơn Hòa 2 (EMI — Gia Lai)';
+        }
+      }
       const c = getChartColors();
       const filteredMonthly = DATA.monthly.filter(m =>
         (selectedFarm === 'ALL' || m.farm_id === selectedFarm) &&
@@ -1971,6 +1992,13 @@
               </table>
             </div>
             <h5><span class="ms" style="font-size:18px;color:var(--accent);">bolt</span>3. Luật Điện lực 61/2024, Điều chỉnh QHĐ VIII &amp; Bài toán Nghẽn lưới Tây Nguyên</h5>
+            <figure class="visual-figure">
+              <img src="./assets/real_nhon_hoa_2.jpg" alt="Ảnh thực tế Nhà máy Điện gió Nhơn Hòa 2 và Trạm biến áp 220kV phía xa (Chư Pưh, Gia Lai — Nguồn: emi.com.vn)" loading="lazy" onclick="openLightbox(this.src, this.alt)" />
+              <figcaption>
+                <span><strong>Ảnh thực tế Nhơn Hòa 2 &amp; TBA 220kV Nhơn Hòa (phía phải, nguồn: emi.com.vn):</strong> Đấu nối vào đường dây 220kV TBA 500kV Pleiku 2 – TBA 220kV Krông Buk của lưới truyền tải quốc gia.</span>
+                <span class="mono">Bấm để phóng to</span>
+              </figcaption>
+            </figure>
             <p><strong>Luật Điện lực 61/2024/QH15</strong> (hiệu lực 01/02/2025) và <strong>QĐ 768/QĐ-TTg</strong> (15/04/2025 phê duyệt Điều chỉnh Quy hoạch điện VIII) đẩy mạnh phát triển điện gió, hệ thống lưu trữ <strong>BESS</strong> và nâng cấp lưới 220kV–500kV Tây Nguyên.</p>
             <div class="lesson-callout"><strong>Vì sao Gia Lai bị cắt giảm mạnh vào T11–T02?</strong> Phụ tải tiêu thụ tại chỗ ở Tây Nguyên thấp trong khi gió mùa Đông Bắc làm toàn bộ các nhà máy gió trong vùng đồng loạt phát gần 100% công suất → quá tải cục bộ lưới 220kV, buộc NSMO ra lệnh cắt giảm để giữ an toàn hệ thống.</div>
           `,

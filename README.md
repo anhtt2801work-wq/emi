@@ -5,7 +5,8 @@
 > Vị trí mục tiêu: **TRANS-06 — Thực tập sinh Chuyển đổi số và AI (*Business Transformation & AI Intern*)**  
 > **Live Web Dashboard (GitHub Pages):** https://anhtt2801work-wq.github.io/emi/
 
-![Minh họa cụm nhà máy điện gió Tây Nguyên (Gia Lai) & TBA 220kV](docs/assets/nhon_hoa_wind_farm.jpg)
+![Ảnh thực tế Nhà máy Điện gió Nhơn Hòa 1 — Chư Pưh, Gia Lai (Nguồn: emi.com.vn)](docs/assets/real_nhon_hoa_1.jpg)
+*Ảnh thực tế Nhà máy Điện gió Nhơn Hòa 1 tại Chư Pưh, Gia Lai — Nguồn: [`emi.com.vn`](https://emi.com.vn/vi/nhon-hoa-1/)*
 
 ---
 
