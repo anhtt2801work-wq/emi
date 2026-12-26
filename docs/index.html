@@ -653,6 +653,149 @@
     .flow-step h4 { font-size: 0.86rem; color: var(--text); margin: 4px 0; }
     .flow-step p { font-size: 0.77rem; color: var(--text-secondary); }
 
+    /* Interactive Lesson Modules & Reader */
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .module-card {
+      text-align: left;
+      font-family: inherit;
+      background: var(--surface-variant);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .module-card:hover {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+      transform: translateY(-1px);
+    }
+    .module-card.active {
+      background: var(--primary-container);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.18);
+    }
+    .module-card .mod-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .module-card .mod-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+    .module-card h4 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 4px;
+    }
+    .module-card p {
+      font-size: 0.77rem;
+      color: var(--text-secondary);
+    }
+    .module-card .mod-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+    .lesson-reader {
+      background: var(--surface-variant);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+    .lesson-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .lesson-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .lesson-subtitle {
+      font-size: 0.81rem;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+    .lesson-body h5 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 16px 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .lesson-body h5:first-child { margin-top: 0; }
+    .lesson-body p {
+      font-size: 0.84rem;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .lesson-body ul {
+      padding-left: 18px;
+      margin-bottom: 10px;
+      font-size: 0.83rem;
+      color: var(--text);
+    }
+    .lesson-body li { margin-bottom: 5px; }
+    .lesson-callout {
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 13px;
+      font-size: 0.82rem;
+      margin: 10px 0 12px;
+    }
+    .lesson-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .m3-btn-outline {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: var(--surface); color: var(--text); border: 1px solid var(--border-strong);
+      border-radius: 999px; padding: 6px 13px; font-family: inherit; font-size: 0.79rem;
+      font-weight: 600; cursor: pointer;
+    }
+    .m3-btn-outline:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .m3-btn-outline:disabled { opacity: 0.45; cursor: not-allowed; }
+
     .quiz-score-bar {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
       background: var(--primary-container); color: var(--on-primary-container);
@@ -1012,16 +1155,46 @@
           <div class="card">
             <div class="card-header">
               <div>
-                <div class="card-title"><span class="ms" style="color:var(--accent);">route</span>Lộ trình Tự học 30 Ngày (Khớp Mục 6 JD TRANS-06)</div>
-                <div class="card-desc">Bám sát kỳ vọng 30 ngày đầu của Ban Tái cơ cấu &amp; Chuyển đổi AI — EMI (4 giáo trình đầy đủ trong <span class="mono">docs/learning/</span>)</div>
+                <div class="card-title"><span class="ms" style="color:var(--accent);">route</span>Giáo trình Chuyên môn &amp; Lộ trình Tự học 30 Ngày (Bấm vào từng Module để đọc đầy đủ)</div>
+                <div class="card-desc">Bám sát Mục 1 &amp; Mục 6 JD TRANS-06 — nội dung tổng hợp đầy đủ từ nguồn uy tín (Vestas, IEC 61400-26-1, IRENA/NREL, NIST AI RMF, NSMO, Pháp lý 2024–2026)</div>
               </div>
+              <span class="pill ok" id="lessonProgressBadge">Đã học: 0 / 4 Module</span>
             </div>
-            <div class="flow-steps">
-              <div class="flow-step"><div class="step-idx">Tuần 1 · Module 1</div><h4>Kinh doanh &amp; Kỹ thuật Điện gió</h4><p>Chuỗi giá trị IPP, Vestas V150-4.2MW, Power Curve, CF, IEC 61400-26 (TBA vs PBA) và P50/P90.</p></div>
-              <div class="flow-step"><div class="step-idx">Tuần 2 · Module 2</div><h4>Thị trường Điện &amp; Pháp lý VN</h4><p>EVN / NSMO (A0 cũ) / EPTC; QĐ 39/2018 FIT, Luật Điện lực 61/2024, QHĐ VIII điều chỉnh &amp; DPPA.</p></div>
-              <div class="flow-step"><div class="step-idx">Tuần 3 · Module 3</div><h4>Data Quality, SOP &amp; SQL/Excel</h4><p>6 chiều Data Quality, lưu đồ As-Is/To-Be, chạy pipeline kiểm toán 186 lỗi và đối chiếu SQL.</p></div>
-              <div class="flow-step"><div class="step-idx">Tuần 4 · Module 4</div><h4>Responsible AI &amp; Bảo mật OT</h4><p>NIST AI RMF 1.0 (Govern-Map-Measure-Manage), bảo mật SCADA (NIST SP 800-82) &amp; đạt ≥ 90% Mini Quiz.</p></div>
+            <div class="module-grid" id="moduleGrid">
+              <button type="button" class="module-card active" data-mod="0">
+                <div>
+                  <div class="mod-top"><span class="mod-tag">Tuần 1 · Module 1</span><span class="ms" id="mod-check-0" style="font-size:17px;color:var(--text-muted);">radio_button_unchecked</span></div>
+                  <h4>Kinh doanh &amp; Kỹ thuật Điện gió</h4>
+                  <p>Chuỗi giá trị IPP, Vestas V150-4.2MW, Power Curve, CF, IEC 61400-26 (TBA vs PBA) &amp; P50/P90.</p>
+                </div>
+                <span class="mod-cta">Đọc giáo trình <span class="ms" style="font-size:15px;">arrow_forward</span></span>
+              </button>
+              <button type="button" class="module-card" data-mod="1">
+                <div>
+                  <div class="mod-top"><span class="mod-tag">Tuần 2 · Module 2</span><span class="ms" id="mod-check-1" style="font-size:17px;color:var(--text-muted);">radio_button_unchecked</span></div>
+                  <h4>Thị trường Điện &amp; Pháp lý VN</h4>
+                  <p>EVN / NSMO (A0 cũ) / EPTC; QĐ 39/2018 FIT, Luật Điện lực 61/2024, QĐ 768 QHĐ VIII &amp; DPPA.</p>
+                </div>
+                <span class="mod-cta">Đọc giáo trình <span class="ms" style="font-size:15px;">arrow_forward</span></span>
+              </button>
+              <button type="button" class="module-card" data-mod="2">
+                <div>
+                  <div class="mod-top"><span class="mod-tag">Tuần 3 · Module 3</span><span class="ms" id="mod-check-2" style="font-size:17px;color:var(--text-muted);">radio_button_unchecked</span></div>
+                  <h4>BA, Data Quality &amp; Responsible AI</h4>
+                  <p>6 chiều Data Quality, SOP/BPMN, NIST AI RMF 1.0 (Govern–Manage) &amp; bảo mật OT/SCADA.</p>
+                </div>
+                <span class="mod-cta">Đọc giáo trình <span class="ms" style="font-size:15px;">arrow_forward</span></span>
+              </button>
+              <button type="button" class="module-card" data-mod="3">
+                <div>
+                  <div class="mod-top"><span class="mod-tag">Tuần 4 · Module 4</span><span class="ms" id="mod-check-3" style="font-size:17px;color:var(--text-muted);">radio_button_unchecked</span></div>
+                  <h4>Kế hoạch 30 Ngày &amp; Tips Phỏng vấn</h4>
+                  <p>Lộ trình 4 tuần khớp Mục 6 JD, checklist đầu ra từng tuần và bộ câu trả lời ghi điểm tại EMI.</p>
+                </div>
+                <span class="mod-cta">Đọc giáo trình <span class="ms" style="font-size:15px;">arrow_forward</span></span>
+              </button>
             </div>
+            <div class="lesson-reader" id="lessonReader"></div>
           </div>
 
           <div class="card">
@@ -1585,6 +1758,184 @@
     }
 
     function renderLearningTab() {
+      const LESSONS = [
+        {
+          title: 'Module 1: Mô hình Kinh doanh, Kỹ thuật & KPI Điện gió',
+          subtitle: 'Tuần 1 · Nguồn đối chiếu: EMI (emi.com.vn), Vestas V150 LCA, IEC 61400-26-1:2019, IRENA & NREL',
+          html: `
+            <h5><span class="ms" style="font-size:18px;color:var(--accent);">factory</span>1. Chuỗi giá trị Chủ đầu tư Điện gió (IPP) &amp; Cấu trúc Tài chính</h5>
+            <p>Công ty Cổ phần Đầu tư EMI vận hành theo mô hình <strong>IPP (Independent Power Producer)</strong> với cụm <strong>Nhơn Hòa 1 (50 MW)</strong> &amp; <strong>Nhơn Hòa 2 (50 MW)</strong> tại Chư Pưh, Gia Lai. Một dự án đi qua 4 giai đoạn: <em>Phát triển &amp; đo gió (2–4 năm) → Xây dựng EPC &amp; đóng điện COD (1–2 năm) → Vận hành O&amp;M (20–25 năm) → Tối ưu &amp; Chuyển đổi số/AI</em>.</p>
+            <div class="lesson-callout"><strong>Đặc thù tài chính cốt lõi:</strong> CAPEX chiếm <strong>75–85%</strong> tổng chi phí vòng đời (đầu tư ban đầu cho tua-bin, móng trụ, TBA 220kV), còn OPEX hàng năm thấp vì gió miễn phí. Do đó, mọi <strong>1% sản lượng bị mất</strong> (do dừng máy hoặc cắt giảm lưới) đều đánh thẳng vào lợi nhuận ròng và dòng tiền trả nợ ngân hàng (DSCR).</div>
+            <h5><span class="ms" style="font-size:18px;color:var(--accent);">wind_power</span>2. Kỹ thuật Cốt lõi (Gắn với 24 Tua-bin Vestas V150-4.2MW tại EMI)</h5>
+            <div class="table-wrap" style="margin-bottom:12px;">
+              <table>
+                <thead><tr><th>Khái niệm / Thiết bị</th><th>Nguyên lý cốt lõi</th><th>Ý nghĩa cho BA &amp; Kiểm toán Dữ liệu</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Vestas V150-4.2MW</strong></td><td>Đường kính rotor 150 m (diện tích quét ~17.671 m²), tối ưu vùng gió thấp–trung bình.</td><td>Trần sản lượng vật lý: 4,2 MW × 24h = <strong>100,8 MWh/ngày</strong> → quy tắc vàng bắt lỗi nhập nhầm kWh vào cột MWh.</td></tr>
+                  <tr><td><strong>Power Curve (Đường cong công suất)</strong></td><td>Cut-in (~3 m/s bắt đầu quay), Rated (~11–12,5 m/s đạt max), Cut-out (~25 m/s tự dừng tránh bão). Công suất tỷ lệ lập phương tốc độ gió (<strong>P ∝ v³</strong>).</td><td>Gió tăng 10% → năng lượng gió tăng ~33%. Giải thích vì sao Q4–Q1 sản lượng gấp 2,5–3 lần Q2.</td></tr>
+                  <tr><td><strong>Pitch &amp; Yaw System</strong></td><td>Pitch xoay góc cánh đón gió/hãm bão; Yaw xoay đầu tua-bin hướng vuông góc luồng gió.</td><td>Lỗi Pitch/Gearbox là nguyên nhân phổ biến gây giảm Availability (như case NH2-T09 &amp; NH1-T07).</td></tr>
+                  <tr><td><strong>Wake Effect (Hiệu ứng dòng xoáy)</strong></td><td>Tua-bin đứng trước làm chậm và nhiễu động luồng gió tới tua-bin đứng sau.</td><td>Gây hao hụt ~5–10% sản lượng cụm so với tính từng tua-bin độc lập.</td></tr>
+                  <tr><td><strong>TBA 33/220kV &amp; SCADA</strong></td><td>Nâng áp từ 33kV lên 220kV để hòa lưới quốc gia; SCADA giám sát 10 phút/lần.</td><td>SCADA là hệ thống OT trọng yếu — thực tập sinh tuyệt đối không truy cập trực tiếp.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h5><span class="ms" style="font-size:18px;color:var(--accent);">analytics</span>3. Bộ 5 KPI Quản trị Chuẩn Quốc tế</h5>
+            <ul>
+              <li><strong>Capacity Factor (CF%):</strong> <span class="mono">SUM(Net MWh) / SUM(Rated MW × Hours)</span>. Luôn tính bằng tổng trọng số (không lấy trung bình cộng). Mức tốt tại Việt Nam: 32–42%.</li>
+              <li><strong>Availability (IEC 61400-26-1:2019):</strong> Phân biệt <strong>TBA</strong> (theo thời gian, mục tiêu ≥ 97%) và <strong>PBA</strong> (theo sản lượng — phản ánh đúng thiệt hại tiền khi dừng máy mùa gió mạnh).</li>
+              <li><strong>P50 vs. P90 Energy Yield (IRENA/NREL):</strong> <strong>P50</strong> là sản lượng trung vị (50% xác suất đạt/vượt — chủ đầu tư dùng tính IRR); <strong>P90</strong> thận trọng hơn (90% xác suất — ngân hàng dùng thẩm định khả năng trả nợ DSCR).</li>
+              <li><strong>Grid Curtailment:</strong> Sản lượng tua-bin có thể phát nhưng bị NSMO yêu cầu cắt giảm do quá tải lưới 220kV/500kV.</li>
+              <li><strong>LCOE (Levelized Cost of Energy):</strong> Chi phí sản xuất điện quy dẫn (CAPEX + OPEX chiết khấu / tổng sản lượng vòng đời).</li>
+            </ul>
+          `,
+        },
+        {
+          title: 'Module 2: Thị trường Điện & Khung Pháp lý Điện gió Việt Nam (2024–2026)',
+          subtitle: 'Tuần 2 · Nguồn đối chiếu: Chính phủ (Chinhphu.vn), Luật Điện lực 61/2024, QĐ 39/2018, QĐ 768/QĐ-TTg, NĐ 57/2025 & 243/2026',
+          html: `
+            <h5><span class="ms" style="font-size:18px;color:var(--accent);">hub</span>1. Bản đồ Các bên Tham gia &amp; Mốc chuyển đổi từ A0 sang NSMO</h5>
+            <ul>
+              <li><strong>Bộ Công Thương (MOIT):</strong> Cơ quan quản lý nhà nước, ban hành khung giá điện và quy hoạch.</li>
+              <li><strong>NSMO (Công ty TNHH MTV Vận hành HTĐ &amp; Thị trường điện QG):</strong> Tách Trung tâm Điều độ HTĐ Quốc gia (<strong>A0</strong>) khỏi EVN về trực thuộc Bộ Công Thương từ tháng <strong>08/2024</strong> (theo QĐ 752/QĐ-TTg, QĐ 753/QĐ-TTg, QĐ 353/QĐ-UBQLV) để đảm bảo minh bạch điều độ và thị trường điện.</li>
+              <li><strong>EVN / EPTC &amp; EVNNPT:</strong> EPTC là đơn vị mua buôn điện ký PPA với nhà máy; EVNNPT vận hành lưới truyền tải 220kV–500kV.</li>
+            </ul>
+            <h5><span class="ms" style="font-size:18px;color:var(--accent);">gavel</span>2. So sánh 3 Cơ chế Giá Điện gió tại Việt Nam</h5>
+            <div class="table-wrap" style="margin-bottom:12px;">
+              <table>
+                <thead><tr><th>Cơ chế</th><th>Văn bản pháp lý</th><th>Đối tượng &amp; Quy định chính</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>1. Giá ưu đãi FIT</strong></td><td>QĐ 39/2018/QĐ-TTg</td><td>Điện gió trên bờ <strong>COD trước 01/11/2021</strong> (bao gồm <strong>Nhơn Hòa 1</strong>, COD 14–22/10/2021) hưởng <strong>8,5 US cents/kWh</strong> trong 20 năm.</td></tr>
+                  <tr><td><strong>2. Giá chuyển tiếp</strong></td><td>QĐ 21/QĐ-BCT (2023) &amp; khung giá MOIT</td><td>Dự án lỡ hạn COD 01/11/2021; áp trần bằng VNĐ (trần điện gió trên bờ 2023: <strong>1.587,12 VNĐ/kWh</strong>), đàm phán trực tiếp với EVN.</td></tr>
+                  <tr><td><strong>3. Mua bán điện trực tiếp (DPPA)</strong></td><td>NĐ 57/2025/NĐ-CP (thay thế NĐ 80/2024) &amp; NĐ 243/2026/NĐ-CP</td><td>2 mô hình: <strong>Đường dây riêng</strong> (đã gỡ trần giá theo NQ 253/2025 &amp; NĐ 243/2026) và <strong>Lưới quốc gia</strong> (điện gió ≥ 10 MW, khách hàng ≥ 200.000 kWh/tháng, mở rộng đơn vị bán lẻ KCN/KCX; ký Hợp đồng kỳ hạn chênh lệch CfD).</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h5><span class="ms" style="font-size:18px;color:var(--accent);">bolt</span>3. Luật Điện lực 61/2024, Điều chỉnh QHĐ VIII &amp; Bài toán Nghẽn lưới Tây Nguyên</h5>
+            <p><strong>Luật Điện lực 61/2024/QH15</strong> (hiệu lực 01/02/2025) và <strong>QĐ 768/QĐ-TTg</strong> (15/04/2025 phê duyệt Điều chỉnh Quy hoạch điện VIII) đẩy mạnh phát triển điện gió, hệ thống lưu trữ <strong>BESS</strong> và nâng cấp lưới 220kV–500kV Tây Nguyên.</p>
+            <div class="lesson-callout"><strong>Vì sao Gia Lai bị cắt giảm mạnh vào T11–T02?</strong> Phụ tải tiêu thụ tại chỗ ở Tây Nguyên thấp trong khi gió mùa Đông Bắc làm toàn bộ các nhà máy gió trong vùng đồng loạt phát gần 100% công suất → quá tải cục bộ lưới 220kV, buộc NSMO ra lệnh cắt giảm để giữ an toàn hệ thống.</div>
+          `,
+        },
+        {
+          title: 'Module 3: Chuyển đổi số, Business Analysis & Responsible AI',
+          subtitle: 'Tuần 3 · Nguồn đối chiếu: NIST AI RMF 1.0 (NIST AI 100-1), NIST SP 800-82 Rev. 3, DAMA-DMBOK & BABOK',
+          html: `
+            <h5><span class="ms" style="font-size:18px;color:var(--accent);">shield</span>1. Khung Quản trị Rủi ro AI — NIST AI RMF 1.0</h5>
+            <div class="table-wrap" style="margin-bottom:12px;">
+              <table>
+                <thead><tr><th>Trụ cột</th><th>Câu hỏi cốt lõi</th><th>Áp dụng thực tế ở vị trí TRANS-06</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>1. GOVERN</strong> (Quản trị)</td><td>Ai được dùng AI trên dữ liệu nào?</td><td>Chỉ thử nghiệm AI trên dữ liệu giả lập/được cấp quyền; không đưa dữ liệu mật lên AI công khai.</td></tr>
+                  <tr><td><strong>2. MAP</strong> (Lập bản đồ)</td><td>Tác vụ nào rủi ro cao/thấp?</td><td>Dùng AI để soạn nháp SOP, gợi ý SQL/Excel; <strong>không</strong> giao AI tự tính KPI tài chính mà thiếu kiểm chứng.</td></tr>
+                  <tr><td><strong>3. MEASURE</strong> (Đo lường)</td><td>Làm sao bắt lỗi ảo giác AI?</td><td>Chạy kiểm chứng chéo bằng SQL/Python/Excel (như 4 ca <span class="mono">AI-CHK-01..04</span>) và ghi nhật ký lỗi/giới hạn.</td></tr>
+                  <tr><td><strong>4. MANAGE</strong> (Kiểm soát)</td><td>Ngăn lỗi tái diễn thế nào?</td><td>Đưa quy tắc chặn lỗi (Guardrails) vào SOP và trình chuyên viên hướng dẫn phê duyệt.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h5><span class="ms" style="font-size:18px;color:var(--accent);">fact_check</span>2. 6 Chiều Chất lượng Dữ liệu (DAMA-DMBOK) &amp; Chuẩn viết SOP</h5>
+            <ul>
+              <li><strong>Completeness</strong> (Đầy đủ — cách ly dòng NULL, không tự bịa số) · <strong>Uniqueness</strong> (Không trùng khóa ngày + tua-bin) · <strong>Validity</strong> (Đúng định dạng ISO &amp; giới hạn vật lý).</li>
+              <li><strong>Accuracy</strong> (Đúng đơn vị MWh, không nhầm kWh) · <strong>Consistency</strong> (Cân bằng năng lượng Net + Curtailment ≤ Gross) · <strong>Timeliness</strong> (Đúng hạn báo cáo).</li>
+              <li><strong>Chuẩn viết tài liệu BA/SOP:</strong> Luôn vẽ rõ luồng <strong>As-Is</strong> (thủ công, dễ lỗi) → <strong>To-Be</strong> (tự động kiểm định + Audit Log), có bảng phân quyền <strong>RACI</strong>, và mọi tra cứu phải ghi đủ <em>Nguồn + Ngày tra cứu + Giả định</em>.</li>
+            </ul>
+            <h5><span class="ms" style="font-size:18px;color:var(--accent);">security</span>3. Bảo mật OT/SCADA theo NIST SP 800-82 Rev. 3</h5>
+            <div class="lesson-callout"><strong>Tại sao JD cấm Thực tập sinh truy cập SCADA?</strong> Mạng văn phòng (<strong>IT</strong>) ưu tiên <em>C-I-A</em> (Bảo mật → Toàn vẹn → Sẵn sàng), còn hệ thống điều khiển nhà máy điện (<strong>OT/SCADA</strong>) ưu tiên ngược lại <strong>A-I-C</strong> (An toàn con người &amp; Sẵn sàng vận hành là số 1). Một thao tác sai hoặc mã độc trên SCADA có thể làm dừng tua-bin hoặc mất an toàn lưới 220kV. Do đó phải phân vùng mạng IT/OT và áp dụng đặc quyền tối thiểu.</div>
+          `,
+        },
+        {
+          title: 'Module 4: Lộ trình Tự học 30 Ngày & Chiến lược Phỏng vấn TRANS-06',
+          subtitle: 'Tuần 4 · Khớp trực tiếp Mục 5 (KPI) & Mục 6 (Kết quả kỳ vọng 30–60–90 ngày) trong JD EMI',
+          html: `
+            <h5><span class="ms" style="font-size:18px;color:var(--accent);">event_available</span>1. Kế hoạch Hành động 4 Tuần (30 Ngày Đầu)</h5>
+            <div class="table-wrap" style="margin-bottom:12px;">
+              <table>
+                <thead><tr><th>Tuần</th><th>Mục tiêu học tập</th><th>Đầu ra chứng minh năng lực (Milestone)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Tuần 1</strong></td><td>Nắm mô hình kinh doanh điện gió &amp; tài sản EMI</td><td>Trình bày mạch lạc trong 3 phút cách cụm Nhơn Hòa 1 &amp; 2 (100 MW) tạo doanh thu và 3 rủi ro lớn nhất.</td></tr>
+                  <tr><td><strong>Tuần 2</strong></td><td>Nắm pháp lý &amp; thị trường điện VN (2024–2026)</td><td>Lập bảng so sánh FIT vs. Chuyển tiếp vs. DPPA (NĐ 57/2025 &amp; 243/2026), phân biệt rõ vai trò EVN và NSMO.</td></tr>
+                  <tr><td><strong>Tuần 3</strong></td><td>Thực hành làm sạch dữ liệu Excel/Python/SQL</td><td>Tự chạy <span class="mono">etl_audit_pipeline.py</span>, hiểu 5 truy vấn <span class="mono">kpi_queries.sql</span> và giải thích 7 quy tắc Data Audit Log.</td></tr>
+                  <tr><td><strong>Tuần 4</strong></td><td>Responsible AI, Bảo mật OT &amp; Thuyết trình</td><td>Đạt ≥ 9/10 ở Mini Quiz bên dưới và luyện demo Portfolio EMI WindOps trong 8–10 phút.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h5><span class="ms" style="font-size:18px;color:var(--accent);">record_voice_over</span>2. 3 Điểm Nhấn Ghi điểm Tuyệt đối Khi Phỏng vấn tại EMI</h5>
+            <ul>
+              <li><strong>Tư duy "Quarantine, Don't Fabricate":</strong> Khi được hỏi về xử lý ô trống/lỗi dữ liệu, nhấn mạnh rằng bạn <em>không bao giờ tự ý điền số giả</em> mà cách ly vào Audit Log để báo cáo chuyên viên đối chiếu đồng hồ đo đếm — khớp 100% KPI Bảo mật &amp; Chất lượng của JD.</li>
+              <li><strong>Dùng AI thông minh nhưng kiểm chứng xác định:</strong> Kể lại ví dụ cụ thể từ <span class="mono">AI-CHK-01..04</span>: AI tăng tốc soạn báo cáo/code rất tốt, nhưng từng tính nhầm CF không trọng số và nhầm cơ chế giá chuyển tiếp cho Nhơn Hòa 1 (COD 10/2021) — và bạn đã bắt lỗi bằng SQL + nguồn chính thống.</li>
+              <li><strong>Cập nhật thực tế ngành điện Việt Nam:</strong> Chủ động gọi đúng tên <strong>NSMO</strong> (tách từ A0 tháng 08/2024) và nắm khung <strong>DPPA NĐ 57/2025 &amp; 243/2026</strong>, <strong>Điều chỉnh QHĐ VIII QĐ 768/QĐ-TTg</strong> — cho thấy sự chủ động học hỏi vượt trội so với ứng viên sinh viên thông thường.</li>
+            </ul>
+          `,
+        },
+      ];
+
+      let currentMod = 0;
+      const completedMods = new Set();
+
+      const updateModProgress = () => {
+        document.getElementById('lessonProgressBadge').textContent = `Đã học: ${completedMods.size} / ${LESSONS.length} Module`;
+        LESSONS.forEach((_, idx) => {
+          const ic = document.getElementById(`mod-check-${idx}`);
+          if (!ic) return;
+          if (completedMods.has(idx)) {
+            ic.textContent = 'check_circle';
+            ic.style.color = 'var(--ok)';
+            ic.classList.add('filled');
+          } else {
+            ic.textContent = 'radio_button_unchecked';
+            ic.style.color = 'var(--text-muted)';
+            ic.classList.remove('filled');
+          }
+        });
+      };
+
+      const renderLesson = (idx) => {
+        currentMod = idx;
+        document.querySelectorAll('#moduleGrid .module-card').forEach(btn => {
+          btn.classList.toggle('active', Number(btn.dataset.mod) === idx);
+        });
+        const l = LESSONS[idx];
+        const isDone = completedMods.has(idx);
+        document.getElementById('lessonReader').innerHTML = `
+          <div class="lesson-header">
+            <div>
+              <div class="lesson-title">${l.title}</div>
+              <div class="lesson-subtitle">${l.subtitle}</div>
+            </div>
+            <button type="button" class="${isDone ? 'm3-btn-outline' : 'm3-btn'}" id="toggleModDoneBtn">
+              <span class="ms" style="font-size:16px;">${isDone ? 'check_circle' : 'task_alt'}</span>
+              ${isDone ? 'Đã hoàn thành' : 'Đánh dấu đã học'}
+            </button>
+          </div>
+          <div class="lesson-body">${l.html}</div>
+          <div class="lesson-footer">
+            <button type="button" class="m3-btn-outline" id="prevModBtn" ${idx === 0 ? 'disabled' : ''}>
+              <span class="ms" style="font-size:16px;">arrow_back</span>Module trước
+            </button>
+            <span style="font-size:0.78rem;color:var(--text-muted);">Module ${idx + 1} / ${LESSONS.length}</span>
+            <button type="button" class="m3-btn-outline" id="nextModBtn" ${idx === LESSONS.length - 1 ? 'disabled' : ''}>
+              Module tiếp theo<span class="ms" style="font-size:16px;">arrow_forward</span>
+            </button>
+          </div>
+        `;
+        document.getElementById('toggleModDoneBtn').addEventListener('click', () => {
+          if (completedMods.has(idx)) completedMods.delete(idx);
+          else completedMods.add(idx);
+          updateModProgress();
+          renderLesson(idx);
+          showToast(completedMods.has(idx) ? `Đã hoàn thành Module ${idx + 1}!` : `Đã bỏ đánh dấu Module ${idx + 1}`);
+        });
+        document.getElementById('prevModBtn').addEventListener('click', () => { if (idx > 0) renderLesson(idx - 1); });
+        document.getElementById('nextModBtn').addEventListener('click', () => { if (idx < LESSONS.length - 1) renderLesson(idx + 1); });
+      };
+
+      document.querySelectorAll('#moduleGrid .module-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          renderLesson(Number(btn.dataset.mod));
+          document.getElementById('lessonReader').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+      updateModProgress();
+      renderLesson(0);
+
       const searchInp = document.getElementById('glossarySearch');
       const drawGlossary = () => {
         const q = searchInp.value.trim().toLowerCase();
