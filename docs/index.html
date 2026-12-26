@@ -796,6 +796,124 @@
     .m3-btn-outline:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
     .m3-btn-outline:disabled { opacity: 0.45; cursor: not-allowed; }
 
+    /* Real-World Visual Figures & Lightbox */
+    .asset-hero {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-1);
+    }
+    .asset-hero-img {
+      position: relative;
+      min-height: 175px;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+    .asset-hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .asset-hero-img:hover img { transform: scale(1.03); }
+    .asset-hero-badge {
+      position: absolute;
+      bottom: 8px; left: 8px;
+      background: rgba(7, 40, 41, 0.84);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+    .asset-hero-info {
+      padding: 15px 18px 15px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+    .asset-hero-info h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .asset-hero-info p {
+      font-size: 0.81rem;
+      color: var(--text-secondary);
+    }
+    .asset-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .asset-spec-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--surface-variant);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .visual-figure {
+      margin: 12px 0 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .visual-figure img {
+      width: 100%;
+      max-height: 430px;
+      object-fit: contain;
+      background: #f5f7f8;
+      display: block;
+      cursor: zoom-in;
+    }
+    .visual-figure figcaption {
+      padding: 8px 12px;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 16, 18, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 400;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 94vw;
+      max-height: 88vh;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    @media (max-width: 780px) {
+      .asset-hero { grid-template-columns: 1fr; }
+      .asset-hero-info { padding: 0 16px 16px; }
+    }
+
     .quiz-score-bar {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
       background: var(--primary-container); color: var(--on-primary-container);
@@ -969,6 +1087,23 @@
             </div>
           </div>
 
+          <div class="asset-hero">
+            <div class="asset-hero-img" onclick="openLightbox('./assets/nhon_hoa_wind_farm.jpg', 'Minh họa cụm điện gió Tây Nguyên (Gia Lai) & TBA 220kV')">
+              <img src="./assets/nhon_hoa_wind_farm.jpg" alt="Minh họa cụm nhà máy điện gió Nhơn Hòa 1 & 2 tại Gia Lai" loading="lazy" />
+              <span class="asset-hero-badge">Chư Pưh, Gia Lai · Ảnh minh họa thực địa</span>
+            </div>
+            <div class="asset-hero-info">
+              <h3>Cụm Nhà máy Điện gió Nhơn Hòa 1 &amp; Nhơn Hòa 2 (Tham chiếu EMI)</h3>
+              <p>Hiệu chuẩn theo thông số công khai trên <strong>emi.com.vn</strong> (~332.000 MWh/năm, giảm ~256.000 tấn CO2/năm). Bấm vào hình để phóng to; dùng Filter Chips phía trên để lọc theo từng nhà máy hoặc quý.</p>
+              <div class="asset-specs">
+                <span class="asset-spec-pill"><span class="ms" style="font-size:15px;color:var(--accent);">bolt</span>100 MW (50 MW × 2)</span>
+                <span class="asset-spec-pill"><span class="ms" style="font-size:15px;color:var(--accent);">wind_power</span>24 × Vestas V150-4.2MW</span>
+                <span class="asset-spec-pill"><span class="ms" style="font-size:15px;color:var(--accent);">electrical_services</span>TBA 33/220kV (1×63MVA)</span>
+                <span class="asset-spec-pill"><span class="ms" style="font-size:15px;color:var(--accent);">event</span>COD: 10/2021 (FIT 8,5 US¢)</span>
+              </div>
+            </div>
+          </div>
+
           <div class="kpi-grid" id="kpiGrid"></div>
 
           <div class="grid-2">
@@ -1127,6 +1262,13 @@
               <div class="flow-step"><div class="step-idx">Bước 4</div><h4>AI Hỗ trợ có Guardrail</h4><p>Dùng AI trên dữ liệu sạch/ẩn danh để soạn nháp báo cáo — luôn đối chiếu lại bằng SQL/Excel.</p></div>
               <div class="flow-step"><div class="step-idx">Bước 5</div><h4>Trình duyệt Nội bộ</h4><p>Xuất Excel công thức + Dashboard trình chuyên viên hướng dẫn &amp; Trưởng ban phê duyệt (không tự công bố).</p></div>
             </div>
+            <figure class="visual-figure" style="margin-top:16px;">
+              <img src="./assets/grid_ot_it_architecture.jpg" alt="Kiến trúc lưới điện 220kV, điều độ NSMO và phân vùng bảo mật OT/SCADA - IT/AI" loading="lazy" onclick="openLightbox(this.src, this.alt)" />
+              <figcaption>
+                <span><strong>Hình minh họa kiến trúc bảo mật OT/IT (NIST SP 800-82 Rev. 3):</strong> Cách ly tuyệt đối vùng SCADA/OT nhà máy điện khỏi vùng phân tích dữ liệu &amp; AI bằng Firewall / Data Diode một chiều.</span>
+                <span class="mono">Bấm để phóng to</span>
+              </figcaption>
+            </figure>
           </div>
 
           <div class="card">
@@ -1256,6 +1398,9 @@
   </div>
 
   <div class="snackbar" id="snackbar"></div>
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightboxImg" src="" alt="" />
+  </div>
 
   <script>
     let DATA = null;
@@ -1310,6 +1455,14 @@
       el.classList.add('show');
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function openLightbox(src, alt) {
+      const lb = document.getElementById('lightbox');
+      const img = document.getElementById('lightboxImg');
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
     }
 
     function getChartColors() {
@@ -1767,6 +1920,13 @@
             <p>Công ty Cổ phần Đầu tư EMI vận hành theo mô hình <strong>IPP (Independent Power Producer)</strong> với cụm <strong>Nhơn Hòa 1 (50 MW)</strong> &amp; <strong>Nhơn Hòa 2 (50 MW)</strong> tại Chư Pưh, Gia Lai. Một dự án đi qua 4 giai đoạn: <em>Phát triển &amp; đo gió (2–4 năm) → Xây dựng EPC &amp; đóng điện COD (1–2 năm) → Vận hành O&amp;M (20–25 năm) → Tối ưu &amp; Chuyển đổi số/AI</em>.</p>
             <div class="lesson-callout"><strong>Đặc thù tài chính cốt lõi:</strong> CAPEX chiếm <strong>75–85%</strong> tổng chi phí vòng đời (đầu tư ban đầu cho tua-bin, móng trụ, TBA 220kV), còn OPEX hàng năm thấp vì gió miễn phí. Do đó, mọi <strong>1% sản lượng bị mất</strong> (do dừng máy hoặc cắt giảm lưới) đều đánh thẳng vào lợi nhuận ròng và dòng tiền trả nợ ngân hàng (DSCR).</div>
             <h5><span class="ms" style="font-size:18px;color:var(--accent);">wind_power</span>2. Kỹ thuật Cốt lõi (Gắn với 24 Tua-bin Vestas V150-4.2MW tại EMI)</h5>
+            <figure class="visual-figure">
+              <img src="./assets/wind_turbine_anatomy.jpg" alt="Sơ đồ cắt lớp cấu tạo tua-bin điện gió trên bờ (Rotor 150m, Pitch, Gearbox, Generator, Yaw, TBA 33/220kV)" loading="lazy" onclick="openLightbox(this.src, this.alt)" />
+              <figcaption>
+                <span><strong>Cấu tạo tua-bin điện gió trên bờ (minh họa dòng Vestas V150):</strong> Cánh rotor 150m → Pitch System → Main Shaft → Gearbox → Generator → Cáp lực xuống TBA 33/220kV.</span>
+                <span class="mono">Bấm để phóng to</span>
+              </figcaption>
+            </figure>
             <div class="table-wrap" style="margin-bottom:12px;">
               <table>
                 <thead><tr><th>Khái niệm / Thiết bị</th><th>Nguyên lý cốt lõi</th><th>Ý nghĩa cho BA &amp; Kiểm toán Dữ liệu</th></tr></thead>
@@ -1838,6 +1998,13 @@
               <li><strong>Chuẩn viết tài liệu BA/SOP:</strong> Luôn vẽ rõ luồng <strong>As-Is</strong> (thủ công, dễ lỗi) → <strong>To-Be</strong> (tự động kiểm định + Audit Log), có bảng phân quyền <strong>RACI</strong>, và mọi tra cứu phải ghi đủ <em>Nguồn + Ngày tra cứu + Giả định</em>.</li>
             </ul>
             <h5><span class="ms" style="font-size:18px;color:var(--accent);">security</span>3. Bảo mật OT/SCADA theo NIST SP 800-82 Rev. 3</h5>
+            <figure class="visual-figure">
+              <img src="./assets/grid_ot_it_architecture.jpg" alt="Phân vùng bảo mật OT/SCADA nhà máy điện gió với vùng IT/AI Analytics" loading="lazy" onclick="openLightbox(this.src, this.alt)" />
+              <figcaption>
+                <span><strong>Phân vùng mạng IT/OT (NIST SP 800-82 Rev. 3):</strong> Dữ liệu vận hành chỉ đi một chiều qua Firewall/Data Diode sang vùng IT/AI; Thực tập sinh không truy cập trực tiếp SCADA.</span>
+                <span class="mono">Bấm để phóng to</span>
+              </figcaption>
+            </figure>
             <div class="lesson-callout"><strong>Tại sao JD cấm Thực tập sinh truy cập SCADA?</strong> Mạng văn phòng (<strong>IT</strong>) ưu tiên <em>C-I-A</em> (Bảo mật → Toàn vẹn → Sẵn sàng), còn hệ thống điều khiển nhà máy điện (<strong>OT/SCADA</strong>) ưu tiên ngược lại <strong>A-I-C</strong> (An toàn con người &amp; Sẵn sàng vận hành là số 1). Một thao tác sai hoặc mã độc trên SCADA có thể làm dừng tua-bin hoặc mất an toàn lưới 220kV. Do đó phải phân vùng mạng IT/OT và áp dụng đặc quyền tối thiểu.</div>
           `,
         },

@@ -5,6 +5,8 @@
 > Vị trí mục tiêu: **TRANS-06 — Thực tập sinh Chuyển đổi số và AI (*Business Transformation & AI Intern*)**  
 > **Live Web Dashboard (GitHub Pages):** https://anhtt2801work-wq.github.io/emi/
 
+![Minh họa cụm nhà máy điện gió Tây Nguyên (Gia Lai) & TBA 220kV](docs/assets/nhon_hoa_wind_farm.jpg)
+
 ---
 
 ## Tuyên bố Bảo mật & Dữ liệu Giả lập (Tuân thủ Mục 3 JD)
