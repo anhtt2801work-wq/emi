@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500;600&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
   <script src="./data/dashboard_data.js"></script>
+  <script src="./data/learning_content.js"></script>
   <style>
     :root {
       /* EMI Teal & Emerald — Material Design 3 Light Tokens */
@@ -1365,12 +1366,12 @@
           <div class="card">
             <div class="card-header">
               <div>
-                <div class="card-title"><span class="ms" style="color:var(--accent);">quiz</span>Mini Quiz Kiểm tra Nhanh (10 Câu hỏi Thực chiến TRANS-06)</div>
-                <div class="card-desc">Chọn đáp án để xem giải thích chi tiết và nguồn trích dẫn uy tín ngay lập tức</div>
+                <div class="card-title"><span class="ms" style="color:var(--accent);">quiz</span>Mini Quiz Kiểm tra Nhanh (12 Câu hỏi Chuyên sâu TRANS-06)</div>
+                <div class="card-desc">Bao phủ từ vật lý điện gió, DSCR/P90, điều độ NSMO, hợp đồng CfD/DPPA đến NIST AI RMF &amp; Mô hình Purdue OT/IT</div>
               </div>
             </div>
             <div class="quiz-score-bar">
-              <span id="quizScoreText">Tiến độ: <strong>0 / 10</strong> câu đã trả lời · Đúng: <strong>0</strong></span>
+              <span id="quizScoreText">Tiến độ: <strong>0 / 12</strong> câu đã trả lời · Đúng: <strong>0</strong></span>
               <button class="m3-btn" id="quizResetBtn" type="button"><span class="ms" style="font-size:16px;">refresh</span>Làm lại Quiz</button>
             </div>
             <div id="quizContainer"></div>
@@ -1932,135 +1933,8 @@
     }
 
     function renderLearningTab() {
-      const LESSONS = [
-        {
-          title: 'Module 1: Mô hình Kinh doanh, Kỹ thuật & KPI Điện gió',
-          subtitle: 'Tuần 1 · Nguồn đối chiếu: EMI (emi.com.vn), Vestas V150 LCA, IEC 61400-26-1:2019, IRENA & NREL',
-          html: `
-            <h5><span class="ms" style="font-size:18px;color:var(--accent);">factory</span>1. Chuỗi giá trị Chủ đầu tư Điện gió (IPP) &amp; Cấu trúc Tài chính</h5>
-            <p>Công ty Cổ phần Đầu tư EMI vận hành theo mô hình <strong>IPP (Independent Power Producer)</strong> với cụm <strong>Nhơn Hòa 1 (50 MW)</strong> &amp; <strong>Nhơn Hòa 2 (50 MW)</strong> tại Chư Pưh, Gia Lai. Một dự án đi qua 4 giai đoạn: <em>Phát triển &amp; đo gió (2–4 năm) → Xây dựng EPC &amp; đóng điện COD (1–2 năm) → Vận hành O&amp;M (20–25 năm) → Tối ưu &amp; Chuyển đổi số/AI</em>.</p>
-            <div class="lesson-callout"><strong>Đặc thù tài chính cốt lõi:</strong> CAPEX chiếm <strong>75–85%</strong> tổng chi phí vòng đời (đầu tư ban đầu cho tua-bin, móng trụ, TBA 220kV), còn OPEX hàng năm thấp vì gió miễn phí. Do đó, mọi <strong>1% sản lượng bị mất</strong> (do dừng máy hoặc cắt giảm lưới) đều đánh thẳng vào lợi nhuận ròng và dòng tiền trả nợ ngân hàng (DSCR).</div>
-            <h5><span class="ms" style="font-size:18px;color:var(--accent);">wind_power</span>2. Kỹ thuật Cốt lõi (Gắn với 24 Tua-bin Vestas V150-4.2MW tại EMI)</h5>
-            <figure class="visual-figure">
-              <img src="./assets/wind_turbine_anatomy.jpg" alt="Sơ đồ cắt lớp cấu tạo tua-bin điện gió trên bờ (Rotor 150m, Pitch, Gearbox, Generator, Yaw, TBA 33/220kV)" loading="lazy" onclick="openLightbox(this.src, this.alt)" />
-              <figcaption>
-                <span><strong>Cấu tạo tua-bin điện gió trên bờ (minh họa dòng Vestas V150):</strong> Cánh rotor 150m → Pitch System → Main Shaft → Gearbox → Generator → Cáp lực xuống TBA 33/220kV.</span>
-                <span class="mono">Bấm để phóng to</span>
-              </figcaption>
-            </figure>
-            <div class="table-wrap" style="margin-bottom:12px;">
-              <table>
-                <thead><tr><th>Khái niệm / Thiết bị</th><th>Nguyên lý cốt lõi</th><th>Ý nghĩa cho BA &amp; Kiểm toán Dữ liệu</th></tr></thead>
-                <tbody>
-                  <tr><td><strong>Vestas V150-4.2MW</strong></td><td>Đường kính rotor 150 m (diện tích quét ~17.671 m²), tối ưu vùng gió thấp–trung bình.</td><td>Trần sản lượng vật lý: 4,2 MW × 24h = <strong>100,8 MWh/ngày</strong> → quy tắc vàng bắt lỗi nhập nhầm kWh vào cột MWh.</td></tr>
-                  <tr><td><strong>Power Curve (Đường cong công suất)</strong></td><td>Cut-in (~3 m/s bắt đầu quay), Rated (~11–12,5 m/s đạt max), Cut-out (~25 m/s tự dừng tránh bão). Công suất tỷ lệ lập phương tốc độ gió (<strong>P ∝ v³</strong>).</td><td>Gió tăng 10% → năng lượng gió tăng ~33%. Giải thích vì sao Q4–Q1 sản lượng gấp 2,5–3 lần Q2.</td></tr>
-                  <tr><td><strong>Pitch &amp; Yaw System</strong></td><td>Pitch xoay góc cánh đón gió/hãm bão; Yaw xoay đầu tua-bin hướng vuông góc luồng gió.</td><td>Lỗi Pitch/Gearbox là nguyên nhân phổ biến gây giảm Availability (như case NH2-T09 &amp; NH1-T07).</td></tr>
-                  <tr><td><strong>Wake Effect (Hiệu ứng dòng xoáy)</strong></td><td>Tua-bin đứng trước làm chậm và nhiễu động luồng gió tới tua-bin đứng sau.</td><td>Gây hao hụt ~5–10% sản lượng cụm so với tính từng tua-bin độc lập.</td></tr>
-                  <tr><td><strong>TBA 33/220kV &amp; SCADA</strong></td><td>Nâng áp từ 33kV lên 220kV để hòa lưới quốc gia; SCADA giám sát 10 phút/lần.</td><td>SCADA là hệ thống OT trọng yếu — thực tập sinh tuyệt đối không truy cập trực tiếp.</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <h5><span class="ms" style="font-size:18px;color:var(--accent);">analytics</span>3. Bộ 5 KPI Quản trị Chuẩn Quốc tế</h5>
-            <ul>
-              <li><strong>Capacity Factor (CF%):</strong> <span class="mono">SUM(Net MWh) / SUM(Rated MW × Hours)</span>. Luôn tính bằng tổng trọng số (không lấy trung bình cộng). Mức tốt tại Việt Nam: 32–42%.</li>
-              <li><strong>Availability (IEC 61400-26-1:2019):</strong> Phân biệt <strong>TBA</strong> (theo thời gian, mục tiêu ≥ 97%) và <strong>PBA</strong> (theo sản lượng — phản ánh đúng thiệt hại tiền khi dừng máy mùa gió mạnh).</li>
-              <li><strong>P50 vs. P90 Energy Yield (IRENA/NREL):</strong> <strong>P50</strong> là sản lượng trung vị (50% xác suất đạt/vượt — chủ đầu tư dùng tính IRR); <strong>P90</strong> thận trọng hơn (90% xác suất — ngân hàng dùng thẩm định khả năng trả nợ DSCR).</li>
-              <li><strong>Grid Curtailment:</strong> Sản lượng tua-bin có thể phát nhưng bị NSMO yêu cầu cắt giảm do quá tải lưới 220kV/500kV.</li>
-              <li><strong>LCOE (Levelized Cost of Energy):</strong> Chi phí sản xuất điện quy dẫn (CAPEX + OPEX chiết khấu / tổng sản lượng vòng đời).</li>
-            </ul>
-          `,
-        },
-        {
-          title: 'Module 2: Thị trường Điện & Khung Pháp lý Điện gió Việt Nam (2024–2026)',
-          subtitle: 'Tuần 2 · Nguồn đối chiếu: Chính phủ (Chinhphu.vn), Luật Điện lực 61/2024, QĐ 39/2018, QĐ 768/QĐ-TTg, NĐ 57/2025 & 243/2026',
-          html: `
-            <h5><span class="ms" style="font-size:18px;color:var(--accent);">hub</span>1. Bản đồ Các bên Tham gia &amp; Mốc chuyển đổi từ A0 sang NSMO</h5>
-            <ul>
-              <li><strong>Bộ Công Thương (MOIT):</strong> Cơ quan quản lý nhà nước, ban hành khung giá điện và quy hoạch.</li>
-              <li><strong>NSMO (Công ty TNHH MTV Vận hành HTĐ &amp; Thị trường điện QG):</strong> Tách Trung tâm Điều độ HTĐ Quốc gia (<strong>A0</strong>) khỏi EVN về trực thuộc Bộ Công Thương từ tháng <strong>08/2024</strong> (theo QĐ 752/QĐ-TTg, QĐ 753/QĐ-TTg, QĐ 353/QĐ-UBQLV) để đảm bảo minh bạch điều độ và thị trường điện.</li>
-              <li><strong>EVN / EPTC &amp; EVNNPT:</strong> EPTC là đơn vị mua buôn điện ký PPA với nhà máy; EVNNPT vận hành lưới truyền tải 220kV–500kV.</li>
-            </ul>
-            <h5><span class="ms" style="font-size:18px;color:var(--accent);">gavel</span>2. So sánh 3 Cơ chế Giá Điện gió tại Việt Nam</h5>
-            <div class="table-wrap" style="margin-bottom:12px;">
-              <table>
-                <thead><tr><th>Cơ chế</th><th>Văn bản pháp lý</th><th>Đối tượng &amp; Quy định chính</th></tr></thead>
-                <tbody>
-                  <tr><td><strong>1. Giá ưu đãi FIT</strong></td><td>QĐ 39/2018/QĐ-TTg</td><td>Điện gió trên bờ <strong>COD trước 01/11/2021</strong> (bao gồm <strong>Nhơn Hòa 1</strong>, COD 14–22/10/2021) hưởng <strong>8,5 US cents/kWh</strong> trong 20 năm.</td></tr>
-                  <tr><td><strong>2. Giá chuyển tiếp</strong></td><td>QĐ 21/QĐ-BCT (2023) &amp; khung giá MOIT</td><td>Dự án lỡ hạn COD 01/11/2021; áp trần bằng VNĐ (trần điện gió trên bờ 2023: <strong>1.587,12 VNĐ/kWh</strong>), đàm phán trực tiếp với EVN.</td></tr>
-                  <tr><td><strong>3. Mua bán điện trực tiếp (DPPA)</strong></td><td>NĐ 57/2025/NĐ-CP (thay thế NĐ 80/2024) &amp; NĐ 243/2026/NĐ-CP</td><td>2 mô hình: <strong>Đường dây riêng</strong> (đã gỡ trần giá theo NQ 253/2025 &amp; NĐ 243/2026) và <strong>Lưới quốc gia</strong> (điện gió ≥ 10 MW, khách hàng ≥ 200.000 kWh/tháng, mở rộng đơn vị bán lẻ KCN/KCX; ký Hợp đồng kỳ hạn chênh lệch CfD).</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <h5><span class="ms" style="font-size:18px;color:var(--accent);">bolt</span>3. Luật Điện lực 61/2024, Điều chỉnh QHĐ VIII &amp; Bài toán Nghẽn lưới Tây Nguyên</h5>
-            <figure class="visual-figure">
-              <img src="./assets/real_nhon_hoa_2.jpg" alt="Ảnh thực tế Nhà máy Điện gió Nhơn Hòa 2 và Trạm biến áp 220kV phía xa (Chư Pưh, Gia Lai — Nguồn: emi.com.vn)" loading="lazy" onclick="openLightbox(this.src, this.alt)" />
-              <figcaption>
-                <span><strong>Ảnh thực tế Nhơn Hòa 2 &amp; TBA 220kV Nhơn Hòa (phía phải, nguồn: emi.com.vn):</strong> Đấu nối vào đường dây 220kV TBA 500kV Pleiku 2 – TBA 220kV Krông Buk của lưới truyền tải quốc gia.</span>
-                <span class="mono">Bấm để phóng to</span>
-              </figcaption>
-            </figure>
-            <p><strong>Luật Điện lực 61/2024/QH15</strong> (hiệu lực 01/02/2025) và <strong>QĐ 768/QĐ-TTg</strong> (15/04/2025 phê duyệt Điều chỉnh Quy hoạch điện VIII) đẩy mạnh phát triển điện gió, hệ thống lưu trữ <strong>BESS</strong> và nâng cấp lưới 220kV–500kV Tây Nguyên.</p>
-            <div class="lesson-callout"><strong>Vì sao Gia Lai bị cắt giảm mạnh vào T11–T02?</strong> Phụ tải tiêu thụ tại chỗ ở Tây Nguyên thấp trong khi gió mùa Đông Bắc làm toàn bộ các nhà máy gió trong vùng đồng loạt phát gần 100% công suất → quá tải cục bộ lưới 220kV, buộc NSMO ra lệnh cắt giảm để giữ an toàn hệ thống.</div>
-          `,
-        },
-        {
-          title: 'Module 3: Chuyển đổi số, Business Analysis & Responsible AI',
-          subtitle: 'Tuần 3 · Nguồn đối chiếu: NIST AI RMF 1.0 (NIST AI 100-1), NIST SP 800-82 Rev. 3, DAMA-DMBOK & BABOK',
-          html: `
-            <h5><span class="ms" style="font-size:18px;color:var(--accent);">shield</span>1. Khung Quản trị Rủi ro AI — NIST AI RMF 1.0</h5>
-            <div class="table-wrap" style="margin-bottom:12px;">
-              <table>
-                <thead><tr><th>Trụ cột</th><th>Câu hỏi cốt lõi</th><th>Áp dụng thực tế ở vị trí TRANS-06</th></tr></thead>
-                <tbody>
-                  <tr><td><strong>1. GOVERN</strong> (Quản trị)</td><td>Ai được dùng AI trên dữ liệu nào?</td><td>Chỉ thử nghiệm AI trên dữ liệu giả lập/được cấp quyền; không đưa dữ liệu mật lên AI công khai.</td></tr>
-                  <tr><td><strong>2. MAP</strong> (Lập bản đồ)</td><td>Tác vụ nào rủi ro cao/thấp?</td><td>Dùng AI để soạn nháp SOP, gợi ý SQL/Excel; <strong>không</strong> giao AI tự tính KPI tài chính mà thiếu kiểm chứng.</td></tr>
-                  <tr><td><strong>3. MEASURE</strong> (Đo lường)</td><td>Làm sao bắt lỗi ảo giác AI?</td><td>Chạy kiểm chứng chéo bằng SQL/Python/Excel (như 4 ca <span class="mono">AI-CHK-01..04</span>) và ghi nhật ký lỗi/giới hạn.</td></tr>
-                  <tr><td><strong>4. MANAGE</strong> (Kiểm soát)</td><td>Ngăn lỗi tái diễn thế nào?</td><td>Đưa quy tắc chặn lỗi (Guardrails) vào SOP và trình chuyên viên hướng dẫn phê duyệt.</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <h5><span class="ms" style="font-size:18px;color:var(--accent);">fact_check</span>2. 6 Chiều Chất lượng Dữ liệu (DAMA-DMBOK) &amp; Chuẩn viết SOP</h5>
-            <ul>
-              <li><strong>Completeness</strong> (Đầy đủ — cách ly dòng NULL, không tự bịa số) · <strong>Uniqueness</strong> (Không trùng khóa ngày + tua-bin) · <strong>Validity</strong> (Đúng định dạng ISO &amp; giới hạn vật lý).</li>
-              <li><strong>Accuracy</strong> (Đúng đơn vị MWh, không nhầm kWh) · <strong>Consistency</strong> (Cân bằng năng lượng Net + Curtailment ≤ Gross) · <strong>Timeliness</strong> (Đúng hạn báo cáo).</li>
-              <li><strong>Chuẩn viết tài liệu BA/SOP:</strong> Luôn vẽ rõ luồng <strong>As-Is</strong> (thủ công, dễ lỗi) → <strong>To-Be</strong> (tự động kiểm định + Audit Log), có bảng phân quyền <strong>RACI</strong>, và mọi tra cứu phải ghi đủ <em>Nguồn + Ngày tra cứu + Giả định</em>.</li>
-            </ul>
-            <h5><span class="ms" style="font-size:18px;color:var(--accent);">security</span>3. Bảo mật OT/SCADA theo NIST SP 800-82 Rev. 3</h5>
-            <figure class="visual-figure">
-              <img src="./assets/grid_ot_it_architecture.jpg" alt="Phân vùng bảo mật OT/SCADA nhà máy điện gió với vùng IT/AI Analytics" loading="lazy" onclick="openLightbox(this.src, this.alt)" />
-              <figcaption>
-                <span><strong>Phân vùng mạng IT/OT (NIST SP 800-82 Rev. 3):</strong> Dữ liệu vận hành chỉ đi một chiều qua Firewall/Data Diode sang vùng IT/AI; Thực tập sinh không truy cập trực tiếp SCADA.</span>
-                <span class="mono">Bấm để phóng to</span>
-              </figcaption>
-            </figure>
-            <div class="lesson-callout"><strong>Tại sao JD cấm Thực tập sinh truy cập SCADA?</strong> Mạng văn phòng (<strong>IT</strong>) ưu tiên <em>C-I-A</em> (Bảo mật → Toàn vẹn → Sẵn sàng), còn hệ thống điều khiển nhà máy điện (<strong>OT/SCADA</strong>) ưu tiên ngược lại <strong>A-I-C</strong> (An toàn con người &amp; Sẵn sàng vận hành là số 1). Một thao tác sai hoặc mã độc trên SCADA có thể làm dừng tua-bin hoặc mất an toàn lưới 220kV. Do đó phải phân vùng mạng IT/OT và áp dụng đặc quyền tối thiểu.</div>
-          `,
-        },
-        {
-          title: 'Module 4: Lộ trình Tự học 30 Ngày & Chiến lược Phỏng vấn TRANS-06',
-          subtitle: 'Tuần 4 · Khớp trực tiếp Mục 5 (KPI) & Mục 6 (Kết quả kỳ vọng 30–60–90 ngày) trong JD EMI',
-          html: `
-            <h5><span class="ms" style="font-size:18px;color:var(--accent);">event_available</span>1. Kế hoạch Hành động 4 Tuần (30 Ngày Đầu)</h5>
-            <div class="table-wrap" style="margin-bottom:12px;">
-              <table>
-                <thead><tr><th>Tuần</th><th>Mục tiêu học tập</th><th>Đầu ra chứng minh năng lực (Milestone)</th></tr></thead>
-                <tbody>
-                  <tr><td><strong>Tuần 1</strong></td><td>Nắm mô hình kinh doanh điện gió &amp; tài sản EMI</td><td>Trình bày mạch lạc trong 3 phút cách cụm Nhơn Hòa 1 &amp; 2 (100 MW) tạo doanh thu và 3 rủi ro lớn nhất.</td></tr>
-                  <tr><td><strong>Tuần 2</strong></td><td>Nắm pháp lý &amp; thị trường điện VN (2024–2026)</td><td>Lập bảng so sánh FIT vs. Chuyển tiếp vs. DPPA (NĐ 57/2025 &amp; 243/2026), phân biệt rõ vai trò EVN và NSMO.</td></tr>
-                  <tr><td><strong>Tuần 3</strong></td><td>Thực hành làm sạch dữ liệu Excel/Python/SQL</td><td>Tự chạy <span class="mono">etl_audit_pipeline.py</span>, hiểu 5 truy vấn <span class="mono">kpi_queries.sql</span> và giải thích 7 quy tắc Data Audit Log.</td></tr>
-                  <tr><td><strong>Tuần 4</strong></td><td>Responsible AI, Bảo mật OT &amp; Thuyết trình</td><td>Đạt ≥ 9/10 ở Mini Quiz bên dưới và luyện demo Portfolio EMI WindOps trong 8–10 phút.</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <h5><span class="ms" style="font-size:18px;color:var(--accent);">record_voice_over</span>2. 3 Điểm Nhấn Ghi điểm Tuyệt đối Khi Phỏng vấn tại EMI</h5>
-            <ul>
-              <li><strong>Tư duy "Quarantine, Don't Fabricate":</strong> Khi được hỏi về xử lý ô trống/lỗi dữ liệu, nhấn mạnh rằng bạn <em>không bao giờ tự ý điền số giả</em> mà cách ly vào Audit Log để báo cáo chuyên viên đối chiếu đồng hồ đo đếm — khớp 100% KPI Bảo mật &amp; Chất lượng của JD.</li>
-              <li><strong>Dùng AI thông minh nhưng kiểm chứng xác định:</strong> Kể lại ví dụ cụ thể từ <span class="mono">AI-CHK-01..04</span>: AI tăng tốc soạn báo cáo/code rất tốt, nhưng từng tính nhầm CF không trọng số và nhầm cơ chế giá chuyển tiếp cho Nhơn Hòa 1 (COD 10/2021) — và bạn đã bắt lỗi bằng SQL + nguồn chính thống.</li>
-              <li><strong>Cập nhật thực tế ngành điện Việt Nam:</strong> Chủ động gọi đúng tên <strong>NSMO</strong> (tách từ A0 tháng 08/2024) và nắm khung <strong>DPPA NĐ 57/2025 &amp; 243/2026</strong>, <strong>Điều chỉnh QHĐ VIII QĐ 768/QĐ-TTg</strong> — cho thấy sự chủ động học hỏi vượt trội so với ứng viên sinh viên thông thường.</li>
-            </ul>
-          `,
-        },
-      ];
+      const LESSONS = window.EMI_LEARNING_CONTENT.lessons;
+      const QUIZ = window.EMI_LEARNING_CONTENT.quiz;
 
       let currentMod = 0;
       const completedMods = new Set();
@@ -2093,7 +1967,7 @@
           <div class="lesson-header">
             <div>
               <div class="lesson-title">${l.title}</div>
-              <div class="lesson-subtitle">${l.subtitle}</div>
+              <div class="lesson-subtitle">${l.subtitle} · <strong>${l.readTime || '~10 phút đọc'}</strong></div>
             </div>
             <button type="button" class="${isDone ? 'm3-btn-outline' : 'm3-btn'}" id="toggleModDoneBtn">
               <span class="ms" style="font-size:16px;">${isDone ? 'check_circle' : 'task_alt'}</span>
@@ -2156,19 +2030,6 @@
       });
       searchInp.addEventListener('input', drawGlossary);
       drawGlossary();
-
-      const QUIZ = [
-        { q: '1. Một tua-bin Vestas V150-4.2MW tại Nhơn Hòa 1 có sản lượng tối đa vật lý trong 1 ngày (24h) là khoảng bao nhiêu?', opts: ['42,0 MWh', '100,8 MWh', '420,0 MWh', '1.008,0 MWh'], ans: 1, exp: '4,2 MW × 24 giờ = 100,8 MWh/ngày — quy tắc vật lý dùng để bắt lỗi nhập nhầm kWh vào cột MWh. (Nguồn: Vestas V150-4.2MW & emi.com.vn)' },
-        { q: '2. Cách tính Capacity Factor (CF%) cả năm nào là CHÍNH XÁC nhất khi làm báo cáo quản trị?', opts: ['Lấy trung bình cộng (AVERAGE) cột CF% của từng ngày', 'SUM(Sản lượng phát thực tế MWh) / SUM(Công suất đặt MW × Số giờ)', 'Lấy sản lượng tháng cao nhất chia công suất đặt', 'Lấy Availability (%) nhân tốc độ gió trung bình'], ans: 1, exp: 'Capacity Factor phải tính bằng tổng trọng số để tránh sai lệch do số ngày khác nhau giữa các tháng (28/30/31) hoặc các bản ghi bị cách ly. (Nguồn: IRENA & NREL)' },
-        { q: '3. Theo chuẩn IEC 61400-26-1:2019, vì sao Production-based Availability (PBA) quan trọng hơn Time-based Availability (TBA) về mặt tài chính?', opts: ['Vì PBA dễ tính hơn trên Excel', 'Vì dừng máy 1 ngày vào mùa gió mạnh (T12) gây mất doanh thu gấp 3–4 lần so với mùa gió thấp (T05)', 'Vì TBA không áp dụng cho tua-bin Vestas', 'Vì PBA bao gồm cả chi phí thuê đất'], ans: 1, exp: 'TBA chỉ đo % thời gian sẵn sàng, còn PBA đo % sản lượng thực tế so với khả dụng — phản ánh trực tiếp tổn thất dòng tiền theo mùa gió. (Nguồn: IEC 61400-26-1:2019)' },
-        { q: '4. Trong thẩm định tài chính dự án điện gió, sự khác biệt chính giữa P50 và P90 là gì?', opts: ['P50 là giá điện, P90 là chi phí O&M', 'P50 là kịch bản trung vị (50% xác suất đạt/vượt), còn P90 thận trọng hơn (90% xác suất) được ngân hàng dùng thẩm định khả năng trả nợ', 'P90 luôn lớn hơn P50 vì có xác suất cao hơn', 'P50 dùng cho điện mặt trời, P90 dùng cho điện gió'], ans: 1, exp: 'P90 luôn THẤP hơn P50 vì yêu cầu độ chắc chắn đạt được tới 90%; bên cho vay dùng P90 để tính tỷ số khả năng trả nợ DSCR. (Nguồn: NREL & IRENA)' },
-        { q: '5. Đơn vị nào hiện chịu trách nhiệm điều độ hệ thống điện và ban hành lệnh cắt giảm công suất tại Việt Nam sau tháng 08/2024?', opts: ['Vẫn là A0 trực thuộc EVN', 'NSMO (tách từ A0 trực thuộc Bộ Công Thương)', 'EVNNPT', 'Sở Công Thương tỉnh Gia Lai'], ans: 1, exp: 'Theo QĐ 752/QĐ-TTg & QĐ 353/QĐ-UBQLV (08/2024), Trung tâm Điều độ HTĐ Quốc gia (A0) đã tách khỏi EVN thành NSMO trực thuộc Bộ Công Thương. (Nguồn: Chinhphu.vn)' },
-        { q: '6. Nhà máy điện gió Nhơn Hòa 1 đạt COD ngày 14–22/10/2021 thuộc diện áp dụng cơ chế giá điện nào?', opts: ['Khung giá chuyển tiếp QĐ 21/QĐ-BCT (1.587,12 VNĐ/kWh)', 'Giá FIT điện gió trên bờ 8,5 US cents/kWh trong 20 năm (QĐ 39/2018/QĐ-TTg)', 'Bắt buộc bán 100% qua DPPA đường dây riêng', 'Giá bán lẻ điện sinh hoạt bậc thang'], ans: 1, exp: 'Vì COD trước mốc 01/11/2021, dự án điện gió trên bờ đủ điều kiện hưởng FIT 8,5 US cents/kWh trong 20 năm theo QĐ 39/2018/QĐ-TTg. (Nguồn: emi.com.vn & QĐ 39/2018)' },
-        { q: '7. Khung pháp lý DPPA (Mua bán điện trực tiếp) tại Việt Nam năm 2025–2026 được điều chỉnh mới nhất bởi văn bản nào?', opts: ['Chỉ có Nghị định 80/2024/NĐ-CP và chưa từng sửa đổi', 'Nghị định 57/2025/NĐ-CP (thay thế NĐ 80/2024) và Nghị định 243/2026/NĐ-CP sửa đổi, bổ sung', 'Quyết định 39/2018/QĐ-TTg', 'Thông tư về điện sinh hoạt 2020'], ans: 1, exp: 'NĐ 57/2025/NĐ-CP (03/03/2025) thay thế NĐ 80/2024, và NĐ 243/2026/NĐ-CP (26/06/2026) mở rộng đối tượng KCN/KCX và gỡ trần giá đường dây riêng. (Nguồn: GV Lawyers 2026)' },
-        { q: '8. Theo khung NIST AI RMF 1.0, 4 chức năng cốt lõi để quản trị rủi ro AI là gì?', opts: ['Plan – Do – Check – Act', 'Govern – Map – Measure – Manage', 'Extract – Transform – Load – Visualize', 'Prompt – Generate – Copy – Publish'], ans: 1, exp: 'NIST AI RMF 1.0 (NIST AI 100-1) tổ chức quản trị rủi ro AI theo 4 trụ cột: Govern (Quản trị), Map (Lập bản đồ), Measure (Đo lường) và Manage (Kiểm soát). (Nguồn: nist.gov)' },
-        { q: '9. Khi gặp 32 dòng bị thiếu (NULL) sản lượng trong bảng dữ liệu vận hành mẫu, Thực tập sinh TRANS-06 nên làm gì?', opts: ['Nhờ AI tự điền giá trị trung bình tháng để báo cáo đẹp hơn', 'Xóa âm thầm để khỏi bị hỏi', 'Cách ly (Quarantine) vào Data_Audit_Log và báo cáo chuyên viên hướng dẫn xác minh', 'Tự đăng nhập hệ thống SCADA nhà máy để tải lại'], ans: 2, exp: 'Theo JD TRANS-06 (Mục 2 & 3) và SOP-TRANS-01: phải đối chiếu, phát hiện giá trị thiếu và báo cáo sai lệch cho người hướng dẫn; tuyệt đối không bịa số hay truy cập SCADA.' },
-        { q: '10. Theo NIST SP 800-82 Rev. 3, vì sao hệ thống OT/SCADA nhà máy điện phải cách ly nghiêm ngặt với mạng văn phòng IT?', opts: ['Vì máy tính SCADA có màn hình nhỏ hơn', 'Vì OT/SCADA ưu tiên An toàn con người & Sẵn sàng vận hành (A-I-C); sự cố mạng có thể làm dừng tua-bin hoặc mất an toàn lưới 220kV', 'Vì SCADA không xuất được file CSV', 'Để tiết kiệm chi phí bản quyền Excel'], ans: 1, exp: 'Khác với IT (ưu tiên C-I-A), hệ thống OT/SCADA ưu tiên Availability & Safety hàng đầu nên áp dụng phân vùng mạng và đặc quyền tối thiểu. (Nguồn: NIST SP 800-82 Rev. 3)' },
-      ];
 
       let answered = 0, correct = 0;
       const updateScore = () => {
