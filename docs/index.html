@@ -1380,18 +1380,19 @@
           <div class="card">
             <div class="card-header">
               <div>
-                <div class="card-title"><span class="ms" style="color:var(--accent);">library_books</span>Danh mục Nguồn Tham khảo Uy tín (Authoritative Sources)</div>
-                <div class="card-desc">Toàn bộ kiến thức và câu hỏi kiểm tra được đối chiếu từ nguồn chính thống (cập nhật 26/12/2026)</div>
+                <div class="card-title"><span class="ms" style="color:var(--accent);">library_books</span>Thư viện Giáo trình, PDF &amp; Khóa học Miễn phí Tuyển chọn (17 Nguồn Uy tín)</div>
+                <div class="card-desc">Tài liệu chính thống từ DTU, IRENA, GWEC, Vestas, NREL, UNDP, Chính phủ VN, Camunda, Kaggle &amp; NIST — kèm hướng dẫn nên đọc phần nào cho TRANS-06</div>
               </div>
+              <input type="search" class="inline-input" id="resourceSearch" placeholder="Tìm giáo trình (VD: PDF, DTU, SQL, NIST)..." />
             </div>
-            <div class="source-list">
-              <div class="source-item"><a href="https://emi.com.vn/nhon-hoa-1/" target="_blank" rel="noopener">EMI Investment JSC (emi.com.vn)</a><br/>Thông số công khai Nhơn Hòa 1 &amp; 2 (100 MW, 24 × Vestas V150, COD 10/2021).</div>
-              <div class="source-item"><a href="https://webstore.iec.ch/en/publication/62548" target="_blank" rel="noopener">IEC 61400-26-1:2019</a><br/>Tiêu chuẩn quốc tế về Time-based &amp; Production-based Availability cho điện gió.</div>
-              <div class="source-item"><a href="https://www.irena.org/" target="_blank" rel="noopener">IRENA &amp; NREL</a><br/>Chuẩn đánh giá sản lượng P50/P90, Capacity Factor và chi phí quy dẫn LCOE.</div>
-              <div class="source-item"><a href="https://www.nist.gov/itl/ai-risk-management-framework/nist-ai-rmf-playbook" target="_blank" rel="noopener">NIST AI RMF 1.0 (NIST AI 100-1)</a><br/>Khung quản trị rủi ro AI có trách nhiệm (Govern – Map – Measure – Manage).</div>
-              <div class="source-item"><a href="https://csrc.nist.gov/pubs/sp/800/82/r3/final" target="_blank" rel="noopener">NIST SP 800-82 Rev. 3</a><br/>Hướng dẫn bảo mật hệ thống công nghệ vận hành (OT/SCADA) trong nhà máy điện.</div>
-              <div class="source-item"><a href="https://xaydungchinhsach.chinhphu.vn/tach-trung-tam-dieu-do-he-thong-dien-quoc-gia-tu-evn-va-chu-truong-thanh-lap-cong-ty-moi-119240804171223846.htm" target="_blank" rel="noopener">Chính phủ / MOIT / GV Lawyers (2024–2026)</a><br/>Thành lập NSMO, Luật Điện lực 61/2024, QĐ 768/QĐ-TTg, NĐ 57/2025 &amp; NĐ 243/2026 (DPPA).</div>
+            <div class="chip-row" id="resourceChips" style="margin-bottom:14px;">
+              <button type="button" class="chip selected" data-rcat="ALL"><span class="ms">check</span>Tất cả (17)</button>
+              <button type="button" class="chip" data-rcat="Điện gió & NLTT">Điện gió &amp; NLTT</button>
+              <button type="button" class="chip" data-rcat="Pháp lý Điện VN">Pháp lý Điện VN</button>
+              <button type="button" class="chip" data-rcat="BA, BPMN & Data/SQL">BA, BPMN &amp; Data/SQL</button>
+              <button type="button" class="chip" data-rcat="Responsible AI & OT">Responsible AI &amp; OT</button>
             </div>
+            <div class="source-list" id="resourceList"></div>
           </div>
         </section>
       </main>
@@ -2064,6 +2065,45 @@
       };
       document.getElementById('quizResetBtn').addEventListener('click', buildQuiz);
       buildQuiz();
+
+      // Curated Online Textbooks, PDFs & Courses Library
+      const RESOURCES = window.EMI_LEARNING_CONTENT.resources || [];
+      let selectedResCat = 'ALL';
+      const resSearch = document.getElementById('resourceSearch');
+      const drawResources = () => {
+        const q = resSearch.value.trim().toLowerCase();
+        const items = RESOURCES.filter(r =>
+          (selectedResCat === 'ALL' || r.cat === selectedResCat) &&
+          (!q || r.title.toLowerCase().includes(q) || r.org.toLowerCase().includes(q) || r.guide.toLowerCase().includes(q) || r.type.toLowerCase().includes(q))
+        );
+        document.getElementById('resourceList').innerHTML = items.map(r => `
+          <div class="source-item" style="display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px;">
+                <span class="pill low">${r.cat}</span>
+                <span class="pill ok">${r.type}</span>
+              </div>
+              <a href="${r.url}" target="_blank" rel="noopener" style="font-size:0.86rem;line-height:1.35;display:inline-block;">${r.title}</a>
+              <div style="font-size:0.74rem;color:var(--text-muted);margin-top:2px;">${r.org}</div>
+              <p style="font-size:0.78rem;color:var(--text-secondary);margin-top:6px;"><strong>Nên đọc:</strong> ${r.guide}</p>
+            </div>
+            <div>
+              <a href="${r.url}" target="_blank" rel="noopener" class="m3-btn-outline" style="text-decoration:none;padding:4px 11px;font-size:0.75rem;">
+                Mở tài liệu <span class="ms" style="font-size:14px;">open_in_new</span>
+              </a>
+            </div>
+          </div>
+        `).join('') || '<div style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:14px;">Không tìm thấy tài liệu khớp bộ lọc.</div>';
+      };
+      document.querySelectorAll('#resourceChips .chip').forEach(ch => {
+        ch.addEventListener('click', () => {
+          selectedResCat = ch.dataset.rcat;
+          setChipSelection('resourceChips', 'rcat', selectedResCat);
+          drawResources();
+        });
+      });
+      resSearch.addEventListener('input', drawResources);
+      drawResources();
     }
 
     loadData();
