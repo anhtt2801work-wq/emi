@@ -27,7 +27,8 @@
 | **Thử nghiệm AI có kiểm chứng (Responsible AI)** | Script [`src/ai_verification_demo.py`](src/ai_verification_demo.py) và báo cáo [`reports/01_executive_findings_and_ai_verification.md`](reports/01_executive_findings_and_ai_verification.md) chỉ rõ 4 lỗi điển hình của AI (trung bình không trọng số, mù đơn vị kWh/MWh, tự điền ô trống, nhầm cơ chế giá) và cách chặn bằng SQL/SOP. |
 | **Lập sơ đồ quy trình, SOP & tra cứu pháp lý có nguồn** | Tài liệu [`docs/SOP_Data_Reporting_and_AI_Usage.md`](docs/SOP_Data_Reporting_and_AI_Usage.md) gồm sơ đồ Mermaid, ma trận phân quyền RACI (giới hạn rõ phạm vi Thực tập sinh) và tóm tắt pháp lý QĐ 39/2018 (FIT), NĐ 57/2025 & 243/2026 (DPPA), QĐ 768/QĐ-TTg (Điều chỉnh QHĐ VIII) & NSMO kèm nguồn và ngày tra cứu. |
 | **Bài đánh giá tuyển dụng (Mục 7)** | Trả lời trọn vẹn yêu cầu: *làm sạch bảng Excel giả lập → tóm tắt 3 phát hiện trọng yếu → minh họa dùng AI hỗ trợ mà vẫn kiểm chứng kết quả*. |
-| **Tự học chuyên môn Điện gió & AI (Mục 1 & 6)** | **Trung tâm Kiến thức (Learning Hub)** gồm 4 giáo trình chuyên sâu trong [`docs/learning/`](docs/learning/) + Tab 5 tương tác trên Dashboard (Từ điển 25 thuật ngữ song ngữ, Mini Quiz 10 câu, Lộ trình 30 ngày), trích nguồn uy tín (Vestas, IEC 61400-26-1, IRENA/NREL, NIST AI RMF 1.0, NIST SP 800-82, NSMO, NĐ 57/2025 & 243/2026). |
+| **Tự học chuyên môn Điện gió & AI (Mục 1 & 6)** | **Trung tâm Kiến thức (Learning Hub)** gồm 4 chuyên đề chuyên sâu trong [`docs/learning/`](docs/learning/) (Kinh doanh & Kỹ thuật Điện gió 105 MW EMI, Thị trường Điện & Pháp lý VN 2024–2026, BA/Data Quality/Responsible AI, BESS/Predictive O&M & 8 câu hỏi phỏng vấn EMI) + Từ điển 25 thuật ngữ song ngữ + Mini Quiz 12 câu + Thư viện 17 giáo trình/PDF/khóa học uy tín quốc tế & Việt Nam. |
+| **Tính năng tương tác "WOW" (Web Console chuẩn Google Cloud / Material 3)** | 4 mô-đun tương tác trực tiếp trên trình duyệt trong [`docs/data/wow_modules.js`](docs/data/wow_modules.js): (1) **Bản đồ Cụm Tài sản 105 MW EMI tại Tây Nguyên** (Leaflet.js); (2) **Bộ Giả lập Tài chính & Vận hành What-If** (Curtailment, Availability, FX, BESS → Doanh thu, EBITDA, DSCR); (3) **Trình Kiểm toán CSV/Excel 7-Rule trực tiếp** (100% client-side qua SheetJS + tải file Clean/Audit CSV); (4) **Phòng Lab Kiểm chứng AI Tương tác** (AI Nháp vs. Guardrail SQL/SOP). |
 
 ---
 
@@ -61,15 +62,19 @@ emi/
 │   ├── 01_executive_findings_and_ai_verification.md  # Báo cáo 3 phát hiện + Ma trận kiểm chứng AI
 │   └── ai_verification_output.json             # Kết quả chạy kiểm chứng AI dạng cấu trúc
 ├── docs/
-│   ├── index.html                              # Interactive Web Dashboard 5 tab (sẵn sàng cho GitHub Pages)
+│   ├── index.html                              # EMI WindOps Console 5 tab (Google Cloud + Material 3 + Dark Mode)
+│   ├── assets/                                 # Logo EMI & ảnh thực tế dự án từ emi.com.vn + sơ đồ kỹ thuật
 │   ├── data/
 │   │   ├── dashboard_data.json                 # Dữ liệu tổng hợp cho Dashboard
-│   │   └── dashboard_data.js                   # Bản nhúng JS hỗ trợ mở offline không lỗi CORS
+│   │   ├── dashboard_data.js                   # Bản nhúng JS hỗ trợ mở offline không lỗi CORS
+│   │   ├── learning_content.js                 # Nội dung 4 chuyên đề chuyên sâu, Quiz 12 câu & 17 tài liệu nguồn
+│   │   └── wow_modules.js                      # 4 tính năng WOW: Leaflet Map, What-If Simulator, Live Auditor, AI Lab
 │   ├── learning/
-│   │   ├── 01_wind_power_business_and_ops.md   # Module 1: Kinh doanh, Vestas V150, KPI điện gió (IEC/IRENA/NREL)
-│   │   ├── 02_vietnam_power_market_and_legal.md # Module 2: Thị trường điện VN, NSMO, FIT, DPPA 2025-2026, QHĐ VIII
-│   │   ├── 03_transformation_ba_and_responsible_ai.md # Module 3: BA/SOP, 6 chiều Data Quality, NIST AI RMF & OT Security
-│   │   └── 04_30_day_onboarding_and_glossary.md # Module 4: Lộ trình tự học 30 ngày & Từ điển 25 thuật ngữ
+│   │   ├── 01_wind_power_business_and_ops.md   # Chuyên đề 1: Danh mục 105 MW EMI, Vestas V150, KPI điện gió
+│   │   ├── 02_vietnam_power_market_and_legal.md # Chuyên đề 2: Thị trường điện VN, NSMO, FIT, DPPA 2025-2026, QHĐ VIII
+│   │   ├── 03_transformation_ba_and_responsible_ai.md # Chuyên đề 3: BA/SOP, 6 chiều Data Quality, NIST AI RMF & OT Security
+│   │   ├── 04_30_day_onboarding_and_glossary.md # Chuyên đề 4: BESS, Bảo trì dự đoán SCADA/ML & Từ điển 25 thuật ngữ
+│   │   └── 05_curated_textbooks_and_courses.md # Thư viện 17 giáo trình, PDF & khóa học miễn phí tuyển chọn
 │   └── SOP_Data_Reporting_and_AI_Usage.md      # Quy trình SOP-TRANS-01, RACI & tra cứu pháp lý
 ├── requirements.txt
 └── README.md

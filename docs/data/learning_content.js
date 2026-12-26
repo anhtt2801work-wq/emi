@@ -1,12 +1,12 @@
 window.EMI_LEARNING_CONTENT = {
   lessons: [
     {
-      title: 'Module 1: Danh mục Năng lượng Tái tạo EMI, Tài chính Dự án & Kỹ thuật Điện gió – Mặt trời',
-      subtitle: 'Tuần 1 · Nguồn: EMI (emi.com.vn), Vestas V150 LCA, IEC 61400-26-1:2019, IRENA & NREL',
+      title: 'Module 1: Danh mục 105 MW của EMI, Tài chính Dự án & Kỹ thuật Điện gió – Mặt trời',
+      subtitle: 'Chuyên đề 1 · Nguồn: EMI (emi.com.vn), Vestas V150 LCA, IEC 61400-26-1:2019, IRENA & NREL',
       readTime: '~25 phút đọc',
       html: `
         <h5><span class="ms" style="font-size:18px;color:var(--accent);">solar_power</span>1. Toàn cảnh Danh mục Năng lượng Tái tạo của EMI (105 MW công khai tại Tây Nguyên)</h5>
-        <p><strong>Công ty Cổ phần Đầu tư EMI</strong> (thành lập 05/2021, trụ sở tại 25 Lý Thường Kiệt, Hà Nội) phát triển song song <strong>Điện gió trên bờ</strong> (chủ lực) và <strong>Điện mặt trời áp mái</strong> tại Gia Lai và Kon Tum, đạt mốc công khai <strong>+100 MW vận hành</strong>, <strong>~332.000 MWh/năm</strong> và giảm <strong>~256.000 tấn CO2/năm</strong>:</p>
+        <p><strong>Công ty Cổ phần Đầu tư EMI (Natural Energy)</strong> — thành lập 05/2021, trụ sở tại Tầng 11 Tòa nhà Hồng Hà Center, 25 Lý Thường Kiệt, Cửa Nam, Hà Nội — phát triển song song <strong>Điện gió trên bờ</strong> (chủ lực) và <strong>Điện mặt trời áp mái</strong> tại Gia Lai và Kon Tum, đạt mốc công khai <strong>+100 MW vận hành</strong>, <strong>~332.000 MWh/năm</strong> và giảm <strong>~256.000 tấn CO2/năm</strong>:</p>
         <div class="table-wrap" style="margin-bottom:12px;">
           <table>
             <thead><tr><th>Dự án / Tài sản</th><th>Loại hình</th><th>Địa điểm</th><th>Quy mô &amp; Thông số công khai</th><th>Chủ đầu tư / Mốc COD</th></tr></thead>
@@ -18,6 +18,13 @@ window.EMI_LEARNING_CONTENT = {
             </tbody>
           </table>
         </div>
+        <figure class="visual-figure">
+          <img src="./assets/real_chu_se_solar.jpg" alt="Ảnh thực tế dự án Điện mặt trời áp mái Chư Sê (Gia Lai) thuộc danh mục Solar Power của EMI — Nguồn: emi.com.vn" loading="lazy" onclick="openLightbox(this.src, this.alt)" />
+          <figcaption>
+            <span><strong>Ảnh thực tế dự án ĐMT áp mái Chư Sê (Gia Lai — Nguồn: emi.com.vn):</strong> Minh chứng danh mục đa nguồn của EMI kết hợp Điện gió (100 MW) và Điện mặt trời áp mái (5 MW) tại Tây Nguyên.</span>
+            <span class="mono">Bấm để phóng to</span>
+          </figcaption>
+        </figure>
 
         <div class="table-wrap" style="margin-bottom:14px;">
           <table>
@@ -98,7 +105,7 @@ window.EMI_LEARNING_CONTENT = {
     },
     {
       title: 'Module 2: Thị trường Điện (VWEM), Điều độ NSMO & Pháp lý Năng lượng Tái tạo VN (2018–2026)',
-      subtitle: 'Tuần 2 · Nguồn: Chính phủ, Luật Điện lực 61/2024, QĐ 39/2018, QĐ 768/QĐ-TTg, NĐ 57/2025 & NĐ 243/2026',
+      subtitle: 'Chuyên đề 2 · Nguồn: Chính phủ, Luật Điện lực 61/2024, QĐ 39/2018, QĐ 768/QĐ-TTg, NĐ 57/2025 & NĐ 243/2026',
       readTime: '~25 phút đọc',
       html: `
         <h5><span class="ms" style="font-size:18px;color:var(--accent);">hub</span>1. Bản đồ Thể chế Ngành điện Việt Nam &amp; Cơ chế Điều độ NSMO (VWEM)</h5>
@@ -184,7 +191,7 @@ window.EMI_LEARNING_CONTENT = {
     },
     {
       title: 'Module 3: Chuyển đổi số, Business Analysis, Data Governance, Responsible AI & Bảo mật OT',
-      subtitle: 'Tuần 3 · Nguồn: NIST AI RMF 1.0 (NIST AI 100-1), NIST SP 800-82 Rev. 3 (Purdue Model), DAMA-DMBOK & BABOK v3',
+      subtitle: 'Chuyên đề 3 · Nguồn: NIST AI RMF 1.0 (NIST AI 100-1), NIST SP 800-82 Rev. 3 (Purdue Model), DAMA-DMBOK & BABOK v3',
       readTime: '~25 phút đọc',
       html: `
         <h5><span class="ms" style="font-size:18px;color:var(--accent);">trending_up</span>1. Lộ trình 4 Cấp độ Chuyển đổi số &amp; Bản đồ Use Case AI Thực tế tại EMI</h5>
@@ -282,35 +289,41 @@ window.EMI_LEARNING_CONTENT = {
       `,
     },
     {
-      title: 'Module 4: Lộ trình 30–60–90 Ngày & 8 Câu hỏi Phỏng vấn Thực chiến tại EMI',
-      subtitle: 'Tuần 4 · Ánh xạ trực tiếp Mục 5 (4 nhóm KPI) & Mục 6 (Kết quả 30–60–90 ngày) của JD TRANS-06',
-      readTime: '~10 phút đọc',
+      title: 'Module 4: Lưu trữ Năng lượng BESS, Bảo trì Dự đoán (Predictive O&M) & Phỏng vấn Chuyên môn EMI',
+      subtitle: 'Chuyên đề 4 · Nguồn: IRENA Storage Cost 2025, NREL Wind O&M, Vestas SCADA Analytics & JD TRANS-06',
+      readTime: '~20 phút đọc',
       html: `
-        <h5><span class="ms" style="font-size:18px;color:var(--accent);">event_available</span>1. Kế hoạch Hành động 30–60–90 Ngày (Gắn chặt 4 Nhóm KPI trong JD)</h5>
-        <div class="table-wrap" style="margin-bottom:14px;">
+        <h5><span class="ms" style="font-size:18px;color:var(--accent);">battery_charging_full</span>1. Hệ thống Lưu trữ Năng lượng BESS — Lời giải cho Bài toán Cắt giảm Lưới tại Gia Lai</h5>
+        <p>Theo báo cáo <strong>IRENA Renewable Power Generation Costs (2025/2026)</strong>, chi phí pin lưu trữ (<strong>BESS — Battery Energy Storage System</strong>) đã giảm tới <strong>93%</strong> trong giai đoạn 2010–2024 (xuống mức ~192 USD/kWh và tiếp tục giảm), mở ra cơ hội thương mại thực tế để giải tỏa công suất cắt giảm tại Tây Nguyên:</p>
+        <div class="table-wrap" style="margin-bottom:12px;">
           <table>
-            <thead><tr><th>Giai đoạn</th><th>Mục tiêu theo JD TRANS-06</th><th>Hành động cụ thể &amp; Đầu ra đo được</th></tr></thead>
+            <thead><tr><th>Thông số kỹ thuật BESS</th><th>Giải thích ngắn gọn cho BA</th><th>Ý nghĩa tài chính &amp; Vận hành cho cụm Nhơn Hòa</th></tr></thead>
             <tbody>
-              <tr>
-                <td><strong>30 ngày đầu</strong><br/>(Định hướng &amp; Chuẩn hóa)</td>
-                <td>Học quy tắc AI, bảo mật, mô hình điện gió và xử lý dữ liệu mẫu.</td>
-                <td>• Nắm vững 25 thuật ngữ điện gió/pháp lý &amp; quy định bảo mật (100% tuân thủ, không dùng tài khoản chung).<br/>• Hoàn thiện bộ mẫu kiểm toán Excel + Audit Log cho dữ liệu giả lập với tỷ lệ duyệt ngay sau ≤ 1 vòng sửa (KPI Chất lượng ≥ 90%).</td>
-              </tr>
-              <tr>
-                <td><strong>60 ngày</strong><br/>(Tham gia Dự án Thí điểm)</td>
-                <td>Hỗ trợ ít nhất 1 dự án thí điểm, tiếp nhận phản hồi định kỳ.</td>
-                <td>• Tham gia vẽ sơ đồ quy trình As-Is/To-Be, viết SOP nháp, lập biên bản họp và bảng theo dõi tiến độ (KPI Tiến độ ≥ 90% đúng hạn).<br/>• Thử nghiệm 1–2 công cụ AI/tự động hóa trên dữ liệu được cấp phép, ghi đầy đủ log kết quả, lỗi, giới hạn &amp; cách kiểm chứng.</td>
-              </tr>
-              <tr>
-                <td><strong>90 ngày</strong><br/>(Đề tài Cải tiến nhỏ)</td>
-                <td>Hoàn thành 1 sản phẩm cải tiến nhỏ, báo cáo &amp; đề xuất bước tiếp theo.</td>
-                <td>• Bàn giao trọn gói 1 đề tài cải tiến (ví dụ: <em>Tự động hóa kiểm định chất lượng dữ liệu báo cáo tuần + Dashboard KPI vận hành</em>) kèm hướng dẫn sử dụng, đánh giá giới hạn và đề xuất lộ trình nhân rộng.</td>
-              </tr>
+              <tr><td><strong>Công suất (MW) vs. Dung lượng (MWh)</strong></td><td>VD: Hệ <strong>20 MW / 40 MWh</strong> (hệ 2 giờ — <strong>0,5C</strong>) có thể sạc hoặc xả tối đa 20 MW liên tục trong 2 giờ.</td><td>Quyết định lượng điện bị cắt giảm (Curtailment) có thể "hứng" được trong khung giờ nghẽn lưới 220kV.</td></tr>
+              <tr><td><strong>Công nghệ Pin LFP</strong></td><td>Lithium Iron Phosphate (LiFePO4) — an toàn cháy nổ cao, tuổi thọ <strong>6.000–8.000 chu kỳ</strong> (~15 năm).</td><td>Chuẩn công nghiệp hiện nay cho dự án lưu trữ quy mô tiện ích (Utility-Scale BESS).</td></tr>
+              <tr><td><strong>Round-Trip Efficiency (RTE)</strong></td><td>Hiệu suất chu trình sạc–xả AC-to-AC đạt <strong>85% – 88%</strong> (hao hụt 12–15% qua biến tần PCS &amp; làm mát).</td><td>Cứ tích trữ 100 MWh điện bị cắt giảm thì xả bán lại được ~86 MWh → phải đưa vào mô hình tài chính NPV/IRR.</td></tr>
+              <tr><td><strong>Curtailment Shifting &amp; Peak Shaving</strong></td><td>Sạc điện vào giờ bị NSMO cắt giảm (điện đáng lẽ bỏ phí = 0 đồng) và xả lên lưới vào giờ cao điểm (17h–20h).</td><td>Với cụm Nhơn Hòa bị cắt ~30.500 MWh/năm (~64,8 tỷ VNĐ), chỉ cần thu hồi <strong>30–40%</strong> đã mang lại thêm <strong>19–26 tỷ VNĐ/năm</strong>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="lesson-callout">
+          <strong>Lợi thế Cộng hưởng Hybrid (Điện gió + Điện mặt trời + BESS) cho danh mục 105 MW của EMI:</strong> Tại Tây Nguyên, <strong>Điện mặt trời</strong> (Chư Sê, Đắk Tô) phát đỉnh từ <strong>10h–14h</strong>, trong khi <strong>Điện gió</strong> (Nhơn Hòa 1 &amp; 2) thường thổi mạnh về <strong>chiều tối và ban đêm</strong>. Khi kết hợp dữ liệu đa nguồn (Wind + Solar + BESS), biểu đồ phát điện phẳng hơn, tận dụng chung hạ tầng TBA 220kV và tối ưu giá bán trong cơ chế <strong>DPPA</strong> (NĐ 57/2025 &amp; NĐ 243/2026) cũng như giá điện 2 thành phần của <strong>Luật Điện lực 61/2024</strong>.
+        </div>
+
+        <h5><span class="ms" style="font-size:18px;color:var(--accent);">precision_manufacturing</span>2. Ứng dụng AI &amp; Dữ liệu SCADA trong Bảo trì Dự đoán (Predictive Maintenance — PdM)</h5>
+        <p>Trong mô hình O&amp;M điện gió hiện đại, doanh nghiệp chuyển dịch từ <em>Corrective</em> (hỏng mới sửa — cực kỳ tốn tiền cẩu &amp; mất doanh thu) → <em>Preventive</em> (bảo trì định kỳ theo lịch) → <strong>Predictive Maintenance (AI phân tích dữ liệu SCADA 10 phút để cảnh báo trước 2–6 tuần)</strong>:</p>
+        <div class="table-wrap" style="margin-bottom:12px;">
+          <table>
+            <thead><tr><th>Cụm thiết bị Vestas V150</th><th>Tín hiệu SCADA 10 phút cần theo dõi</th><th>Dấu hiệu bất thường AI/Thống kê phát hiện sớm</th><th>Giá trị kinh doanh mang lại</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Hộp số (Gearbox)</strong><br/><em>(Case NH1-T07)</em></td><td>Nhiệt độ dầu hộp số, nhiệt độ ổ bi cao tốc (HSS Bearing Temp), độ rung (Vibration).</td><td>Nhiệt độ lệch chuẩn &gt; +8°C so với trung bình 11 tua-bin còn lại ở cùng mức gió/công suất.</td><td>Lên lịch thay ổ bi vào mùa gió thấp (T04–T06), tránh hỏng vỡ hộp số tốn hàng tỷ VNĐ &amp; chờ cẩu 4–8 tuần.</td></tr>
+              <tr><td><strong>Hệ thống Pitch</strong><br/><em>(Case NH2-T09)</em></td><td>Góc cánh 1/2/3 (Blade Pitch Angle), áp suất thủy lực / dòng điện motor Pitch.</td><td>Lệch góc giữa 3 cánh &gt; 0,5° hoặc dòng motor tăng đột biến khi gió đổi hướng.</td><td>Ngăn tua-bin tự ngắt (trip) liên tục trong mùa gió Đông Bắc, giữ vững Availability ≥ 97%.</td></tr>
+              <tr><td><strong>Hiệu suất Power Curve</strong></td><td>Tốc độ gió nacelle, hướng gió (Yaw Error), công suất thực phát (Active Power).</td><td>Đường cong phát thực tế bị dịch phải so với chuẩn (underperformance &gt; 3–5%).</td><td>Phát hiện sớm lỗi lệch hướng gió (Yaw Misalignment) hoặc cảm biến gió trôi chuẩn.</td></tr>
             </tbody>
           </table>
         </div>
 
-        <h5><span class="ms" style="font-size:18px;color:var(--accent);">record_voice_over</span>2. Bộ 8 Câu hỏi Phỏng vấn Thực chiến vị trí TRANS-06 tại EMI (Kèm Khung Trả lời)</h5>
+        <h5><span class="ms" style="font-size:18px;color:var(--accent);">record_voice_over</span>3. Bộ 8 Câu hỏi Chuyên môn Phỏng vấn Thực chiến tại EMI (Kèm Khung Trả lời)</h5>
         <div class="table-wrap">
           <table>
             <thead><tr><th>#</th><th>Câu hỏi Phỏng vấn dễ gặp</th><th>Khung Trả lời Ghi điểm Cao (Chuẩn Tư duy Quản trị &amp; Dữ liệu)</th></tr></thead>
@@ -343,11 +356,11 @@ window.EMI_LEARNING_CONTENT = {
               <tr>
                 <td class="mono">Q6</td>
                 <td><strong>Em hiểu gì về cắt giảm lưới ở Gia Lai và cơ chế DPPA mới?</strong></td>
-                <td>Nêu đúng tên <strong>NSMO</strong> (tách từ A0 tháng 08/2024) điều độ lưới 220kV Pleiku 2 – Krông Buk; cắt giảm tập trung T11–T02 do lệch pha cung-cầu Tây Nguyên; và cập nhật đúng <strong>NĐ 57/2025 &amp; NĐ 243/2026</strong> về DPPA (đường dây riêng gỡ trần giá &amp; lưới quốc gia dùng hợp đồng CfD).</td>
+                <td>Nêu đúng tên <strong>NSMO</strong> (tách từ A0 tháng 08/2024) điều độ lưới 220kV Pleiku 2 – Krông Buk; cắt giảm tập trung T11–T02 do lệch pha cung-cầu Tây Nguyên; và cập nhật đúng <strong>NĐ 57/2025 &amp; NĐ 243/2026</strong> về DPPA (đường dây riêng gỡ trần giá &amp; lưới quốc gia dùng hợp đồng CfD) kết hợp giải pháp BESS.</td>
               </tr>
               <tr>
                 <td class="mono">Q7</td>
-                <td><strong>Nếu được giao đề tài cải tiến nhỏ trong 90 ngày, em sẽ chọn làm gì?</strong></td>
+                <td><strong>Nếu được giao đề tài cải tiến nhỏ trong kỳ thực tập, em sẽ chọn làm gì?</strong></td>
                 <td>Chọn bài toán nhỏ, đo được ROI ngay và an toàn dữ liệu: ví dụ <em>"Xây cổng kiểm định tự động (Excel/Python) cho báo cáo dữ liệu vận hành định kỳ kết hợp chuẩn hóa SOP và bảng theo dõi ngoại lệ"</em> — giúp giảm thời gian đối chiếu thủ công và triệt tiêu lỗi đơn vị/trùng dòng.</td>
               </tr>
               <tr>
