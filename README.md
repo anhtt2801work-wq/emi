@@ -1,1 +1,104 @@
-# emi
+# EMI WindOps AI-Audit — Portfolio Ứng tuyển Vị trí TRANS-06
+
+> **Hệ thống Chuẩn hóa Dữ liệu Vận hành Điện gió, Dashboard KPI Quản trị & Kiểm chứng AI Có trách nhiệm**  
+> Thiết kế chuyên biệt cho **Ban Tái cơ cấu và Chuyển đổi AI — Công ty Cổ phần Đầu tư EMI (`https://emi.com.vn`)**  
+> Vị trí mục tiêu: **TRANS-06 — Thực tập sinh Chuyển đổi số và AI (*Business Transformation & AI Intern*)**
+
+---
+
+## Tuyên bố Bảo mật & Dữ liệu Giả lập (Tuân thủ Mục 3 JD)
+
+- **100% dữ liệu vận hành trong dự án này là dữ liệu giả lập (*Synthetic / Simulated Data*)**, được hiệu chuẩn dựa trên các thông số công khai trên website chính thức `https://emi.com.vn` (Cụm điện gió **Nhơn Hòa 1 — 50 MW** & **Nhơn Hòa 2 — 50 MW** tại Chư Pưh, Gia Lai; 24 tua-bin **Vestas V150**; mốc công khai ~332.000 MWh/năm và ~256.000 tấn CO2 giảm phát thải/năm).
+- **KHÔNG** sử dụng dữ liệu SCADA thật, thông tin nội bộ, dữ liệu cá nhân hay tài khoản doanh nghiệp.
+
+---
+
+## Ánh xạ Trực tiếp Yêu cầu JD TRANS-06 ↔ Minh chứng Trong Dự án
+
+| Yêu cầu trong JD TRANS-06 | Minh chứng cụ thể trong Repository |
+|---|---|
+| **Hiểu mô hình kinh doanh & chỉ tiêu điện gió** | Bộ KPI chuẩn ngành (Capacity Factor, Technical Availability, Grid Curtailment, FIT 8,5 US cents/kWh, CO2 Avoided, O&M/MWh) trong [`data/clean/nhon_hoa_wind_ops_clean.xlsx`](data/clean/nhon_hoa_wind_ops_clean.xlsx) (sheet `KPI_Dictionary`) và [`docs/SOP_Data_Reporting_and_AI_Usage.md`](docs/SOP_Data_Reporting_and_AI_Usage.md). |
+| **Thu thập, làm sạch, đối chiếu dữ liệu & báo cáo sai lệch** | Pipeline Python [`src/etl_audit_pipeline.py`](src/etl_audit_pipeline.py) áp dụng **7 quy tắc kiểm toán dữ liệu**, phát hiện **186/186 lỗi**, tránh thổi phồng **+187,94%** sản lượng thô; mọi sai lệch ghi vết vào `Data_Audit_Log` (không tự ý bịa số liệu). |
+| **Kỹ năng Excel + Python + SQL + BI** | File Excel sạch có công thức động (`SUMIFS`, `AVERAGEIFS`, `IFERROR`), cơ sở dữ liệu SQLite + 5 truy vấn đối chiếu [`sql/kpi_queries.sql`](sql/kpi_queries.sql), và Web Dashboard tương tác [`docs/index.html`](docs/index.html). |
+| **Thử nghiệm AI có kiểm chứng (Responsible AI)** | Script [`src/ai_verification_demo.py`](src/ai_verification_demo.py) và báo cáo [`reports/01_executive_findings_and_ai_verification.md`](reports/01_executive_findings_and_ai_verification.md) chỉ rõ 4 lỗi điển hình của AI (trung bình không trọng số, mù đơn vị kWh/MWh, tự điền ô trống, nhầm cơ chế giá) và cách chặn bằng SQL/SOP. |
+| **Lập sơ đồ quy trình, SOP & tra cứu pháp lý có nguồn** | Tài liệu [`docs/SOP_Data_Reporting_and_AI_Usage.md`](docs/SOP_Data_Reporting_and_AI_Usage.md) gồm sơ đồ Mermaid, ma trận phân quyền RACI (giới hạn rõ phạm vi Thực tập sinh) và tóm tắt pháp lý QĐ 39/2018 (FIT), NĐ 57/2025 & 243/2026 (DPPA), QĐ 768/QĐ-TTg (Điều chỉnh QHĐ VIII) & NSMO kèm nguồn và ngày tra cứu. |
+| **Bài đánh giá tuyển dụng (Mục 7)** | Trả lời trọn vẹn yêu cầu: *làm sạch bảng Excel giả lập → tóm tắt 3 phát hiện trọng yếu → minh họa dùng AI hỗ trợ mà vẫn kiểm chứng kết quả*. |
+| **Tự học chuyên môn Điện gió & AI (Mục 1 & 6)** | **Trung tâm Kiến thức (Learning Hub)** gồm 4 giáo trình chuyên sâu trong [`docs/learning/`](docs/learning/) + Tab 5 tương tác trên Dashboard (Từ điển 25 thuật ngữ song ngữ, Mini Quiz 10 câu, Lộ trình 30 ngày), trích nguồn uy tín (Vestas, IEC 61400-26-1, IRENA/NREL, NIST AI RMF 1.0, NIST SP 800-82, NSMO, NĐ 57/2025 & 243/2026). |
+
+---
+
+## Tóm tắt 3 Phát hiện Kinh doanh & Vận hành Trọng yếu
+
+1. **Cắt giảm lưới (*Grid Curtailment*) tập trung cao độ mùa gió Đông Bắc (T11–T02):** Chiếm **22.952,1 MWh = 75,3%** tổng lượng cắt giảm cả năm (**30.499,7 MWh**, ước tính **64,81 tỷ VNĐ** doanh thu hụt), đạt đỉnh **14,34%** vào tháng 12.
+2. **Hai tua-bin suy giảm độ sẵn sàng mạn tính (`NH2-T09`, `NH1-T07`) & tối ưu lịch bảo trì:** `NH2-T09` (89,65%, lỗi Pitch Control) và `NH1-T07` (92,42%, lỗi Gearbox Vibration) kéo giảm hiệu suất đội; đồng thời bảo trì định kỳ trong mùa gió mạnh gây tổn thất cao gấp **3,8 lần** mùa gió thấp (T04–T06).
+3. **Rủi ro sai lệch báo cáo +187,94% nếu thiếu Data Quality Gate:** Chỉ 18 dòng nhập nhầm đơn vị `kWh → MWh` và 34 dòng trùng lặp đã làm tổng sản lượng thô bị thổi phồng từ **328.514,7 MWh** lên **945.921,5 MWh**.
+
+*(Xem chi tiết đầy đủ tại [`reports/01_executive_findings_and_ai_verification.md`](reports/01_executive_findings_and_ai_verification.md)).*
+
+---
+
+## Cấu trúc Dự án
+
+```text
+emi/
+├── data/
+│   ├── raw/
+│   │   └── nhon_hoa_wind_ops_raw.xlsx          # Dữ liệu giả lập thô (8,794 dòng, 7 nhóm lỗi)
+│   └── clean/
+│       ├── nhon_hoa_wind_ops_clean.xlsx        # Excel sạch 4 sheet (Executive_Summary có công thức động + Audit Log)
+│       └── emi_windops.db                      # Cơ sở dữ liệu SQLite phục vụ kiểm chứng SQL
+├── src/
+│   ├── generate_simulated_data.py              # Tạo dữ liệu giả lập chuẩn hóa theo Nhơn Hòa 1 & 2
+│   ├── etl_audit_pipeline.py                   # Pipeline 7 Data Quality Rules → Excel + SQLite + JSON
+│   └── ai_verification_demo.py                 # Kiểm thử & đối chiếu AI Output vs. SQL Ground Truth
+├── sql/
+│   └── kpi_queries.sql                         # 5 truy vấn SQL kiểm chứng KPI quản trị & Audit Log
+├── reports/
+│   ├── 01_executive_findings_and_ai_verification.md  # Báo cáo 3 phát hiện + Ma trận kiểm chứng AI
+│   └── ai_verification_output.json             # Kết quả chạy kiểm chứng AI dạng cấu trúc
+├── docs/
+│   ├── index.html                              # Interactive Web Dashboard 5 tab (sẵn sàng cho GitHub Pages)
+│   ├── data/
+│   │   ├── dashboard_data.json                 # Dữ liệu tổng hợp cho Dashboard
+│   │   └── dashboard_data.js                   # Bản nhúng JS hỗ trợ mở offline không lỗi CORS
+│   ├── learning/
+│   │   ├── 01_wind_power_business_and_ops.md   # Module 1: Kinh doanh, Vestas V150, KPI điện gió (IEC/IRENA/NREL)
+│   │   ├── 02_vietnam_power_market_and_legal.md # Module 2: Thị trường điện VN, NSMO, FIT, DPPA 2025-2026, QHĐ VIII
+│   │   ├── 03_transformation_ba_and_responsible_ai.md # Module 3: BA/SOP, 6 chiều Data Quality, NIST AI RMF & OT Security
+│   │   └── 04_30_day_onboarding_and_glossary.md # Module 4: Lộ trình tự học 30 ngày & Từ điển 25 thuật ngữ
+│   └── SOP_Data_Reporting_and_AI_Usage.md      # Quy trình SOP-TRANS-01, RACI & tra cứu pháp lý
+├── requirements.txt
+└── README.md
+```
+
+---
+
+## Hướng dẫn Chạy Tái lập (Reproducibility) & Triển khai Web Portfolio
+
+### 1. Chạy lại toàn bộ pipeline từ đầu (Python 3.10+)
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+# Bước 1: Tạo dữ liệu giả lập thô (Nhơn Hòa 1 & 2)
+python src/generate_simulated_data.py
+
+# Bước 2: Chạy pipeline làm sạch, kiểm toán 7 rules, xuất Excel + SQLite + Dashboard JSON
+python src/etl_audit_pipeline.py
+
+# Bước 3: Kiểm chứng KPI trực tiếp bằng SQL
+sqlite3 -header -column data/clean/emi_windops.db < sql/kpi_queries.sql
+
+# Bước 4: Chạy đối chiếu Responsible AI Verification
+python src/ai_verification_demo.py
+```
+
+### 2. Bật Interactive Web Dashboard trên GitHub Pages (đính kèm CV)
+
+1. Push repository lên GitHub (`main` branch).
+2. Vào **Settings → Pages → Build and deployment**:
+   - **Source:** `Deploy from a branch`
+   - **Branch:** `main` · **Folder:** `/docs` → nhấn **Save**.
+3. Sau ~1 phút, Dashboard tương tác sẽ chạy trực tiếp tại `https://<username>.github.io/emi/`.

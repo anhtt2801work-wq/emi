@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EMI WindOps Console | Business Transformation &amp; AI Portfolio (TRANS-06)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500;600&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+  <script src="./data/dashboard_data.js"></script>
+  <style>
+    :root {
+      /* EMI Teal & Emerald — Material Design 3 Light Tokens */
+      --primary: #0b3b3c;
+      --primary-container: #d3f2ee;
+      --on-primary-container: #063536;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+
+      --surface-canvas: #f5f7f8;
+      --surface: #ffffff;
+      --surface-variant: #eef3f4;
+      --surface-hover: rgba(13, 148, 136, 0.08);
+      --border: #dce3e5;
+      --border-strong: #c4d0d3;
+
+      --text: #182224;
+      --text-secondary: #4a5a5e;
+      --text-muted: #66777b;
+
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --danger: #c81e1e;
+      --danger-bg: #fee2e2;
+      --ok: #047857;
+      --ok-bg: #d1fae5;
+      --info: #0369a1;
+      --info-bg: #e0f2fe;
+
+      --topbar-h: 56px;
+      --sidebar-w: 252px;
+      --sidebar-collapsed-w: 68px;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --shadow-1: 0 1px 2px rgba(11, 59, 60, 0.06), 0 1px 3px rgba(11, 59, 60, 0.04);
+      --shadow-2: 0 4px 16px rgba(11, 59, 60, 0.12);
+    }
+
+    [data-theme="dark"] {
+      --primary: #5eead4;
+      --primary-container: #114344;
+      --on-primary-container: #ccfbf1;
+      --accent: #2dd4bf;
+      --accent-hover: #5eead4;
+
+      --surface-canvas: #0c1415;
+      --surface: #131e20;
+      --surface-variant: #1a282b;
+      --surface-hover: rgba(45, 212, 191, 0.10);
+      --border: #243538;
+      --border-strong: #334a4e;
+
+      --text: #e6f0f0;
+      --text-secondary: #a5babd;
+      --text-muted: #7f979b;
+
+      --warn: #fbbf24;
+      --warn-bg: rgba(245, 158, 11, 0.16);
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.16);
+      --ok: #34d399;
+      --ok-bg: rgba(16, 185, 129, 0.16);
+      --info: #38bdf8;
+      --info-bg: rgba(14, 165, 233, 0.16);
+
+      --shadow-1: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--surface-canvas);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Roboto', sans-serif;
+    }
+    .mono { font-family: 'Roboto Mono', monospace; font-size: 0.78rem; }
+    .ms {
+      font-family: 'Material Symbols Rounded';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 20px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      font-variation-settings: 'FILL' 0, 'wght' 450, 'GRAD' 0, 'opsz' 20;
+    }
+    .ms.filled { font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20; }
+
+    /* ================= TOP APP BAR (Google Cloud Console Style) ================= */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--topbar-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px 0 10px;
+      gap: 12px;
+      z-index: 100;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .icon-btn {
+      width: 38px; height: 38px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .icon-btn:hover { background: var(--surface-hover); color: var(--primary); }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--text);
+      padding: 4px 6px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 30px; height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0b3b3c 0%, #0d9488 100%);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+    }
+    .brand-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-title span { font-weight: 500; color: var(--text-secondary); }
+
+    .project-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-variant);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .project-pill .dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+    }
+
+    /* Global Search Bar */
+    .search-shell {
+      position: relative;
+      flex: 1;
+      max-width: 520px;
+      min-width: 180px;
+    }
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-variant);
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 0 14px;
+      height: 38px;
+      transition: all 0.16s ease;
+    }
+    .search-box:focus-within {
+      background: var(--surface);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
+    }
+    .search-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+    .search-box input::placeholder { color: var(--text-muted); }
+    .kbd-hint {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      padding: 1px 5px;
+      white-space: nowrap;
+    }
+    .search-dropdown {
+      position: absolute;
+      top: 44px; left: 0; right: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-2);
+      max-height: 340px;
+      overflow-y: auto;
+      display: none;
+      z-index: 200;
+      padding: 6px;
+    }
+    .search-dropdown.open { display: block; }
+    .search-hit {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+    .search-hit:hover { background: var(--surface-hover); }
+    .search-hit-main { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .search-hit-title { font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .search-hit-sub { font-size: 0.75rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sim-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--warn-bg);
+      color: var(--warn);
+      font-size: 0.74rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .avatar-chip {
+      width: 32px; height: 32px;
+      border-radius: 999px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+    }
+
+    /* ================= LAYOUT SHELL & SIDEBAR ================= */
+    .app-shell {
+      display: flex;
+      padding-top: var(--topbar-h);
+      min-height: 100vh;
+    }
+    .sidebar {
+      position: fixed;
+      top: var(--topbar-h);
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 12px 10px;
+      overflow-y: auto;
+      transition: width 0.2s cubic-bezier(0.2, 0, 0, 1);
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    body.sidebar-collapsed .sidebar { width: var(--sidebar-collapsed-w); }
+    .nav-section-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 12px 12px 6px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    body.sidebar-collapsed .nav-section-label { opacity: 0; height: 10px; padding: 4px 0; }
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 12px;
+      margin-bottom: 3px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-item:hover { background: var(--surface-hover); color: var(--text); }
+    .nav-item.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+    .nav-item .ms { flex-shrink: 0; }
+    body.sidebar-collapsed .nav-item { justify-content: center; padding: 10px; }
+    body.sidebar-collapsed .nav-label { display: none; }
+
+    .sidebar-foot {
+      border-top: 1px solid var(--border);
+      padding: 10px 8px 4px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+    body.sidebar-collapsed .sidebar-foot { display: none; }
+
+    /* ================= MAIN WORKSPACE ================= */
+    .workspace {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      transition: margin-left 0.2s cubic-bezier(0.2, 0, 0, 1);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    body.sidebar-collapsed .workspace { margin-left: var(--sidebar-collapsed-w); }
+
+    /* Breadcrumb / Context Subbar */
+    .subbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .breadcrumbs strong { color: var(--text); font-weight: 600; }
+    .subbar-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .content {
+      padding: 20px 24px 48px;
+      max-width: 1420px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .tab-panel { display: none; animation: fadeIn 0.18s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ================= MATERIAL 3 FILTER CHIPS ================= */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      box-shadow: var(--shadow-1);
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .chip-group-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-right: 4px;
+    }
+    .chip-divider {
+      width: 1px; height: 22px; background: var(--border); margin: 0 8px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .chip:hover { background: var(--surface-hover); color: var(--text); }
+    .chip.selected {
+      background: var(--primary-container);
+      border-color: transparent;
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+    .chip .ms { font-size: 16px; }
+
+    /* ================= KPI CARDS (High-Density Cloud Ops) ================= */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      box-shadow: var(--shadow-1);
+      transition: border-color 0.15s ease;
+    }
+    .kpi-card:hover { border-color: var(--accent); }
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .kpi-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .kpi-icon {
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: grid;
+      place-items: center;
+    }
+    .kpi-card.warn .kpi-icon { background: var(--warn-bg); color: var(--warn); }
+    .kpi-card.danger .kpi-icon { background: var(--danger-bg); color: var(--danger); }
+    .kpi-value {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.48rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 8px;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* ================= CARDS, CHARTS & TABLES ================= */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-1);
+      margin-bottom: 16px;
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .chart-box { position: relative; height: 300px; width: 100%; }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th {
+      background: var(--surface-variant);
+      color: var(--text-secondary);
+      font-weight: 600;
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--text);
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: var(--surface-hover); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill.critical { background: var(--danger-bg); color: var(--danger); }
+    .pill.high { background: var(--warn-bg); color: var(--warn); }
+    .pill.medium { background: var(--warn-bg); color: var(--warn); }
+    .pill.low { background: var(--info-bg); color: var(--info); }
+    .pill.ok { background: var(--ok-bg); color: var(--ok); }
+
+    .inline-input {
+      font-family: inherit;
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+    }
+    .inline-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(13,148,136,0.14); }
+
+    /* Findings, Flow & Quiz */
+    .finding-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .finding-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-1);
+    }
+    .finding-card.f1 { border-left-color: #d97706; }
+    .finding-card.f2 { border-left-color: #dc2626; }
+    .finding-card.f3 { border-left-color: var(--accent); }
+    .finding-tag { font-size: 0.71rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 5px; }
+    .finding-card h3 { font-size: 0.94rem; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .finding-card p { font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 10px; }
+    .finding-metric {
+      background: var(--surface-variant);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+    }
+    .flow-step {
+      background: var(--surface-variant);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px;
+    }
+    .flow-step .step-idx { font-size: 0.7rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
+    .flow-step h4 { font-size: 0.86rem; color: var(--text); margin: 4px 0; }
+    .flow-step p { font-size: 0.77rem; color: var(--text-secondary); }
+
+    .quiz-score-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      background: var(--primary-container); color: var(--on-primary-container);
+      border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; font-size: 0.84rem;
+    }
+    .m3-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--accent); color: #ffffff; border: none; border-radius: 999px;
+      padding: 7px 14px; font-family: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+    .m3-btn:hover { background: var(--accent-hover); }
+    .quiz-item {
+      background: var(--surface-variant); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px; margin-bottom: 10px;
+    }
+    .quiz-q { font-size: 0.88rem; font-weight: 600; color: var(--text); margin-bottom: 9px; }
+    .quiz-opts { display: grid; gap: 6px; }
+    .quiz-opt {
+      text-align: left; font-family: inherit; font-size: 0.82rem; padding: 8px 12px;
+      border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface);
+      color: var(--text); cursor: pointer; transition: all 0.14s ease;
+    }
+    .quiz-opt:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-hover); }
+    .quiz-opt.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+    .quiz-opt.wrong { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+    .quiz-exp {
+      margin-top: 8px; padding: 8px 11px; border-radius: 8px; font-size: 0.79rem;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text-secondary); display: none;
+    }
+    .quiz-exp.show { display: block; }
+
+    .source-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
+    .source-item {
+      background: var(--surface-variant); border: 1px solid var(--border); border-radius: 9px;
+      padding: 11px 13px; font-size: 0.79rem; color: var(--text-secondary);
+    }
+    .source-item a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    .source-item a:hover { text-decoration: underline; }
+
+    /* Snackbar */
+    .snackbar {
+      position: fixed;
+      bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: #1e292b; color: #f8fafc; padding: 10px 18px; border-radius: 8px;
+      font-size: 0.82rem; box-shadow: var(--shadow-2); opacity: 0; pointer-events: none;
+      transition: all 0.2s ease; z-index: 300;
+    }
+    .snackbar.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 900px) {
+      .project-pill, .sim-chip, .kbd-hint { display: none; }
+      .sidebar { width: var(--sidebar-collapsed-w); }
+      .sidebar .nav-label, .sidebar .nav-section-label, .sidebar .sidebar-foot { display: none; }
+      .sidebar .nav-item { justify-content: center; padding: 10px; }
+      .workspace { margin-left: var(--sidebar-collapsed-w); }
+      .grid-2 { grid-template-columns: 1fr; }
+      .content { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP APP BAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" id="sidebarToggle" title="Thu gọn / Mở rộng thanh điều hướng" aria-label="Toggle sidebar">
+        <span class="ms">menu</span>
+      </button>
+      <a href="#overview" class="brand-link" onclick="switchTab('overview'); return false;">
+        <div class="brand-mark">E</div>
+        <div class="brand-title">EMI WindOps <span>Console</span></div>
+      </a>
+      <div class="project-pill" title="Cụm dự án tham chiếu công khai">
+        <span class="dot"></span>
+        <span>emi-nhon-hoa-100mw</span>
+      </div>
+    </div>
+
+    <div class="search-shell">
+      <div class="search-box">
+        <span class="ms" style="color:var(--text-muted);font-size:18px;">search</span>
+        <input type="search" id="globalSearch" placeholder="Tìm nhanh tua-bin (NH2-T09), lỗi (UNIT_MISMATCH) hoặc thuật ngữ (NSMO)..." autocomplete="off" />
+        <span class="kbd-hint">/</span>
+      </div>
+      <div class="search-dropdown" id="searchDropdown"></div>
+    </div>
+
+    <div class="topbar-right">
+      <span class="sim-chip" title="100% dữ liệu giả lập, không kết nối SCADA thật">
+        <span class="ms" style="font-size:15px;">verified_user</span>
+        Simulated · No SCADA
+      </span>
+      <button class="icon-btn" id="themeToggle" title="Chuyển chế độ Sáng / Tối (Material 3)" aria-label="Toggle dark mode">
+        <span class="ms" id="themeIcon">dark_mode</span>
+      </button>
+      <div class="avatar-chip" title="Portfolio ứng tuyển TRANS-06">T6</div>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- COLLAPSIBLE LEFT NAVIGATION DRAWER -->
+    <aside class="sidebar" aria-label="Điều hướng chính">
+      <div>
+        <div class="nav-section-label">Vận hành &amp; Dữ liệu</div>
+        <button class="nav-item active" data-tab="overview" title="Tổng quan KPI Điện gió">
+          <span class="ms filled">monitoring</span>
+          <span class="nav-label">Tổng quan KPI</span>
+        </button>
+        <button class="nav-item" data-tab="audit" title="Kiểm toán Dữ liệu (7 Rules)">
+          <span class="ms">fact_check</span>
+          <span class="nav-label">Kiểm toán Dữ liệu</span>
+        </button>
+
+        <div class="nav-section-label">Phân tích &amp; Quản trị</div>
+        <button class="nav-item" data-tab="findings" title="Ba Phát hiện & Kiểm chứng AI">
+          <span class="ms">auto_awesome</span>
+          <span class="nav-label">3 Phát hiện &amp; AI</span>
+        </button>
+        <button class="nav-item" data-tab="sop" title="Quy trình SOP & Pháp lý">
+          <span class="ms">policy</span>
+          <span class="nav-label">SOP &amp; Pháp lý</span>
+        </button>
+
+        <div class="nav-section-label">Năng lực chuyên môn</div>
+        <button class="nav-item" data-tab="learning" title="Trung tâm Kiến thức (Learning Hub)">
+          <span class="ms">school</span>
+          <span class="nav-label">Trung tâm Kiến thức</span>
+        </button>
+      </div>
+
+      <div class="sidebar-foot">
+        <div><strong>TRANS-06 Portfolio</strong></div>
+        <div>Nhơn Hòa 1 &amp; 2 · 24 × Vestas V150</div>
+        <div id="meta-generated" style="margin-top:4px;">SQLite + Excel Verified</div>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="workspace">
+      <div class="subbar">
+        <div class="breadcrumbs">
+          <span>EMI WindOps</span>
+          <span class="ms" style="font-size:16px;">chevron_right</span>
+          <span>Gia Lai Cluster (100 MW)</span>
+          <span class="ms" style="font-size:16px;">chevron_right</span>
+          <strong id="breadcrumbCurrent">Tổng quan KPI Điện gió</strong>
+        </div>
+        <div class="subbar-meta">
+          <span>FIT giả định: <strong>8,5 US¢/kWh</strong> (~2.125 VNĐ/kWh)</span>
+          <span>·</span>
+          <span>CO2: <strong>0,7711 tấn/MWh</strong></span>
+        </div>
+      </div>
+
+      <main class="content">
+        <!-- TAB 1: EXECUTIVE OVERVIEW -->
+        <section id="tab-overview" class="tab-panel active">
+          <div class="toolbar">
+            <div class="chip-row" id="farmChips">
+              <span class="chip-group-label">Nhà máy</span>
+              <button type="button" class="chip selected" data-farm="ALL"><span class="ms">check</span>Tất cả (100 MW)</button>
+              <button type="button" class="chip" data-farm="NH1">Nhơn Hòa 1 (50 MW)</button>
+              <button type="button" class="chip" data-farm="NH2">Nhơn Hòa 2 (50 MW)</button>
+            </div>
+            <div class="chip-row" id="quarterChips">
+              <span class="chip-group-label">Kỳ 2025</span>
+              <button type="button" class="chip selected" data-q="ALL"><span class="ms">check</span>Cả năm</button>
+              <button type="button" class="chip" data-q="Q1">Q1</button>
+              <button type="button" class="chip" data-q="Q2">Q2 (Gió thấp)</button>
+              <button type="button" class="chip" data-q="Q3">Q3</button>
+              <button type="button" class="chip" data-q="Q4">Q4 (Gió mạnh)</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="kpiGrid"></div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title"><span class="ms" style="color:var(--accent);">bar_chart</span>Sản lượng Phát sạch, Cắt giảm lưới &amp; Tốc độ gió</div>
+                  <div class="card-desc">Tính mùa vụ Tây Nguyên: mùa gió Đông Bắc (T11–T02) sản lượng cao nhưng cắt giảm lưới đạt đỉnh 14,34%</div>
+                </div>
+              </div>
+              <div class="chart-box"><canvas id="monthlyChart"></canvas></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title"><span class="ms" style="color:var(--accent);">wind_power</span>Độ sẵn sàng Kỹ thuật (Availability %) — 24 Tua-bin Vestas V150</div>
+                  <div class="card-desc">Cảnh báo đỏ: NH2-T09 (89,65%) và NH1-T07 (92,42%) tụt sâu dưới ngưỡng chuẩn ngành 97%</div>
+                </div>
+              </div>
+              <div class="chart-box"><canvas id="turbineChart"></canvas></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: DATA QUALITY AUDIT -->
+        <section id="tab-audit" class="tab-panel">
+          <div class="kpi-grid" id="auditKpiGrid"></div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title"><span class="ms" style="color:var(--accent);">rule</span>Phân bổ 186 Lỗi Dữ liệu theo 7 Quy tắc Kiểm định</div>
+                  <div class="card-desc">Mọi lỗi đều được ghi vết trong Data_Audit_Log — tuân thủ nguyên tắc không tự ý bịa số liệu</div>
+                </div>
+              </div>
+              <div class="chart-box"><canvas id="auditRuleChart"></canvas></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title"><span class="ms" style="color:var(--danger);">compare_arrows</span>Tác động Làm sạch: Tổng Sản lượng Trước vs. Sau</div>
+                  <div class="card-desc">Chỉ 18 dòng nhầm đơn vị kWh→MWh và 34 dòng trùng đủ làm sai lệch +187,94% báo cáo điều hành</div>
+                </div>
+              </div>
+              <div class="chart-box"><canvas id="beforeAfterChart"></canvas></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title"><span class="ms" style="color:var(--accent);">receipt_long</span>Tra cứu Nhật ký Kiểm toán Dữ liệu (Data_Audit_Log)</div>
+                <div class="card-desc">Bấm chọn filter chip hoặc nhập từ khóa để kiểm tra dòng Excel gốc và lý do xử lý</div>
+              </div>
+              <input type="search" class="inline-input" id="auditSearch" placeholder="Lọc theo Record ID, tua-bin..." />
+            </div>
+            <div class="chip-row" id="ruleChips" style="margin-bottom:12px;"></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Dòng Excel</th><th>Record ID</th><th>Quy tắc</th><th>Mức độ</th>
+                    <th>Trường dữ liệu</th><th>Giá trị thô</th><th>Kết quả xử lý</th><th>Lý do kiểm định</th>
+                  </tr>
+                </thead>
+                <tbody id="auditTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: 3 FINDINGS & AI VERIFICATION -->
+        <section id="tab-findings" class="tab-panel">
+          <div class="finding-grid" id="findingsGrid"></div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title"><span class="ms" style="color:var(--accent);">verified</span>Ma trận Kiểm chứng AI Có trách nhiệm (Human-in-the-Loop)</div>
+                <div class="card-desc">Minh họa cách dùng AI tăng tốc công việc nhưng luôn chặn sai sót bằng kiểm chứng chéo SQL/Python/Excel</div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Mã</th><th>Tác vụ dùng AI hỗ trợ</th><th>Lỗi / Giới hạn của AI Output</th><th>Kết quả kiểm chứng chéo (SQL / SOP Truth)</th><th>Trạng thái</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="mono">AI-CHK-01</td>
+                    <td>Tính Capacity Factor (CF%) năm của Nhơn Hòa 1</td>
+                    <td>AI dùng trung bình cộng không trọng số (AVERAGE theo ngày/tháng), gây lệch kết quả khi số ngày/tháng khác nhau.</td>
+                    <td>SQL <span class="mono">SUM(net_mwh)/SUM(rated_mw*24)</span> = <strong>39,08%</strong> (khớp công thức SUMIFS Excel).</td>
+                    <td><span class="pill ok">Đã bắt lỗi &amp; sửa</span></td>
+                  </tr>
+                  <tr>
+                    <td class="mono">AI-CHK-02</td>
+                    <td>Tóm tắt tổng sản lượng từ file Excel thô</td>
+                    <td>Nếu nạp thẳng bảng thô vào AI, AI cộng gộp 18 dòng kWh và 34 dòng trùng → báo cáo sai <strong>945.921,5 MWh (+187,94%)</strong>.</td>
+                    <td>Chạy rule trần vật lý Vestas V150 (≤ 100,8 MWh/ngày) trước khi dùng AI diễn giải → <strong>328.514,7 MWh</strong>.</td>
+                    <td><span class="pill ok">Đã bắt lỗi &amp; sửa</span></td>
+                  </tr>
+                  <tr>
+                    <td class="mono">AI-CHK-03</td>
+                    <td>Xử lý 32 dòng bị thiếu sản lượng / tốc độ gió</td>
+                    <td>AI gợi ý tự điền trung bình tháng (mean imputation) để bảng không còn ô trống.</td>
+                    <td>Chặn theo <strong>SOP-TRANS-01</strong>: cách ly 32 dòng vào Audit Log gửi chuyên viên đối chiếu đồng hồ; không tự bịa số.</td>
+                    <td><span class="pill high">Chặn theo SOP</span></td>
+                  </tr>
+                  <tr>
+                    <td class="mono">AI-CHK-04</td>
+                    <td>Soạn đoạn phân tích pháp lý cơ chế giá điện</td>
+                    <td>AI nhầm lẫn áp khung giá chuyển tiếp (QĐ 21/2023) cho dự án Nhơn Hòa 1.</td>
+                    <td>Đối chiếu COD <strong>14–22/10/2021</strong> trên emi.com.vn (trước hạn 01/11/2021) → áp dụng <strong>FIT 8,5 US¢/kWh</strong> (QĐ 39/2018).</td>
+                    <td><span class="pill ok">Đã bắt lỗi &amp; sửa</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title"><span class="ms" style="color:var(--accent);">calendar_month</span>Chi phí Cơ hội Lịch Bảo trì Định kỳ (Mùa gió mạnh vs. Mùa gió thấp)</div>
+                <div class="card-desc">Bằng chứng định lượng cho đề xuất chuyển toàn bộ Scheduled Maintenance về cửa sổ T04–T06</div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Mùa gió</th><th>Số ngày-tua-bin bảo trì</th><th>Sản lượng tiềm năng TB / ngày</th><th>Tổng sản lượng tổn thất (MWh)</th><th>Doanh thu ước tính thất thoát (Triệu VNĐ)</th></tr>
+                </thead>
+                <tbody id="maintTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: SOP & LEGAL -->
+        <section id="tab-sop" class="tab-panel">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title"><span class="ms" style="color:var(--accent);">account_tree</span>SOP-TRANS-01: Luồng Quy trình Chuẩn hóa Dữ liệu &amp; Kiểm soát AI</div>
+                <div class="card-desc">Thiết kế bám sát phạm vi quyền hạn của Thực tập sinh Ban Tái cơ cấu và Chuyển đổi AI</div>
+              </div>
+            </div>
+            <div class="flow-steps">
+              <div class="flow-step"><div class="step-idx">Bước 1</div><h4>Tiếp nhận Dữ liệu</h4><p>Chỉ nhận file mẫu/giả lập được cấp quyền. Không kết nối SCADA thật, không dùng tài khoản chung.</p></div>
+              <div class="flow-step"><div class="step-idx">Bước 2</div><h4>Kiểm định 7 Rules</h4><p>Chạy pipeline Python kiểm tra khóa trùng, định dạng, trần vật lý 100,8 MWh/ngày và cân bằng năng lượng.</p></div>
+              <div class="flow-step"><div class="step-idx">Bước 3</div><h4>Cách ly Sai lệch</h4><p>Ghi vết 100% lỗi vào Data_Audit_Log. Dòng thiếu/sai vật lý được cách ly để chuyên viên xác minh.</p></div>
+              <div class="flow-step"><div class="step-idx">Bước 4</div><h4>AI Hỗ trợ có Guardrail</h4><p>Dùng AI trên dữ liệu sạch/ẩn danh để soạn nháp báo cáo — luôn đối chiếu lại bằng SQL/Excel.</p></div>
+              <div class="flow-step"><div class="step-idx">Bước 5</div><h4>Trình duyệt Nội bộ</h4><p>Xuất Excel công thức + Dashboard trình chuyên viên hướng dẫn &amp; Trưởng ban phê duyệt (không tự công bố).</p></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title"><span class="ms" style="color:var(--accent);">gavel</span>Tra cứu Pháp lý &amp; Thị trường Điện gió Việt Nam (Cập nhật 26/12/2026)</div>
+                <div class="card-desc">Cơ sở thiết kế chỉ tiêu quản trị và mô hình doanh thu cho cụm nhà máy EMI</div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Văn bản / Nguồn</th><th>Nội dung cốt lõi liên quan đến EMI</th><th>Giả định áp dụng trong dự án</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>emi.com.vn</strong><br/><span class="mono">Nhơn Hòa 1 &amp; 2</span></td><td>+100 MW vận hành tại Chư Pưh, Gia Lai (~332.000 MWh/năm, giảm ~256.000 tấn CO2/năm); NH1 gồm 12 × Vestas V150, TBA 33/220kV, COD 14–22/10/2021.</td><td>Dùng làm thông số hiệu chuẩn bộ dữ liệu giả lập 24 tua-bin năm 2025.</td></tr>
+                  <tr><td><strong>QĐ 39/2018/QĐ-TTg</strong><br/><span class="mono">Cơ chế giá FIT</span></td><td>Điện gió trên bờ COD trước 01/11/2021 hưởng giá FIT <strong>8,5 US cents/kWh</strong> trong 20 năm.</td><td>Quy đổi tỷ giá giả định 25.000 VNĐ/USD = 2.125.000 VNĐ/MWh.</td></tr>
+                  <tr><td><strong>NĐ 57/2025 &amp; 243/2026</strong><br/><span class="mono">Cơ chế DPPA mới nhất</span></td><td>Thay thế NĐ 80/2024; cho phép bán điện tái tạo trực tiếp qua đường dây riêng (đã gỡ trần giá) hoặc lưới quốc gia (điện gió ≥ 10 MW, khách hàng ≥ 200.000 kWh/tháng, mở rộng KCN/KCX).</td><td>Định hướng thương mại dài hạn cho dự án mở rộng / giai đoạn hậu FIT.</td></tr>
+                  <tr><td><strong>QĐ 768/QĐ-TTg &amp; NSMO</strong><br/><span class="mono">Điều chỉnh QHĐ VIII (2025)</span></td><td>Điều chỉnh Quy hoạch điện VIII (từ QĐ 500/QĐ-TTg), đẩy mạnh lưới 220kV–500kV Tây Nguyên; <strong>NSMO</strong> (tách từ A0 - 08/2024) trực thuộc Bộ Công Thương điều độ hệ thống điện.</td><td>Giải thích cơ chế lệnh cắt giảm lưới mùa gió Đông Bắc tại Gia Lai.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: LEARNING HUB -->
+        <section id="tab-learning" class="tab-panel">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title"><span class="ms" style="color:var(--accent);">route</span>Lộ trình Tự học 30 Ngày (Khớp Mục 6 JD TRANS-06)</div>
+                <div class="card-desc">Bám sát kỳ vọng 30 ngày đầu của Ban Tái cơ cấu &amp; Chuyển đổi AI — EMI (4 giáo trình đầy đủ trong <span class="mono">docs/learning/</span>)</div>
+              </div>
+            </div>
+            <div class="flow-steps">
+              <div class="flow-step"><div class="step-idx">Tuần 1 · Module 1</div><h4>Kinh doanh &amp; Kỹ thuật Điện gió</h4><p>Chuỗi giá trị IPP, Vestas V150-4.2MW, Power Curve, CF, IEC 61400-26 (TBA vs PBA) và P50/P90.</p></div>
+              <div class="flow-step"><div class="step-idx">Tuần 2 · Module 2</div><h4>Thị trường Điện &amp; Pháp lý VN</h4><p>EVN / NSMO (A0 cũ) / EPTC; QĐ 39/2018 FIT, Luật Điện lực 61/2024, QHĐ VIII điều chỉnh &amp; DPPA.</p></div>
+              <div class="flow-step"><div class="step-idx">Tuần 3 · Module 3</div><h4>Data Quality, SOP &amp; SQL/Excel</h4><p>6 chiều Data Quality, lưu đồ As-Is/To-Be, chạy pipeline kiểm toán 186 lỗi và đối chiếu SQL.</p></div>
+              <div class="flow-step"><div class="step-idx">Tuần 4 · Module 4</div><h4>Responsible AI &amp; Bảo mật OT</h4><p>NIST AI RMF 1.0 (Govern-Map-Measure-Manage), bảo mật SCADA (NIST SP 800-82) &amp; đạt ≥ 90% Mini Quiz.</p></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title"><span class="ms" style="color:var(--accent);">menu_book</span>Từ điển Thuật ngữ Song ngữ (25 Thuật ngữ Cốt lõi)</div>
+                <div class="card-desc">Bấm chọn nhóm hoặc gõ từ khóa để tra cứu nhanh khi ôn phỏng vấn</div>
+              </div>
+              <input type="search" class="inline-input" id="glossarySearch" placeholder="Tìm thuật ngữ (NSMO, P90, NIST)..." />
+            </div>
+            <div class="chip-row" id="glossaryChips" style="margin-bottom:12px;">
+              <button type="button" class="chip selected" data-cat="ALL"><span class="ms">check</span>Tất cả (25)</button>
+              <button type="button" class="chip" data-cat="Kỹ thuật & Vận hành">Kỹ thuật &amp; Vận hành</button>
+              <button type="button" class="chip" data-cat="KPI & Tài chính">KPI &amp; Tài chính</button>
+              <button type="button" class="chip" data-cat="Thị trường & Pháp lý">Thị trường &amp; Pháp lý</button>
+              <button type="button" class="chip" data-cat="BA & Responsible AI">BA &amp; Responsible AI</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Thuật ngữ (EN / VI)</th><th>Nhóm</th><th>Giải thích &amp; Ứng dụng thực tế tại EMI</th></tr></thead>
+                <tbody id="glossaryTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title"><span class="ms" style="color:var(--accent);">quiz</span>Mini Quiz Kiểm tra Nhanh (10 Câu hỏi Thực chiến TRANS-06)</div>
+                <div class="card-desc">Chọn đáp án để xem giải thích chi tiết và nguồn trích dẫn uy tín ngay lập tức</div>
+              </div>
+            </div>
+            <div class="quiz-score-bar">
+              <span id="quizScoreText">Tiến độ: <strong>0 / 10</strong> câu đã trả lời · Đúng: <strong>0</strong></span>
+              <button class="m3-btn" id="quizResetBtn" type="button"><span class="ms" style="font-size:16px;">refresh</span>Làm lại Quiz</button>
+            </div>
+            <div id="quizContainer"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title"><span class="ms" style="color:var(--accent);">library_books</span>Danh mục Nguồn Tham khảo Uy tín (Authoritative Sources)</div>
+                <div class="card-desc">Toàn bộ kiến thức và câu hỏi kiểm tra được đối chiếu từ nguồn chính thống (cập nhật 26/12/2026)</div>
+              </div>
+            </div>
+            <div class="source-list">
+              <div class="source-item"><a href="https://emi.com.vn/nhon-hoa-1/" target="_blank" rel="noopener">EMI Investment JSC (emi.com.vn)</a><br/>Thông số công khai Nhơn Hòa 1 &amp; 2 (100 MW, 24 × Vestas V150, COD 10/2021).</div>
+              <div class="source-item"><a href="https://webstore.iec.ch/en/publication/62548" target="_blank" rel="noopener">IEC 61400-26-1:2019</a><br/>Tiêu chuẩn quốc tế về Time-based &amp; Production-based Availability cho điện gió.</div>
+              <div class="source-item"><a href="https://www.irena.org/" target="_blank" rel="noopener">IRENA &amp; NREL</a><br/>Chuẩn đánh giá sản lượng P50/P90, Capacity Factor và chi phí quy dẫn LCOE.</div>
+              <div class="source-item"><a href="https://www.nist.gov/itl/ai-risk-management-framework/nist-ai-rmf-playbook" target="_blank" rel="noopener">NIST AI RMF 1.0 (NIST AI 100-1)</a><br/>Khung quản trị rủi ro AI có trách nhiệm (Govern – Map – Measure – Manage).</div>
+              <div class="source-item"><a href="https://csrc.nist.gov/pubs/sp/800/82/r3/final" target="_blank" rel="noopener">NIST SP 800-82 Rev. 3</a><br/>Hướng dẫn bảo mật hệ thống công nghệ vận hành (OT/SCADA) trong nhà máy điện.</div>
+              <div class="source-item"><a href="https://xaydungchinhsach.chinhphu.vn/tach-trung-tam-dieu-do-he-thong-dien-quoc-gia-tu-evn-va-chu-truong-thanh-lap-cong-ty-moi-119240804171223846.htm" target="_blank" rel="noopener">Chính phủ / MOIT / GV Lawyers (2024–2026)</a><br/>Thành lập NSMO, Luật Điện lực 61/2024, QĐ 768/QĐ-TTg, NĐ 57/2025 &amp; NĐ 243/2026 (DPPA).</div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="snackbar" id="snackbar"></div>
+
+  <script>
+    let DATA = null;
+    let selectedFarm = 'ALL';
+    let selectedQuarter = 'ALL';
+    let selectedRule = 'ALL';
+    let selectedGlossaryCat = 'ALL';
+    let monthlyChart = null, turbineChart = null, auditRuleChart = null, beforeAfterChart = null;
+
+    const TAB_TITLES = {
+      overview: 'Tổng quan KPI Điện gió',
+      audit: 'Kiểm toán Dữ liệu (7 Rules)',
+      findings: 'Ba Phát hiện & Kiểm chứng AI',
+      sop: 'Quy trình SOP & Pháp lý',
+      learning: 'Trung tâm Kiến thức (Learning Hub)',
+    };
+
+    const GLOSSARY = [
+      { term: 'IPP (Independent Power Producer) — Chủ đầu tư phát điện độc lập', cat: 'Thị trường & Pháp lý', desc: 'Doanh nghiệp đầu tư, sở hữu và vận hành nhà máy điện để bán điện (như EMI với Nhơn Hòa 1 & 2).' },
+      { term: 'COD (Commercial Operation Date) — Ngày vận hành thương mại', cat: 'Thị trường & Pháp lý', desc: 'Mốc hoàn tất thử nghiệm, hòa lưới bán điện thương mại; quyết định quyền hưởng FIT (Nhơn Hòa 1 COD 14–22/10/2021).' },
+      { term: 'PPA (Power Purchase Agreement) — Hợp đồng mua bán điện', cat: 'Thị trường & Pháp lý', desc: 'Hợp đồng dài hạn (20 năm) quy định giá điện, đo đếm và thanh toán giữa chủ đầu tư và EVN/EPTC.' },
+      { term: 'FIT (Feed-in Tariff) — Biểu giá mua điện ưu đãi', cat: 'Thị trường & Pháp lý', desc: 'Giá mua điện cố định 8,5 US cents/kWh (QĐ 39/2018/QĐ-TTg) cho điện gió trên bờ COD trước 01/11/2021.' },
+      { term: 'DPPA (Direct Power Purchase Agreement) — Mua bán điện trực tiếp', cat: 'Thị trường & Pháp lý', desc: 'Bán điện tái tạo trực tiếp cho khách hàng lớn qua đường dây riêng hoặc lưới quốc gia (NĐ 57/2025 & NĐ 243/2026).' },
+      { term: 'NSMO (trước đây là A0) — Vận hành HTĐ & Thị trường điện QG', cat: 'Thị trường & Pháp lý', desc: 'Tách khỏi EVN tháng 08/2024 trực thuộc Bộ Công Thương; chịu trách nhiệm điều độ và lệnh cắt giảm công suất.' },
+      { term: 'PDP8 Revised — Điều chỉnh Quy hoạch điện VIII', cat: 'Thị trường & Pháp lý', desc: 'Phê duyệt theo QĐ 768/QĐ-TTg (15/04/2025), mở rộng điện gió, BESS và giải tỏa lưới 220kV–500kV Tây Nguyên.' },
+      { term: 'Capacity Factor (CF) — Hệ số công suất', cat: 'KPI & Tài chính', desc: 'Tỷ lệ sản lượng phát thực tế / (Công suất đặt × Giờ). Luôn tính tổng trọng số, không dùng trung bình cộng.' },
+      { term: 'Time-based Availability (TBA) — Độ sẵn sàng theo thời gian', cat: 'KPI & Tài chính', desc: '% thời gian tua-bin sẵn sàng phát điện theo chuẩn IEC 61400-26-1:2019 (mục tiêu ≥ 97%).' },
+      { term: 'Production-based Availability (PBA) — Độ sẵn sàng theo sản lượng', cat: 'KPI & Tài chính', desc: '% sản lượng thực tế / sản lượng khả dụng; phản ánh đúng thiệt hại doanh thu khi dừng máy mùa gió mạnh.' },
+      { term: 'P50 / P90 Energy Yield — Xác suất vượt ngưỡng sản lượng', cat: 'KPI & Tài chính', desc: 'P50 là kịch bản trung vị (chủ đầu tư dùng tính IRR); P90 thận trọng hơn (ngân hàng dùng thẩm định trả nợ DSCR).' },
+      { term: 'LCOE (Levelized Cost of Energy) — Chi phí điện quy dẫn', cat: 'KPI & Tài chính', desc: 'Tổng chi phí vòng đời CAPEX + OPEX chiết khấu chia tổng sản lượng (USD hoặc VNĐ/MWh).' },
+      { term: 'Grid Curtailment — Cắt giảm công suất lưới', cat: 'Kỹ thuật & Vận hành', desc: 'Lượng điện buộc phải giảm phát theo lệnh NSMO do quá tải lưới 220kV/500kV dù gió mạnh.' },
+      { term: 'Power Curve — Đường cong công suất', cat: 'Kỹ thuật & Vận hành', desc: 'Quan hệ gió (m/s) – công suất (MW): Cut-in (~3 m/s), Rated (~11–12,5 m/s), Cut-out (~25 m/s); công suất tỷ lệ v³.' },
+      { term: 'Vestas V150-4.2MW', cat: 'Kỹ thuật & Vận hành', desc: 'Dòng tua-bin lắp tại Nhơn Hòa 1 (đường kính rotor 150 m), trần sản lượng vật lý ~100,8 MWh/ngày/tua-bin.' },
+      { term: 'Wake Effect — Hiệu ứng dòng xoáy', cat: 'Kỹ thuật & Vận hành', desc: 'Tua-bin đứng trước làm chậm và nhiễu động gió tới tua-bin đứng sau, gây hao hụt ~5–10% sản lượng cụm.' },
+      { term: 'Pitch / Yaw System — Chỉnh góc cánh / Xoay hướng gió', cat: 'Kỹ thuật & Vận hành', desc: 'Pitch điều chỉnh góc cánh đón gió/hãm bão; Yaw xoay nacelle đón gió vuông góc.' },
+      { term: 'O&M (Operations & Maintenance) — Vận hành & Bảo trì', cat: 'Kỹ thuật & Vận hành', desc: 'Quản lý bảo trì phòng ngừa (Preventive — nên đặt mùa gió thấp T04–T06) và sửa chữa sự cố (Corrective).' },
+      { term: 'BESS (Battery Energy Storage System) — Lưu trữ năng lượng', cat: 'Kỹ thuật & Vận hành', desc: 'Tích trữ điện giờ bị cắt giảm lưới để phát bù giờ cao điểm, nâng hiệu quả kinh tế nhà máy gió.' },
+      { term: 'SCADA / OT — Hệ thống điều khiển vận hành', cat: 'BA & Responsible AI', desc: 'Hạ tầng OT ưu tiên An toàn & Sẵn sàng (A-I-C theo NIST SP 800-82 Rev. 3); phải cách ly tuyệt đối với mạng văn phòng.' },
+      { term: 'SOP (Standard Operating Procedure) — Quy trình thao tác chuẩn', cat: 'BA & Responsible AI', desc: 'Tài liệu chuẩn hóa từng bước, phân quyền RACI và xử lý ngoại lệ để giảm sai sót thủ công.' },
+      { term: 'RACI Matrix — Ma trận phân quyền trách nhiệm', cat: 'BA & Responsible AI', desc: 'Phân rõ Responsible (Thực hiện), Accountable (Phê duyệt), Consulted (Tham vấn), Informed (Được báo cáo).' },
+      { term: 'Data Quality Gate & Audit Log — Cổng kiểm định dữ liệu', cat: 'BA & Responsible AI', desc: 'Kiểm tra 6 chiều chất lượng dữ liệu (DAMA-DMBOK), cách ly lỗi vào Audit Log trước khi làm báo cáo/AI.' },
+      { term: 'NIST AI RMF 1.0 — Khung quản trị rủi ro AI', cat: 'BA & Responsible AI', desc: 'Tiêu chuẩn quốc tế gồm 4 trụ cột: Govern (Quản trị), Map (Lập bản đồ), Measure (Đo lường), Manage (Kiểm soát).' },
+      { term: 'Human-in-the-Loop (HITL) — Con người kiểm chứng AI', cat: 'BA & Responsible AI', desc: 'Mọi số liệu và phân tích do AI soạn thảo đều phải kiểm chứng chéo bằng SQL/Excel trước khi trình duyệt.' },
+    ];
+
+    const fmtNum = (n, dec = 0) =>
+      Number(n).toLocaleString('vi-VN', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+
+    function showToast(msg) {
+      const el = document.getElementById('snackbar');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function getChartColors() {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      return {
+        text: dark ? '#a5babd' : '#4a5a5e',
+        grid: dark ? 'rgba(255,255,255,0.08)' : 'rgba(11,59,60,0.08)',
+        line: dark ? '#5eead4' : '#0b3b3c',
+        primaryBar: dark ? '#2dd4bf' : '#0d9488',
+        deepBar: dark ? '#14b8a6' : '#0b3b3c',
+      };
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.nav-item').forEach(b => {
+        const active = b.dataset.tab === tabId;
+        b.classList.toggle('active', active);
+        const icon = b.querySelector('.ms');
+        if (icon) icon.classList.toggle('filled', active);
+      });
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${tabId}`));
+      document.getElementById('breadcrumbCurrent').textContent = TAB_TITLES[tabId] || tabId;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setChipSelection(containerId, attr, value) {
+      document.querySelectorAll(`#${containerId} .chip`).forEach(ch => {
+        const isSel = ch.dataset[attr] === value;
+        ch.classList.toggle('selected', isSel);
+        const oldCheck = ch.querySelector('.ms');
+        if (isSel && !oldCheck) {
+          const ic = document.createElement('span');
+          ic.className = 'ms';
+          ic.textContent = 'check';
+          ch.prepend(ic);
+        } else if (!isSel && oldCheck) {
+          oldCheck.remove();
+        }
+      });
+    }
+
+    async function loadData() {
+      if (window.EMI_DASHBOARD_DATA) {
+        DATA = window.EMI_DASHBOARD_DATA;
+      } else {
+        const res = await fetch('./data/dashboard_data.json');
+        DATA = await res.json();
+      }
+      initApp();
+    }
+
+    function initApp() {
+      document.getElementById('meta-generated').textContent = `Cập nhật: ${DATA.metadata.generated_at}`;
+
+      // Sidebar navigation
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+      document.getElementById('sidebarToggle').addEventListener('click', () => {
+        document.body.classList.toggle('sidebar-collapsed');
+      });
+
+      // Theme toggle (Material 3 Light / Dark)
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+        document.getElementById('themeIcon').textContent = isDark ? 'dark_mode' : 'light_mode';
+        renderOverview();
+        renderAuditCharts();
+        showToast(isDark ? 'Đã chuyển sang Chế độ Sáng (Material 3 Light)' : 'Đã chuyển sang Chế độ Tối (Material 3 Dark)');
+      });
+
+      // Filter Chips: Farm & Quarter
+      document.querySelectorAll('#farmChips .chip').forEach(ch => {
+        ch.addEventListener('click', () => {
+          selectedFarm = ch.dataset.farm;
+          setChipSelection('farmChips', 'farm', selectedFarm);
+          renderOverview();
+        });
+      });
+      document.querySelectorAll('#quarterChips .chip').forEach(ch => {
+        ch.addEventListener('click', () => {
+          selectedQuarter = ch.dataset.q;
+          setChipSelection('quarterChips', 'q', selectedQuarter);
+          renderOverview();
+        });
+      });
+
+      // Global Search (Ctrl+K or '/')
+      setupGlobalSearch();
+
+      renderOverview();
+      renderAuditTab();
+      renderFindingsTab();
+      renderLearningTab();
+    }
+
+    function setupGlobalSearch() {
+      const input = document.getElementById('globalSearch');
+      const drop = document.getElementById('searchDropdown');
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.key === '/' || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) && document.activeElement !== input) {
+          e.preventDefault();
+          input.focus();
+        } else if (e.key === 'Escape') {
+          drop.classList.remove('open');
+          input.blur();
+        }
+      });
+
+      const buildHits = (q) => {
+        const hits = [];
+        // Search turbines
+        DATA.turbines.forEach(t => {
+          if (t.turbine_id.toLowerCase().includes(q) || t.farm_id.toLowerCase().includes(q)) {
+            hits.push({
+              icon: 'wind_power',
+              title: `${t.turbine_id} (${t.farm_id})`,
+              sub: `Availability: ${t.avg_availability_pct}% · CF: ${t.capacity_factor_pct}% · Lỗi lớn: ${t.major_fault_days} ngày`,
+              badge: 'Tổng quan',
+              action: () => {
+                selectedFarm = t.farm_id;
+                setChipSelection('farmChips', 'farm', selectedFarm);
+                switchTab('overview');
+                renderOverview();
+                showToast(`Đã lọc sang nhà máy ${t.farm_id} (${t.turbine_id})`);
+              },
+            });
+          }
+        });
+        // Search audit rules
+        DATA.audit_summary.forEach(a => {
+          if (a.rule_code.toLowerCase().includes(q) || a.action_taken.toLowerCase().includes(q)) {
+            hits.push({
+              icon: 'fact_check',
+              title: `${a.rule_code} (${a.issue_count} lỗi)`,
+              sub: `${a.severity} · ${a.action_taken}`,
+              badge: 'Kiểm toán',
+              action: () => {
+                selectedRule = a.rule_code;
+                setChipSelection('ruleChips', 'rule', selectedRule);
+                switchTab('audit');
+                window._drawAuditRows();
+                showToast(`Đang lọc Audit Log theo quy tắc ${a.rule_code}`);
+              },
+            });
+          }
+        });
+        // Search glossary terms
+        GLOSSARY.forEach(g => {
+          if (g.term.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q)) {
+            hits.push({
+              icon: 'menu_book',
+              title: g.term,
+              sub: g.desc,
+              badge: 'Kiến thức',
+              action: () => {
+                switchTab('learning');
+                const gs = document.getElementById('glossarySearch');
+                gs.value = q;
+                gs.dispatchEvent(new Event('input'));
+                gs.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                showToast(`Đã nhảy tới thuật ngữ "${q}"`);
+              },
+            });
+          }
+        });
+        return hits.slice(0, 8);
+      };
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) { drop.classList.remove('open'); return; }
+        const hits = buildHits(q);
+        if (!hits.length) {
+          drop.innerHTML = '<div style="padding:10px 12px;font-size:0.8rem;color:var(--text-muted);">Không tìm thấy kết quả phù hợp.</div>';
+        } else {
+          drop.innerHTML = hits.map((h, i) => `
+            <div class="search-hit" data-hit="${i}">
+              <div class="search-hit-main">
+                <span class="ms" style="color:var(--accent);font-size:18px;">${h.icon}</span>
+                <div style="min-width:0;">
+                  <div class="search-hit-title">${h.title}</div>
+                  <div class="search-hit-sub">${h.sub}</div>
+                </div>
+              </div>
+              <span class="pill low">${h.badge}</span>
+            </div>
+          `).join('');
+          drop.querySelectorAll('.search-hit').forEach(el => {
+            el.addEventListener('click', () => {
+              hits[Number(el.dataset.hit)].action();
+              drop.classList.remove('open');
+              input.value = '';
+            });
+          });
+        }
+        drop.classList.add('open');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.search-shell')) drop.classList.remove('open');
+      });
+    }
+
+    function renderOverview() {
+      const c = getChartColors();
+      const filteredMonthly = DATA.monthly.filter(m =>
+        (selectedFarm === 'ALL' || m.farm_id === selectedFarm) &&
+        (selectedQuarter === 'ALL' || m.quarter === selectedQuarter)
+      );
+
+      const byMonth = {};
+      filteredMonthly.forEach(m => {
+        if (!byMonth[m.year_month]) {
+          byMonth[m.year_month] = { year_month: m.year_month, net: 0, curt: 0, gross: 0, co2: 0, windSum: 0, availSum: 0, count: 0 };
+        }
+        const b = byMonth[m.year_month];
+        b.net += m.net_generation_mwh; b.curt += m.curtailment_mwh; b.gross += m.gross_potential_mwh;
+        b.co2 += m.co2_avoided_tons; b.windSum += m.avg_wind_ms; b.availSum += m.avg_availability_pct; b.count += 1;
+      });
+
+      const months = Object.values(byMonth).sort((a, b) => a.year_month.localeCompare(b.year_month));
+      const totalNet = months.reduce((s, m) => s + m.net, 0);
+      const totalCurt = months.reduce((s, m) => s + m.curt, 0);
+      const totalGross = months.reduce((s, m) => s + m.gross, 0);
+      const totalCo2 = months.reduce((s, m) => s + m.co2, 0);
+      const curtRate = totalGross > 0 ? (100 * totalCurt / totalGross) : 0;
+      const capMw = selectedFarm === 'ALL' ? 100 : 50;
+      const avgAvail = months.length ? months.reduce((s, m) => s + (m.availSum / m.count), 0) / months.length : 0;
+      let cfPct = 0;
+      if (selectedQuarter === 'ALL') {
+        const targetFarms = DATA.farms.filter(f => selectedFarm === 'ALL' || f.farm_id === selectedFarm);
+        const sumNet = targetFarms.reduce((s, f) => s + f.net_generation_mwh, 0);
+        const sumMax = targetFarms.reduce((s, f) => s + f.valid_days * (50 / 12) * 24, 0);
+        cfPct = sumMax > 0 ? (100 * sumNet / sumMax) : 0;
+      } else {
+        cfPct = filteredMonthly.length
+          ? filteredMonthly.reduce((s, m) => s + m.capacity_factor_pct, 0) / filteredMonthly.length
+          : 0;
+      }
+
+      const kpis = [
+        { label: 'Công suất vận hành', value: `${capMw} MW`, sub: selectedFarm === 'ALL' ? '24 tua-bin Vestas V150' : '12 tua-bin Vestas V150', icon: 'bolt', cls: '' },
+        { label: 'Sản lượng phát sạch', value: `${fmtNum(totalNet, 0)} MWh`, sub: `Doanh thu ~${fmtNum(totalNet * 2.125 / 1000, 1)} tỷ VNĐ`, icon: 'electric_meter', cls: '' },
+        { label: 'Capacity Factor (CF)', value: `${fmtNum(cfPct, 2)}%`, sub: 'Tổng trọng số (Weighted)', icon: 'speed', cls: '' },
+        { label: 'Availability TB', value: `${fmtNum(avgAvail, 2)}%`, sub: 'Mục tiêu ngành ≥ 97,0%', icon: 'check_circle', cls: avgAvail < 97 ? 'warn' : '' },
+        { label: 'Cắt giảm lưới', value: `${fmtNum(totalCurt, 0)} MWh`, sub: `${fmtNum(curtRate, 2)}% · Hụt ~${fmtNum(totalCurt * 2.125 / 1000, 1)} tỷ VNĐ`, icon: 'warning', cls: 'warn' },
+        { label: 'Giảm phát thải CO2', value: `${fmtNum(totalCo2, 0)} tấn`, sub: '0,7711 tấn CO2 / MWh', icon: 'eco', cls: '' },
+      ];
+
+      document.getElementById('kpiGrid').innerHTML = kpis.map(k => `
+        <div class="kpi-card ${k.cls}">
+          <div class="kpi-top">
+            <span class="kpi-label">${k.label}</span>
+            <span class="kpi-icon"><span class="ms" style="font-size:17px;">${k.icon}</span></span>
+          </div>
+          <div class="kpi-value">${k.value}</div>
+          <div class="kpi-sub">${k.sub}</div>
+        </div>
+      `).join('');
+
+      if (monthlyChart) monthlyChart.destroy();
+      monthlyChart = new Chart(document.getElementById('monthlyChart'), {
+        type: 'bar',
+        data: {
+          labels: months.map(m => m.year_month.slice(5) + '/25'),
+          datasets: [
+            { label: 'Sản lượng phát sạch (MWh)', data: months.map(m => Math.round(m.net)), backgroundColor: c.primaryBar, borderRadius: 4, stack: 'gen', yAxisID: 'y' },
+            { label: 'Cắt giảm lưới (MWh)', data: months.map(m => Math.round(m.curt)), backgroundColor: '#f59e0b', borderRadius: 4, stack: 'gen', yAxisID: 'y' },
+            { label: 'Tốc độ gió TB (m/s)', type: 'line', data: months.map(m => Number((m.windSum / m.count).toFixed(2))), borderColor: c.line, backgroundColor: c.line, borderWidth: 2.2, tension: 0.3, pointRadius: 3, yAxisID: 'y1' },
+          ],
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          scales: {
+            x: { ticks: { color: c.text }, grid: { display: false } },
+            y: { stacked: true, ticks: { color: c.text }, grid: { color: c.grid }, title: { display: true, text: 'MWh', color: c.text } },
+            y1: { position: 'right', ticks: { color: c.text }, grid: { drawOnChartArea: false }, title: { display: true, text: 'Gió (m/s)', color: c.text }, min: 0, max: 12 },
+          },
+          plugins: { legend: { position: 'bottom', labels: { color: c.text, boxWidth: 12 } } },
+        },
+      });
+
+      const ft = DATA.turbines
+        .filter(t => selectedFarm === 'ALL' || t.farm_id === selectedFarm)
+        .sort((a, b) => a.avg_availability_pct - b.avg_availability_pct);
+
+      if (turbineChart) turbineChart.destroy();
+      turbineChart = new Chart(document.getElementById('turbineChart'), {
+        type: 'bar',
+        data: {
+          labels: ft.map(t => t.turbine_id),
+          datasets: [{
+            label: 'Availability (%)',
+            data: ft.map(t => t.avg_availability_pct),
+            backgroundColor: ft.map(t => t.avg_availability_pct < 93 ? '#dc2626' : (t.avg_availability_pct < 97 ? '#f59e0b' : c.primaryBar)),
+            borderRadius: 4,
+          }],
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: {
+            x: { ticks: { color: c.text, font: { size: 10 } }, grid: { display: false } },
+            y: { min: 85, max: 100, ticks: { color: c.text }, grid: { color: c.grid } },
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                afterLabel: (ctx) => {
+                  const t = ft[ctx.dataIndex];
+                  return `CF: ${t.capacity_factor_pct}% | Lỗi lớn: ${t.major_fault_days} ngày`;
+                },
+              },
+            },
+          },
+        },
+      });
+    }
+
+    function renderAuditCharts() {
+      const c = getChartColors();
+      const ba = DATA.before_after;
+      if (auditRuleChart) auditRuleChart.destroy();
+      auditRuleChart = new Chart(document.getElementById('auditRuleChart'), {
+        type: 'bar',
+        data: {
+          labels: DATA.audit_summary.map(a => a.rule_code),
+          datasets: [{
+            label: 'Số lỗi phát hiện',
+            data: DATA.audit_summary.map(a => a.issue_count),
+            backgroundColor: DATA.audit_summary.map(a =>
+              a.severity === 'CRITICAL' ? '#dc2626' : a.severity === 'HIGH' ? '#ea580c' : a.severity === 'MEDIUM' ? '#d97706' : '#0284c7'
+            ),
+            borderRadius: 5,
+          }],
+        },
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          scales: { x: { ticks: { color: c.text }, grid: { color: c.grid } }, y: { ticks: { color: c.text, font: { size: 11 } }, grid: { display: false } } },
+          plugins: { legend: { display: false } },
+        },
+      });
+
+      if (beforeAfterChart) beforeAfterChart.destroy();
+      beforeAfterChart = new Chart(document.getElementById('beforeAfterChart'), {
+        type: 'bar',
+        data: {
+          labels: ['Dữ liệu thô (Chưa sạch)', 'Dữ liệu sạch (7 Rules)', 'Mốc công khai EMI (~332k)'],
+          datasets: [{ label: 'MWh', data: [ba.raw_net_gen_mwh, ba.clean_net_gen_mwh, 332000], backgroundColor: ['#dc2626', c.primaryBar, c.deepBar], borderRadius: 6 }],
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: { x: { ticks: { color: c.text }, grid: { display: false } }, y: { ticks: { color: c.text }, grid: { color: c.grid } } },
+          plugins: { legend: { display: false } },
+        },
+      });
+    }
+
+    function renderAuditTab() {
+      const ba = DATA.before_after;
+      document.getElementById('auditKpiGrid').innerHTML = [
+        { label: 'Bản ghi thô đầu vào', value: fmtNum(ba.raw_row_count), sub: 'nhon_hoa_wind_ops_raw.xlsx', icon: 'upload_file', cls: '' },
+        { label: 'Bản ghi sạch hợp lệ', value: fmtNum(ba.clean_row_count), sub: `Loại/cách ly ${ba.quarantined_or_dropped_rows} dòng`, icon: 'task_alt', cls: '' },
+        { label: 'Sự kiện kiểm toán', value: fmtNum(ba.total_audit_events), sub: '100% truy vết qua 7 quy tắc', icon: 'fact_check', cls: 'warn' },
+        { label: 'Sai lệch sản lượng thô', value: `+${fmtNum(ba.net_gen_distortion_pct, 2)}%`, sub: `${fmtNum(ba.raw_net_gen_mwh, 0)} vs ${fmtNum(ba.clean_net_gen_mwh, 0)} MWh`, icon: 'error', cls: 'danger' },
+      ].map(k => `
+        <div class="kpi-card ${k.cls}">
+          <div class="kpi-top"><span class="kpi-label">${k.label}</span><span class="kpi-icon"><span class="ms" style="font-size:17px;">${k.icon}</span></span></div>
+          <div class="kpi-value">${k.value}</div>
+          <div class="kpi-sub">${k.sub}</div>
+        </div>
+      `).join('');
+
+      renderAuditCharts();
+
+      const ruleChips = document.getElementById('ruleChips');
+      ruleChips.innerHTML = `<button type="button" class="chip selected" data-rule="ALL"><span class="ms">check</span>Tất cả (${ba.total_audit_events})</button>` +
+        DATA.audit_summary.map(a => `<button type="button" class="chip" data-rule="${a.rule_code}">${a.rule_code} (${a.issue_count})</button>`).join('');
+
+      const drawAuditRows = () => {
+        const q = document.getElementById('auditSearch').value.trim().toLowerCase();
+        const rows = DATA.audit_sample.filter(r =>
+          (selectedRule === 'ALL' || r.rule_code === selectedRule) &&
+          (!q || r.record_id.toLowerCase().includes(q) || r.raw_value.toLowerCase().includes(q) || r.rationale.toLowerCase().includes(q))
+        );
+        document.getElementById('auditTableBody').innerHTML = rows.slice(0, 60).map(r => `
+          <tr>
+            <td class="mono">#${r.excel_row}</td>
+            <td class="mono">${r.record_id}</td>
+            <td class="mono">${r.rule_code}</td>
+            <td><span class="pill ${r.severity.toLowerCase()}">${r.severity}</span></td>
+            <td class="mono">${r.field_name}</td>
+            <td class="mono">${r.raw_value}</td>
+            <td><strong>${r.action_taken}</strong></td>
+            <td>${r.rationale}</td>
+          </tr>
+        `).join('') || '<tr><td colspan="8" style="text-align:center;color:var(--text-muted);">Không tìm thấy bản ghi khớp bộ lọc.</td></tr>';
+      };
+      window._drawAuditRows = drawAuditRows;
+
+      ruleChips.querySelectorAll('.chip').forEach(ch => {
+        ch.addEventListener('click', () => {
+          selectedRule = ch.dataset.rule;
+          setChipSelection('ruleChips', 'rule', selectedRule);
+          drawAuditRows();
+        });
+      });
+      document.getElementById('auditSearch').addEventListener('input', drawAuditRows);
+      drawAuditRows();
+    }
+
+    function renderFindingsTab() {
+      const pc = DATA.peak_curtailment;
+      const ba = DATA.before_after;
+      const nh2t09 = DATA.turbines.find(t => t.turbine_id === 'NH2-T09');
+      const nh1t07 = DATA.turbines.find(t => t.turbine_id === 'NH1-T07');
+
+      const findings = [
+        { cls: 'f1', tag: 'Phát hiện 01 · Thương mại & Lưới điện', title: 'Cắt giảm lưới tập trung 75,3% vào 4 tháng gió Đông Bắc', body: 'Trong giai đoạn T11–T02 tại Gia Lai, tốc độ gió mạnh khiến lưới 220kV quá tải cục bộ, đẩy tỷ lệ cắt giảm lên đỉnh 14,34% (T12). Cần theo dõi sát lệnh điều độ NSMO để dự báo dòng tiền và đánh giá BESS/DPPA dài hạn.', metric: `T11–T02: ${fmtNum(pc.peak_curt_mwh, 0)} MWh (${pc.peak_share_pct}% cả năm) ≈ ${fmtNum(pc.peak_loss_billion_vnd, 2)} tỷ VNĐ thất thoát` },
+        { cls: 'f2', tag: 'Phát hiện 02 · Vận hành & O&M', title: 'Hai tua-bin NH2-T09 & NH1-T07 suy giảm độ sẵn sàng mạn tính', body: 'Lỗi Pitch Control (NH2-T09) và Gearbox Vibration (NH1-T07) làm đội chi phí O&M và kéo giảm Availability. Ngoài ra, 9 ngày-tua-bin bảo trì định kỳ rơi vào mùa gió mạnh gây tổn thất cao gấp 3,8 lần mùa gió thấp (T04–T06).', metric: `NH2-T09: ${nh2t09.avg_availability_pct}% (${nh2t09.major_fault_days} ngày lỗi) · NH1-T07: ${nh1t07.avg_availability_pct}% (${nh1t07.major_fault_days} ngày lỗi)` },
+        { cls: 'f3', tag: 'Phát hiện 03 · Quản trị Dữ liệu & AI', title: 'Dữ liệu thô chưa kiểm toán làm thổi phồng +187,94% sản lượng', body: 'Chỉ 18 dòng nhập nhầm đơn vị kWh→MWh và 34 dòng trùng đủ làm sai lệch hoàn toàn báo cáo điều hành và khiến AI diễn giải sai. Cần áp dụng Data Quality Gate và nguyên tắc Quarantine.', metric: `Raw: ${fmtNum(ba.raw_net_gen_mwh, 0)} MWh → Clean: ${fmtNum(ba.clean_net_gen_mwh, 0)} MWh (Bắt 186/186 lỗi)` },
+      ];
+
+      document.getElementById('findingsGrid').innerHTML = findings.map(f => `
+        <article class="finding-card ${f.cls}">
+          <div class="finding-tag">${f.tag}</div>
+          <h3>${f.title}</h3>
+          <p>${f.body}</p>
+          <div class="finding-metric">${f.metric}</div>
+        </article>
+      `).join('');
+
+      document.getElementById('maintTableBody').innerHTML = DATA.maint_season.map(m => `
+        <tr>
+          <td><strong>${m.wind_season}</strong></td>
+          <td>${m.maintenance_turbine_days} ngày-tua-bin</td>
+          <td>${fmtNum(m.avg_potential_mwh_per_day, 2)} MWh/ngày</td>
+          <td>${fmtNum(m.est_maint_lost_mwh, 1)} MWh</td>
+          <td><strong>${fmtNum(m.est_maint_lost_million_vnd, 1)} triệu VNĐ</strong></td>
+        </tr>
+      `).join('');
+    }
+
+    function renderLearningTab() {
+      const searchInp = document.getElementById('glossarySearch');
+      const drawGlossary = () => {
+        const q = searchInp.value.trim().toLowerCase();
+        const rows = GLOSSARY.filter(g =>
+          (selectedGlossaryCat === 'ALL' || g.cat === selectedGlossaryCat) &&
+          (!q || g.term.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q))
+        );
+        document.getElementById('glossaryTableBody').innerHTML = rows.map(g => `
+          <tr>
+            <td><strong>${g.term}</strong></td>
+            <td><span class="pill low">${g.cat}</span></td>
+            <td>${g.desc}</td>
+          </tr>
+        `).join('') || '<tr><td colspan="3" style="text-align:center;color:var(--text-muted);">Không tìm thấy thuật ngữ phù hợp.</td></tr>';
+      };
+
+      document.querySelectorAll('#glossaryChips .chip').forEach(ch => {
+        ch.addEventListener('click', () => {
+          selectedGlossaryCat = ch.dataset.cat;
+          setChipSelection('glossaryChips', 'cat', selectedGlossaryCat);
+          drawGlossary();
+        });
+      });
+      searchInp.addEventListener('input', drawGlossary);
+      drawGlossary();
+
+      const QUIZ = [
+        { q: '1. Một tua-bin Vestas V150-4.2MW tại Nhơn Hòa 1 có sản lượng tối đa vật lý trong 1 ngày (24h) là khoảng bao nhiêu?', opts: ['42,0 MWh', '100,8 MWh', '420,0 MWh', '1.008,0 MWh'], ans: 1, exp: '4,2 MW × 24 giờ = 100,8 MWh/ngày — quy tắc vật lý dùng để bắt lỗi nhập nhầm kWh vào cột MWh. (Nguồn: Vestas V150-4.2MW & emi.com.vn)' },
+        { q: '2. Cách tính Capacity Factor (CF%) cả năm nào là CHÍNH XÁC nhất khi làm báo cáo quản trị?', opts: ['Lấy trung bình cộng (AVERAGE) cột CF% của từng ngày', 'SUM(Sản lượng phát thực tế MWh) / SUM(Công suất đặt MW × Số giờ)', 'Lấy sản lượng tháng cao nhất chia công suất đặt', 'Lấy Availability (%) nhân tốc độ gió trung bình'], ans: 1, exp: 'Capacity Factor phải tính bằng tổng trọng số để tránh sai lệch do số ngày khác nhau giữa các tháng (28/30/31) hoặc các bản ghi bị cách ly. (Nguồn: IRENA & NREL)' },
+        { q: '3. Theo chuẩn IEC 61400-26-1:2019, vì sao Production-based Availability (PBA) quan trọng hơn Time-based Availability (TBA) về mặt tài chính?', opts: ['Vì PBA dễ tính hơn trên Excel', 'Vì dừng máy 1 ngày vào mùa gió mạnh (T12) gây mất doanh thu gấp 3–4 lần so với mùa gió thấp (T05)', 'Vì TBA không áp dụng cho tua-bin Vestas', 'Vì PBA bao gồm cả chi phí thuê đất'], ans: 1, exp: 'TBA chỉ đo % thời gian sẵn sàng, còn PBA đo % sản lượng thực tế so với khả dụng — phản ánh trực tiếp tổn thất dòng tiền theo mùa gió. (Nguồn: IEC 61400-26-1:2019)' },
+        { q: '4. Trong thẩm định tài chính dự án điện gió, sự khác biệt chính giữa P50 và P90 là gì?', opts: ['P50 là giá điện, P90 là chi phí O&M', 'P50 là kịch bản trung vị (50% xác suất đạt/vượt), còn P90 thận trọng hơn (90% xác suất) được ngân hàng dùng thẩm định khả năng trả nợ', 'P90 luôn lớn hơn P50 vì có xác suất cao hơn', 'P50 dùng cho điện mặt trời, P90 dùng cho điện gió'], ans: 1, exp: 'P90 luôn THẤP hơn P50 vì yêu cầu độ chắc chắn đạt được tới 90%; bên cho vay dùng P90 để tính tỷ số khả năng trả nợ DSCR. (Nguồn: NREL & IRENA)' },
+        { q: '5. Đơn vị nào hiện chịu trách nhiệm điều độ hệ thống điện và ban hành lệnh cắt giảm công suất tại Việt Nam sau tháng 08/2024?', opts: ['Vẫn là A0 trực thuộc EVN', 'NSMO (tách từ A0 trực thuộc Bộ Công Thương)', 'EVNNPT', 'Sở Công Thương tỉnh Gia Lai'], ans: 1, exp: 'Theo QĐ 752/QĐ-TTg & QĐ 353/QĐ-UBQLV (08/2024), Trung tâm Điều độ HTĐ Quốc gia (A0) đã tách khỏi EVN thành NSMO trực thuộc Bộ Công Thương. (Nguồn: Chinhphu.vn)' },
+        { q: '6. Nhà máy điện gió Nhơn Hòa 1 đạt COD ngày 14–22/10/2021 thuộc diện áp dụng cơ chế giá điện nào?', opts: ['Khung giá chuyển tiếp QĐ 21/QĐ-BCT (1.587,12 VNĐ/kWh)', 'Giá FIT điện gió trên bờ 8,5 US cents/kWh trong 20 năm (QĐ 39/2018/QĐ-TTg)', 'Bắt buộc bán 100% qua DPPA đường dây riêng', 'Giá bán lẻ điện sinh hoạt bậc thang'], ans: 1, exp: 'Vì COD trước mốc 01/11/2021, dự án điện gió trên bờ đủ điều kiện hưởng FIT 8,5 US cents/kWh trong 20 năm theo QĐ 39/2018/QĐ-TTg. (Nguồn: emi.com.vn & QĐ 39/2018)' },
+        { q: '7. Khung pháp lý DPPA (Mua bán điện trực tiếp) tại Việt Nam năm 2025–2026 được điều chỉnh mới nhất bởi văn bản nào?', opts: ['Chỉ có Nghị định 80/2024/NĐ-CP và chưa từng sửa đổi', 'Nghị định 57/2025/NĐ-CP (thay thế NĐ 80/2024) và Nghị định 243/2026/NĐ-CP sửa đổi, bổ sung', 'Quyết định 39/2018/QĐ-TTg', 'Thông tư về điện sinh hoạt 2020'], ans: 1, exp: 'NĐ 57/2025/NĐ-CP (03/03/2025) thay thế NĐ 80/2024, và NĐ 243/2026/NĐ-CP (26/06/2026) mở rộng đối tượng KCN/KCX và gỡ trần giá đường dây riêng. (Nguồn: GV Lawyers 2026)' },
+        { q: '8. Theo khung NIST AI RMF 1.0, 4 chức năng cốt lõi để quản trị rủi ro AI là gì?', opts: ['Plan – Do – Check – Act', 'Govern – Map – Measure – Manage', 'Extract – Transform – Load – Visualize', 'Prompt – Generate – Copy – Publish'], ans: 1, exp: 'NIST AI RMF 1.0 (NIST AI 100-1) tổ chức quản trị rủi ro AI theo 4 trụ cột: Govern (Quản trị), Map (Lập bản đồ), Measure (Đo lường) và Manage (Kiểm soát). (Nguồn: nist.gov)' },
+        { q: '9. Khi gặp 32 dòng bị thiếu (NULL) sản lượng trong bảng dữ liệu vận hành mẫu, Thực tập sinh TRANS-06 nên làm gì?', opts: ['Nhờ AI tự điền giá trị trung bình tháng để báo cáo đẹp hơn', 'Xóa âm thầm để khỏi bị hỏi', 'Cách ly (Quarantine) vào Data_Audit_Log và báo cáo chuyên viên hướng dẫn xác minh', 'Tự đăng nhập hệ thống SCADA nhà máy để tải lại'], ans: 2, exp: 'Theo JD TRANS-06 (Mục 2 & 3) và SOP-TRANS-01: phải đối chiếu, phát hiện giá trị thiếu và báo cáo sai lệch cho người hướng dẫn; tuyệt đối không bịa số hay truy cập SCADA.' },
+        { q: '10. Theo NIST SP 800-82 Rev. 3, vì sao hệ thống OT/SCADA nhà máy điện phải cách ly nghiêm ngặt với mạng văn phòng IT?', opts: ['Vì máy tính SCADA có màn hình nhỏ hơn', 'Vì OT/SCADA ưu tiên An toàn con người & Sẵn sàng vận hành (A-I-C); sự cố mạng có thể làm dừng tua-bin hoặc mất an toàn lưới 220kV', 'Vì SCADA không xuất được file CSV', 'Để tiết kiệm chi phí bản quyền Excel'], ans: 1, exp: 'Khác với IT (ưu tiên C-I-A), hệ thống OT/SCADA ưu tiên Availability & Safety hàng đầu nên áp dụng phân vùng mạng và đặc quyền tối thiểu. (Nguồn: NIST SP 800-82 Rev. 3)' },
+      ];
+
+      let answered = 0, correct = 0;
+      const updateScore = () => {
+        document.getElementById('quizScoreText').innerHTML =
+          `Tiến độ: <strong>${answered} / ${QUIZ.length}</strong> câu đã trả lời · Đúng: <strong>${correct}</strong> (${answered ? Math.round(100 * correct / answered) : 0}%)`;
+      };
+      const buildQuiz = () => {
+        answered = 0; correct = 0; updateScore();
+        const container = document.getElementById('quizContainer');
+        container.innerHTML = QUIZ.map((item, qIdx) => `
+          <div class="quiz-item" data-q="${qIdx}">
+            <div class="quiz-q">${item.q}</div>
+            <div class="quiz-opts">${item.opts.map((opt, oIdx) => `<button type="button" class="quiz-opt" data-o="${oIdx}">${String.fromCharCode(65 + oIdx)}. ${opt}</button>`).join('')}</div>
+            <div class="quiz-exp" id="exp-${qIdx}"><strong>Giải thích:</strong> ${item.exp}</div>
+          </div>
+        `).join('');
+        container.querySelectorAll('.quiz-opt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const card = btn.closest('.quiz-item');
+            const qIdx = Number(card.dataset.q), oIdx = Number(btn.dataset.o), item = QUIZ[qIdx];
+            card.querySelectorAll('.quiz-opt').forEach((b, idx) => {
+              b.disabled = true;
+              if (idx === item.ans) b.classList.add('correct');
+              else if (idx === oIdx && oIdx !== item.ans) b.classList.add('wrong');
+            });
+            answered += 1;
+            if (oIdx === item.ans) correct += 1;
+            document.getElementById(`exp-${qIdx}`).classList.add('show');
+            updateScore();
+          });
+        });
+      };
+      document.getElementById('quizResetBtn').addEventListener('click', buildQuiz);
+      buildQuiz();
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
