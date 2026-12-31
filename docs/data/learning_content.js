@@ -252,7 +252,7 @@ window.EMI_LEARNING_CONTENT = {
             <tbody>
               <tr><td><strong>1. GOVERN (Quản trị)</strong></td><td>Chính sách, phân quyền, trách nhiệm giải trình.</td><td>Chỉ dùng AI trên dữ liệu giả lập/được cấp quyền; cấm dán PPA, SCADA, bảng lương, CCCD lên AI công khai.</td></tr>
               <tr><td><strong>2. MAP (Lập bản đồ)</strong></td><td>Xác định ngữ cảnh &amp; mức rủi ro từng tác vụ.</td><td>Tách rõ tác vụ nháp ngôn ngữ (rủi ro thấp) với tác vụ tính toán KPI/pháp lý (rủi ro cao → phải đối chiếu độc lập).</td></tr>
-              <tr><td><strong>3. MEASURE (Đo lường)</strong></td><td>Đo lỗi, ảo giác (hallucination) &amp; giới hạn AI.</td><td>Ghi <em>AI Test Log</em> so sánh AI Output vs. SQL/Excel Truth (như 4 ca <span class="mono">AI-CHK-01..04</span>).</td></tr>
+              <tr><td><strong>3. MEASURE (Đo lường)</strong></td><td>Đo lỗi, ảo giác (hallucination) &amp; giới hạn AI.</td><td>Ghi <em>AI Test Log</em> so sánh AI Output vs. SQL/Excel Truth (xem bài kiểm tra AI trong tab "3 Phát hiện &amp; AI").</td></tr>
               <tr><td><strong>4. MANAGE (Kiểm soát)</strong></td><td>Khắc phục lỗi, đóng gói Guardrails vào quy trình.</td><td>Cập nhật checklist chặn lỗi vào SOP, báo cáo giới hạn công cụ AI cho chuyên viên phụ trách.</td></tr>
             </tbody>
           </table>
@@ -341,7 +341,7 @@ window.EMI_LEARNING_CONTENT = {
               <tr>
                 <td class="mono">Q3</td>
                 <td><strong>Nếu dùng AI hỗ trợ phân tích báo cáo, làm sao sếp tin được kết quả AI không bịa?</strong></td>
-                <td>Trình bày mô hình <strong>AI Draft → Deterministic Verification (SQL/Excel) → Human Approval</strong> theo <strong>NIST AI RMF 1.0</strong>. Dẫn chứng ngay 4 lỗi thực tế đã chặn trong dự án (<code>AI-CHK-01..04</code>: sai CF không trọng số, mù đơn vị kWh, tự điền NULL, nhầm khung giá FIT).</td>
+                <td>Trình bày mô hình <strong>AI Draft → Deterministic Verification (SQL/Excel) → Human Approval</strong> theo <strong>NIST AI RMF 1.0</strong>. Dẫn chứng bằng kết quả bài kiểm tra AI đã chạy thật trong dự án.</td>
               </tr>
               <tr>
                 <td class="mono">Q4</td>

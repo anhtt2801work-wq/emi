@@ -14,6 +14,9 @@
   <script src="./data/dashboard_data.js"></script>
   <script src="./data/learning_content.js"></script>
   <script src="./data/wow_modules.js"></script>
+  <script src="./data/ai_benchmark.js"></script>
+  <script src="./data/projects.js"></script>
+  <script src="./data/evidence_modules.js"></script>
   <style>
     :root {
       /* EMI Teal & Emerald — Material Design 3 Light Tokens */
@@ -615,7 +618,7 @@
     /* Findings, Flow & Quiz */
     .finding-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
       gap: 14px;
       margin-bottom: 16px;
     }
@@ -1165,7 +1168,18 @@
       line-height: 1.5;
     }
 
+    .link-btn { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-align: left; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+    .link-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .cell-sub { font-size: 0.72rem; color: var(--text-muted); }
+    .bench-run { margin-top: 10px; }
+    #benchDetail .ai-code { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 260px; overflow: auto; }
+    #tab-projects td a { color: var(--accent); }
+
     @media (max-width: 900px) {
+      .search-shell { min-width: 0; }
+      .brand-title { display: none; }
+      .card, .card-header > *, .chip { min-width: 0; max-width: 100%; }
+      .chip { white-space: normal; }
       .project-pill, .sim-chip, .kbd-hint { display: none; }
       .sidebar { width: var(--sidebar-collapsed-w); }
       .sidebar .nav-label, .sidebar .nav-section-label, .sidebar .sidebar-foot { display: none; }
@@ -1233,6 +1247,10 @@
           <span class="ms">auto_awesome</span>
           <span class="nav-label">3 Phát hiện &amp; AI</span>
         </button>
+        <button class="nav-item" data-tab="projects" title="Dự án mới của EMI (nguồn công khai)">
+          <span class="ms">solar_power</span>
+          <span class="nav-label">Dự án mới của EMI</span>
+        </button>
         <button class="nav-item" data-tab="sop" title="Quy trình SOP & Pháp lý">
           <span class="ms">policy</span>
           <span class="nav-label">SOP &amp; Pháp lý</span>
@@ -1273,6 +1291,8 @@
       </div>
 
       <main class="content">
+        <div class="lesson-callout" style="margin-top:0;margin-bottom:14px;">Lần đầu ghé trang? Đọc <a href="./brief.html" style="color:var(--accent);font-weight:700;">bản tóm tắt 1 trang</a> của Trần Tuấn Anh (<a href="./brief.pdf" style="color:var(--accent);">PDF</a>).</div>
+
         <!-- TAB 1: EXECUTIVE OVERVIEW -->
         <section id="tab-overview" class="tab-panel active">
           <div class="toolbar">
@@ -1369,7 +1389,7 @@
             </div>
             <div class="chip-row" id="simPresetChips" style="margin-bottom:14px;">
               <span class="chip-group-label">Kịch bản nhanh</span>
-              <button type="button" class="chip selected" data-preset="baseline"><span class="ms">check</span>Baseline 2025 (Thực tế giả lập)</button>
+              <button type="button" class="chip selected" data-preset="baseline"><span class="ms">check</span>Cơ sở 2025 (dữ liệu giả lập)</button>
               <button type="button" class="chip" data-preset="stress">Stress Test Quá tải lưới (Curtailment 18%)</button>
               <button type="button" class="chip" data-preset="bess">Tối ưu O&amp;M + Lắp BESS (Cứu 35% cắt giảm)</button>
             </div>
@@ -1396,7 +1416,7 @@
                   <span class="sim-val" id="simFxVal">25.000 VNĐ</span>
                 </div>
                 <input type="range" class="sim-slider" id="simFx" min="23500" max="27000" step="100" value="25000" />
-                <div class="sim-hint">FIT 8,5 US¢/kWh × tỷ giá (PPA thanh toán theo USD)</div>
+                <div class="sim-hint">FIT 8,5 US¢/kWh × tỷ giá (giá FIT neo theo USD)</div>
               </div>
               <div class="sim-control">
                 <div class="sim-control-head">
@@ -1507,70 +1527,21 @@
 
         <!-- TAB 3: 3 FINDINGS & AI VERIFICATION -->
         <section id="tab-findings" class="tab-panel">
+          <div class="lesson-callout" style="margin-top:0;margin-bottom:14px;"><strong>Đọc kết quả này thế nào:</strong> dữ liệu vận hành là giả lập, và mùa cắt giảm, hai tua-bin yếu, lịch bảo trì trái mùa đều do chương trình sinh dữ liệu cài sẵn. Ba phát hiện dưới đây cho thấy quy trình phân tích tìm lại được chúng, không phải nhận định về nhà máy thật của EMI.</div>
           <div class="finding-grid" id="findingsGrid"></div>
 
-          <!-- WOW #4: INTERACTIVE RESPONSIBLE AI VERIFICATION LAB -->
           <div class="card">
             <div class="card-header">
               <div>
-                <div class="card-title"><span class="ms" style="color:var(--accent);">science</span>Phòng Lab Kiểm chứng AI Tương tác (AI Nháp vs. Guardrail SQL / SOP)</div>
-                <div class="card-desc">Bấm chọn từng tình huống kiểm chứng để so sánh trực quan kết quả AI chưa kiểm soát với lớp Guardrail SQL/Python/SOP thực tế</div>
-              </div>
-              <span class="wow-badge"><span class="ms" style="font-size:14px;">verified_user</span>Interactive AI Lab</span>
-            </div>
-            <div class="chip-row" id="aiLabChips" style="margin-bottom:12px;">
-              <button type="button" class="chip selected" data-case="AI-CHK-01"><span class="ms">check</span>AI-CHK-01: Bẫy trung bình CF%</button>
-              <button type="button" class="chip" data-case="AI-CHK-02">AI-CHK-02: Mù đơn vị kWh→MWh</button>
-              <button type="button" class="chip" data-case="AI-CHK-03">AI-CHK-03: Tự ý bịa ô trống</button>
-              <button type="button" class="chip" data-case="AI-CHK-04">AI-CHK-04: Nhầm cơ chế giá FIT</button>
-            </div>
-            <div id="aiLabStage"></div>
-          </div>
-
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <div class="card-title"><span class="ms" style="color:var(--accent);">verified</span>Ma trận Kiểm chứng AI Có trách nhiệm (Human-in-the-Loop)</div>
-                <div class="card-desc">Minh họa cách dùng AI tăng tốc công việc nhưng luôn chặn sai sót bằng kiểm chứng chéo SQL/Python/Excel</div>
+                <div class="card-title"><span class="ms" style="color:var(--accent);">science</span>Bài kiểm tra AI trên việc thật của thực tập sinh</div>
+                <div class="card-desc">Gọi mô hình Gemini thật, lưu nguyên văn câu trả lời, chấm bằng SQL/Python. Bấm vào tên câu hỏi để xem AI đã trả lời gì.</div>
               </div>
             </div>
+            <div class="kpi-grid" id="benchKpis"></div>
             <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr><th>Mã</th><th>Tác vụ dùng AI hỗ trợ</th><th>Lỗi / Giới hạn của AI Output</th><th>Kết quả kiểm chứng chéo (SQL / SOP Truth)</th><th>Trạng thái</th></tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td class="mono">AI-CHK-01</td>
-                    <td>Tính Capacity Factor (CF%) năm của Nhơn Hòa 1</td>
-                    <td>AI dùng trung bình cộng không trọng số (AVERAGE theo ngày/tháng), gây lệch kết quả khi số ngày/tháng khác nhau.</td>
-                    <td>SQL <span class="mono">SUM(net_mwh)/SUM(rated_mw*24)</span> = <strong>39,08%</strong> (khớp công thức SUMIFS Excel).</td>
-                    <td><span class="pill ok">Đã bắt lỗi &amp; sửa</span></td>
-                  </tr>
-                  <tr>
-                    <td class="mono">AI-CHK-02</td>
-                    <td>Tóm tắt tổng sản lượng từ file Excel thô</td>
-                    <td>Nếu nạp thẳng bảng thô vào AI, AI cộng gộp 18 dòng kWh và 34 dòng trùng → báo cáo sai <strong>945.921,5 MWh (+187,94%)</strong>.</td>
-                    <td>Chạy rule trần vật lý Vestas V150 (≤ 100,8 MWh/ngày) trước khi dùng AI diễn giải → <strong>328.514,7 MWh</strong>.</td>
-                    <td><span class="pill ok">Đã bắt lỗi &amp; sửa</span></td>
-                  </tr>
-                  <tr>
-                    <td class="mono">AI-CHK-03</td>
-                    <td>Xử lý 32 dòng bị thiếu sản lượng / tốc độ gió</td>
-                    <td>AI gợi ý tự điền trung bình tháng (mean imputation) để bảng không còn ô trống.</td>
-                    <td>Chặn theo <strong>SOP-TRANS-01</strong>: cách ly 32 dòng vào Audit Log gửi chuyên viên đối chiếu đồng hồ; không tự bịa số.</td>
-                    <td><span class="pill high">Chặn theo SOP</span></td>
-                  </tr>
-                  <tr>
-                    <td class="mono">AI-CHK-04</td>
-                    <td>Soạn đoạn phân tích pháp lý cơ chế giá điện</td>
-                    <td>AI nhầm lẫn áp khung giá chuyển tiếp (QĐ 21/2023) cho dự án Nhơn Hòa 1.</td>
-                    <td>Đối chiếu COD <strong>14–22/10/2021</strong> trên emi.com.vn (trước hạn 01/11/2021) → áp dụng <strong>FIT 8,5 US¢/kWh</strong> (QĐ 39/2018).</td>
-                    <td><span class="pill ok">Đã bắt lỗi &amp; sửa</span></td>
-                  </tr>
-                </tbody>
-              </table>
+              <table><thead id="benchHead"></thead><tbody id="benchBody"></tbody></table>
             </div>
+            <div class="lesson-callout" id="benchDetail" hidden></div>
           </div>
 
           <div class="card">
@@ -1588,6 +1559,36 @@
                 <tbody id="maintTableBody"></tbody>
               </table>
             </div>
+          </div>
+        </section>
+
+        <!-- TAB: DỰ ÁN MỚI CỦA EMI -->
+        <section id="tab-projects" class="tab-panel">
+          <div class="kpi-grid" id="projKpis"></div>
+          <div class="card">
+            <div class="card-header"><div>
+              <div class="card-title"><span class="ms" style="color:var(--accent);">compare_arrows</span>Chỗ cần xác minh trước khi đưa vào báo cáo</div>
+              <div class="card-desc">Hệ thống chỉ gắn cờ, không tự chọn nguồn đúng. Kết luận thuộc về chuyên viên phụ trách, dựa trên văn bản gốc.</div>
+            </div></div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Chỉ tiêu</th><th>Các báo nêu</th><th>Ghi chú rà soát</th></tr></thead>
+              <tbody id="projConflicts"></tbody></table></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div>
+              <div class="card-title"><span class="ms" style="color:var(--accent);">solar_power</span>Hồ sơ từng dự án theo báo chí</div>
+              <div class="card-desc">Rê chuột vào ô để xem trích dẫn nguyên văn. Số "nguồn" là số bài báo cùng nêu dữ kiện đó.</div>
+            </div></div>
+            <div class="table-wrap"><table><thead id="projHead"></thead><tbody id="projBody"></tbody></table></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div>
+              <div class="card-title"><span class="ms" style="color:var(--accent);">calculate</span>Cộng lại từng phần rồi so với tổng</div>
+              <div class="card-desc">Cho phép lệch 2,5% vì báo chí hay viết "hơn", "gần".</div>
+            </div></div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Phép kiểm tra</th><th>Cộng từng dự án</th><th>Tổng trên báo</th><th>Kết quả</th></tr></thead>
+              <tbody id="projChecks"></tbody></table></div>
           </div>
         </section>
 
@@ -1760,6 +1761,7 @@
       overview: 'Tổng quan KPI Điện gió',
       audit: 'Kiểm toán Dữ liệu (7 Rules)',
       findings: 'Ba Phát hiện & Kiểm chứng AI',
+      projects: 'Dự án mới của EMI (nguồn báo chí công khai)',
       sop: 'Quy trình SOP & Pháp lý',
       learning: 'Trung tâm Kiến thức (Learning Hub)',
     };
@@ -1910,6 +1912,7 @@
       renderFindingsTab();
       renderLearningTab();
       if (window.EMI_WOW) window.EMI_WOW.initAll();
+      if (window.EMI_EVIDENCE) window.EMI_EVIDENCE.initAll();
     }
 
     function setupGlobalSearch() {
@@ -2259,8 +2262,8 @@
 
       const findings = [
         { cls: 'f1', tag: 'Phát hiện 01 · Thương mại & Lưới điện', title: 'Cắt giảm lưới tập trung 75,3% vào 4 tháng gió Đông Bắc', body: 'Trong giai đoạn T11–T02 tại Gia Lai, tốc độ gió mạnh khiến lưới 220kV quá tải cục bộ, đẩy tỷ lệ cắt giảm lên đỉnh 14,34% (T12). Cần theo dõi sát lệnh điều độ NSMO để dự báo dòng tiền và đánh giá BESS/DPPA dài hạn.', metric: `T11–T02: ${fmtNum(pc.peak_curt_mwh, 0)} MWh (${pc.peak_share_pct}% cả năm) ≈ ${fmtNum(pc.peak_loss_billion_vnd, 2)} tỷ VNĐ thất thoát` },
-        { cls: 'f2', tag: 'Phát hiện 02 · Vận hành & O&M', title: 'Hai tua-bin NH2-T09 & NH1-T07 suy giảm độ sẵn sàng mạn tính', body: 'Lỗi Pitch Control (NH2-T09) và Gearbox Vibration (NH1-T07) làm đội chi phí O&M và kéo giảm Availability. Ngoài ra, 9 ngày-tua-bin bảo trì định kỳ rơi vào mùa gió mạnh gây tổn thất cao gấp 3,8 lần mùa gió thấp (T04–T06).', metric: `NH2-T09: ${nh2t09.avg_availability_pct}% (${nh2t09.major_fault_days} ngày lỗi) · NH1-T07: ${nh1t07.avg_availability_pct}% (${nh1t07.major_fault_days} ngày lỗi)` },
-        { cls: 'f3', tag: 'Phát hiện 03 · Quản trị Dữ liệu & AI', title: 'Dữ liệu thô chưa kiểm toán làm thổi phồng +187,94% sản lượng', body: 'Chỉ 18 dòng nhập nhầm đơn vị kWh→MWh và 34 dòng trùng đủ làm sai lệch hoàn toàn báo cáo điều hành và khiến AI diễn giải sai. Cần áp dụng Data Quality Gate và nguyên tắc Quarantine.', metric: `Raw: ${fmtNum(ba.raw_net_gen_mwh, 0)} MWh → Clean: ${fmtNum(ba.clean_net_gen_mwh, 0)} MWh (Bắt 186/186 lỗi)` },
+        { cls: 'f2', tag: 'Phát hiện 02 · Vận hành & O&M', title: 'Hai tua-bin NH2-T09 & NH1-T07 có độ sẵn sàng thấp', body: 'Lỗi Pitch Control (NH2-T09) và Gearbox Vibration (NH1-T07) làm đội chi phí O&M và kéo giảm Availability. Ngoài ra, 9 ngày-tua-bin bảo trì định kỳ rơi vào mùa gió mạnh gây tổn thất cao gấp 3,8 lần mùa gió thấp (T04–T06).', metric: `NH2-T09: ${nh2t09.avg_availability_pct}% (${nh2t09.major_fault_days} ngày lỗi) · NH1-T07: ${nh1t07.avg_availability_pct}% (${nh1t07.major_fault_days} ngày lỗi)` },
+        { cls: 'f3', tag: 'Phát hiện 03 · Quản trị Dữ liệu & AI', title: 'Dữ liệu thô chưa kiểm toán làm thổi phồng +187,94% sản lượng', body: 'Chỉ 18 dòng nhập nhầm đơn vị kWh→MWh và 34 dòng trùng đủ làm sai lệch hoàn toàn báo cáo điều hành và khiến AI diễn giải sai. Cần áp dụng Data Quality Gate và nguyên tắc Quarantine.', metric: `Raw: ${fmtNum(ba.raw_net_gen_mwh, 0)} MWh → Clean: ${fmtNum(ba.clean_net_gen_mwh, 0)} MWh (186 lỗi được ghi nhận)` },
       ];
 
       document.getElementById('findingsGrid').innerHTML = findings.map(f => `

@@ -1,0 +1,611 @@
+[
+  {
+    "source_id": "BDT",
+    "model": "gemini-3.5-flash-lite",
+    "called_at": "2026-12-31T01:50:48+00:00",
+    "facts": [
+      {
+        "entity": "TOAN_BO",
+        "field": "project_count",
+        "value": 4,
+        "quote": "Liên danh Công ty cổ phần Đầu tư EMI, Công ty cổ phần Điện gió Nhơn Hòa 1 Nhơn Hòa 2 được phê duyệt nhà đầu tư thực hiện 4 dự án năng lượng tái tạo có tổng vốn đầu tư hơn 4.900 tỷ đồng tại tỉnh Gia Lai.",
+        "rejected": ""
+      },
+      {
+        "entity": "TOAN_BO",
+        "field": "investment_bn_vnd",
+        "value": 4900,
+        "quote": "Liên danh Công ty cổ phần Đầu tư EMI, Công ty cổ phần Điện gió Nhơn Hòa 1 Nhơn Hòa 2 được phê duyệt nhà đầu tư thực hiện 4 dự án năng lượng tái tạo có tổng vốn đầu tư hơn 4.900 tỷ đồng tại tỉnh Gia Lai.",
+        "rejected": ""
+      },
+      {
+        "entity": "DMT_NH1A",
+        "field": "area_ha",
+        "value": 70,
+        "quote": "Dự án Nhà máy điện mặt trời Nhơn Hòa 1A kết hợp hệ thống pin lưu trữ được thực hiện trên diện tích 70 ha tại xã Ia Le.",
+        "rejected": ""
+      },
+      {
+        "entity": "DMT_NH1A",
+        "field": "investment_bn_vnd",
+        "value": 831,
+        "quote": "Dự án có tổng vốn đầu tư 831 tỷ đồng (vốn góp của nhà đầu tư 166,2 tỷ đồng, còn lại vốn vay); công suất 49 MW; cung cấp sản lượng điện sạch khoảng 90.272 MWh/năm.",
+        "rejected": ""
+      },
+      {
+        "entity": "DMT_NH1A",
+        "field": "equity_bn_vnd",
+        "value": 166.2,
+        "quote": "Dự án có tổng vốn đầu tư 831 tỷ đồng (vốn góp của nhà đầu tư 166,2 tỷ đồng, còn lại vốn vay); công suất 49 MW; cung cấp sản lượng điện sạch khoảng 90.272 MWh/năm.",
+        "rejected": ""
+      },
+      {
+        "entity": "DMT_NH1A",
+        "field": "capacity_mw",
+        "value": 49,
+        "quote": "Dự án có tổng vốn đầu tư 831 tỷ đồng (vốn góp của nhà đầu tư 166,2 tỷ đồng, còn lại vốn vay); công suất 49 MW; cung cấp sản lượng điện sạch khoảng 90.272 MWh/năm.",
+        "rejected": ""
+      },
+      {
+        "entity": "DMT_NH1A",
+        "field": "annual_mwh",
+        "value": 90272,
+        "quote": "Dự án có tổng vốn đầu tư 831 tỷ đồng (vốn góp của nhà đầu tư 166,2 tỷ đồng, còn lại vốn vay); công suất 49 MW; cung cấp sản lượng điện sạch khoảng 90.272 MWh/năm.",
+        "rejected": ""
+      },
+      {
+        "entity": "DMT_NH1",
+        "field": "area_ha",
+        "value": 70,
+        "quote": "Dự án Nhà máy điện mặt trời Nhơn Hoà 1 cũng được thực hiện trên diện tích 70 ha tại xã Ia Le.",
+        "rejected": ""
+      },
+      {
+        "entity": "DMT_NH1",
+        "field": "investment_bn_vnd",
+        "value": 836,
+        "quote": "Dự án có tổng vốn đầu tư 836 tỷ đồng (vốn góp của nhà đầu tư 167,2 tỷ đồng); công suất 49 MW; cung cấp sản lượng điện sạch khoảng 90.296 MWh/năm.",
+        "rejected": ""
+      },
+      {
+        "entity": "DMT_NH1",
+        "field": "equity_bn_vnd",
+        "value": 167.2,
+        "quote": "Dự án có tổng vốn đầu tư 836 tỷ đồng (vốn góp của nhà đầu tư 167,2 tỷ đồng); công suất 49 MW; cung cấp sản lượng điện sạch khoảng 90.296 MWh/năm.",
+        "rejected": ""
+      },
+      {
+        "entity": "DMT_NH1",
+        "field": "capacity_mw",
+        "value": 49,
+        "quote": "Dự án có tổng vốn đầu tư 836 tỷ đồng (vốn góp của nhà đầu tư 167,2 tỷ đồng); công suất 49 MW; cung cấp sản lượng điện sạch khoảng 90.296 MWh/năm.",
+        "rejected": ""
+      },
+      {
+        "entity": "DMT_NH1",
+        "field": "annual_mwh",
+        "value": 90296,
+        "quote": "Dự án có tổng vốn đầu tư 836 tỷ đồng (vốn góp của nhà đầu tư 167,2 tỷ đồng); công suất 49 MW; cung cấp sản lượng điện sạch khoảng 90.296 MWh/năm.",
+        "rejected": ""
+      },
+      {
+        "entity": "DMT_NH2",
+        "field": "area_ha",
+        "value": 135,
+        "quote": "Dự án Nhà máy điện mặt trời Nhơn Hòa 2 được thực hiện trên diện tích 135 ha tại xã Ia Le.",
+        "rejected": ""
+      },
+      {
+        "entity": "DMT_NH2",
+        "field": "investment_bn_vnd",
+        "value": 1545,
+        "quote": "Dự án có tổng vốn đầu tư 1.545 tỷ đồng (vốn góp của nhà đầu tư là 309 tỷ đồng); công suất 90 MW; cung cấp sản lượng điện sạch khoảng 165.147 MWh/năm.",
+        "rejected": ""
+      },
+      {
+        "entity": "DMT_NH2",
+        "field": "equity_bn_vnd",
+        "value": 309,
+        "quote": "Dự án có tổng vốn đầu tư 1.545 tỷ đồng (vốn góp của nhà đầu tư là 309 tỷ đồng); công suất 90 MW; cung cấp sản lượng điện sạch khoảng 165.147 MWh/năm.",
+        "rejected": ""
+      },
+      {
+        "entity": "DMT_NH2",
+        "field": "capacity_mw",
+        "value": 90,
+        "quote": "Dự án có tổng vốn đầu tư 1.545 tỷ đồng (vốn góp của nhà đầu tư là 309 tỷ đồng); công suất 90 MW; cung cấp sản lượng điện sạch khoảng 165.147 MWh/năm.",
+        "rejected": ""
+      },
+      {
+        "entity": "DMT_NH2",
+        "field": "annual_mwh",
+        "value": 165147,
+        "quote": "Dự án có tổng vốn đầu tư 1.545 tỷ đồng (vốn góp của nhà đầu tư là 309 tỷ đồng); công suất 90 MW; cung cấp sản lượng điện sạch khoảng 165.147 MWh/năm.",
+        "rejected": ""
+      },
+      {
+        "entity": "DG_NH3",
+        "field": "investment_bn_vnd",
+        "value": 1720,
+        "quote": "Dự án Nhà máy điện gió Nhơn Hòa 3 có tổng vốn đầu tư 1.720 tỷ đồng (vốn góp nhà đầu tư 344 tỷ đồng); thực hiện trên diện tích 27,3 ha tại xã Chư Pưh và xã Ia Le.",
+        "rejected": ""
+      },
+      {
+        "entity": "DG_NH3",
+        "field": "equity_bn_vnd",
+        "value": 344,
+        "quote": "Dự án Nhà máy điện gió Nhơn Hòa 3 có tổng vốn đầu tư 1.720 tỷ đồng (vốn góp nhà đầu tư 344 tỷ đồng); thực hiện trên diện tích 27,3 ha tại xã Chư Pưh và xã Ia Le.",
+        "rejected": ""
+      },
+      {
+        "entity": "DG_NH3",
+        "field": "area_ha",
+        "value": 27.3,
+        "quote": "Dự án Nhà máy điện gió Nhơn Hòa 3 có tổng vốn đầu tư 1.720 tỷ đồng (vốn góp nhà đầu tư 344 tỷ đồng); thực hiện trên diện tích 27,3 ha tại xã Chư Pưh và xã Ia Le.",
+        "rejected": ""
+      },
+      {
+        "entity": "TOAN_BO",
+        "field": "construction_start",
+        "value": "2026-11",
+        "quote": "Đến tháng 11/2026, chủ đầu tư khởi công xây dựng và đến tháng 2/2028 hoàn thiện đưa dự án vào vận hành.",
+        "rejected": ""
+      },
+      {
+        "entity": "TOAN_BO",
+        "field": "operation_date",
+        "value": "2028-02",
+        "quote": "Đến tháng 11/2026, chủ đầu tư khởi công xây dựng và đến tháng 2/2028 hoàn thiện đưa dự án vào vận hành.",
+        "rejected": ""
+      },
+      {
+        "entity": "CTY_EMI",
+        "field": "charter_capital_bn_vnd",
+        "value": 934.908,
+        "quote": "Vào cuối năm 2025, công ty tăng vốn điều lệ từ 642,908 tỷ đồng lên 934,908 đồng.",
+        "rejected": ""
+      },
+      {
+        "entity": "CTY_NH1",
+        "field": "charter_capital_bn_vnd",
+        "value": 663,
+        "quote": "Trong lần thay đổi vào ngày 10/6/2022, công ty này tăng vốn điều lệ từ hơn 570 tỷ đồng lên 663 tỷ đồng.",
+        "rejected": ""
+      },
+      {
+        "entity": "CTY_NH2",
+        "field": "charter_capital_bn_vnd",
+        "value": 748,
+        "quote": "Trong lần thay đổi vào ngày 19/3/2026, công ty này tăng vốn điều lệ từ hơn 558 tỷ đồng lên hơn 748 tỷ đồng.",
+        "rejected": ""
+      }
+    ]
+  },
+  {
+    "source_id": "VNS",
+    "model": "gemini-3.5-flash-lite",
+    "called_at": "2026-12-31T01:51:00+00:00",
+    "facts": [
+      {
+        "entity": "TOAN_BO",
+        "field": "project_count",
+        "value": 4,
+        "quote": "four solar and wind power projects",
+        "rejected": ""
+      },
+      {
+        "entity": "TOAN_BO",
+        "field": "investment_bn_vnd",
+        "value": 5000,
+        "quote": "worth nearly VNĐ5 trillion",
+        "rejected": ""
+      },
+      {
+        "entity": "TOAN_BO",
+        "field": "capacity_mw",
+        "value": 230,
+        "quote": "combined installed capacity of 230 megawatts (MW).",
+        "rejected": ""
+      },
+      {
+        "entity": "CUM_DMT",
+        "field": "capacity_mw",
+        "value": 188,
+        "quote": "total capacity of 188 MW",
+        "rejected": ""
+      },
+      {
+        "entity": "CUM_DMT",
+        "field": "area_ha",
+        "value": 275,
+        "quote": "cover nearly 275 hectares",
+        "rejected": ""
+      },
+      {
+        "entity": "CUM_DMT",
+        "field": "annual_mwh",
+        "value": 345715,
+        "quote": "generate about 345,715 MWh of electricity annually.",
+        "rejected": ""
+      },
+      {
+        "entity": "DG_NH3",
+        "field": "capacity_mw",
+        "value": 42,
+        "quote": "installed capacity of 42 MW",
+        "rejected": ""
+      },
+      {
+        "entity": "DG_NH3",
+        "field": "area_ha",
+        "value": 27.3,
+        "quote": "span about 27.3 hectares",
+        "rejected": ""
+      },
+      {
+        "entity": "TOAN_BO",
+        "field": "construction_start",
+        "value": "2026-11",
+        "quote": "begin in November 2026",
+        "rejected": ""
+      },
+      {
+        "entity": "TOAN_BO",
+        "field": "operation_date",
+        "value": "2028-08",
+        "quote": "operations expected to start in August 2028.",
+        "rejected": ""
+      }
+    ]
+  },
+  {
+    "source_id": "VNX",
+    "model": "gemini-3.5-flash-lite",
+    "called_at": "2026-12-31T01:51:04+00:00",
+    "facts": [
+      {
+        "entity": "TOAN_BO",
+        "field": "project_count",
+        "value": 4,
+        "quote": "Gia Lai sắp có 4 dự án điện gió, mặt trời gần 5.000 tỷ đồng",
+        "rejected": ""
+      },
+      {
+        "entity": "TOAN_BO",
+        "field": "investment_bn_vnd",
+        "value": 5000,
+        "quote": "Gia Lai sắp có 4 dự án điện gió, mặt trời gần 5.000 tỷ đồng",
+        "rejected": ""
+      },
+      {
+        "entity": "CUM_DMT",
+        "field": "capacity_mw",
+        "value": 188,
+        "quote": "3 dự án điện mặt trời Nhơn Hòa 1, 1A và 2, rộng gần 275 ha ở xã Ia Le, với 188 MW, với tổng vốn trên 3.200 tỷ đồng.",
+        "rejected": ""
+      },
+      {
+        "entity": "CUM_DMT",
+        "field": "investment_bn_vnd",
+        "value": 3200,
+        "quote": "3 dự án điện mặt trời Nhơn Hòa 1, 1A và 2, rộng gần 275 ha ở xã Ia Le, với 188 MW, với tổng vốn trên 3.200 tỷ đồng.",
+        "rejected": ""
+      },
+      {
+        "entity": "CUM_DMT",
+        "field": "area_ha",
+        "value": 275,
+        "quote": "3 dự án điện mặt trời Nhơn Hòa 1, 1A và 2, rộng gần 275 ha ở xã Ia Le",
+        "rejected": ""
+      },
+      {
+        "entity": "DG_NH3",
+        "field": "investment_bn_vnd",
+        "value": 1700,
+        "quote": "Dự án nhà máy điện gió Nhơn Hòa 3 (khoảng 1.700 tỷ đồng) sử dụng hơn 27 ha",
+        "rejected": ""
+      },
+      {
+        "entity": "DG_NH3",
+        "field": "area_ha",
+        "value": 27,
+        "quote": "khoảng 1.700 tỷ đồng) sử dụng hơn 27 ha trên địa bàn xã Ia Le và Chư Pưh",
+        "rejected": ""
+      },
+      {
+        "entity": "DG_NH3",
+        "field": "capacity_mw",
+        "value": 42,
+        "quote": "tổng công suất lắp đặt là 42 MW.",
+        "rejected": ""
+      },
+      {
+        "entity": "TOAN_BO",
+        "field": "construction_start",
+        "value": "2026-11",
+        "quote": "Dự kiến các dự án sẽ khởi công tháng 11/2026, hoàn thiện, đưa vào vận hành tháng 8/2028.",
+        "rejected": ""
+      },
+      {
+        "entity": "TOAN_BO",
+        "field": "operation_date",
+        "value": "2028-08",
+        "quote": "Dự kiến các dự án sẽ khởi công tháng 11/2026, hoàn thiện, đưa vào vận hành tháng 8/2028.",
+        "rejected": ""
+      }
+    ]
+  },
+  {
+    "source_id": "VNF1",
+    "model": "gemini-3.5-flash-lite",
+    "called_at": "2026-12-31T01:51:38+00:00",
+    "facts": [
+      {
+        "entity": "TOAN_BO",
+        "field": "investment_bn_vnd",
+        "value": 6600,
+        "quote": "Công ty Cổ phần Đầu tư EMI, Công ty Cổ phần Điện gió Nhơn Hòa 1 và Công ty Cổ phần Năng lượng Nhơn Hòa 2 là nhà đầu tư đáp ứng yêu cầu 5 dự án năng lượng tại Gia Lai, với tổng vốn đầu tư 6.600 ty đồng.",
+        "rejected": ""
+      },
+      {
+        "entity": "TOAN_BO",
+        "field": "project_count",
+        "value": 5,
+        "quote": "Công ty Cổ phần Đầu tư EMI, Công ty Cổ phần Điện gió Nhơn Hòa 1 và Công ty Cổ phần Năng lượng Nhơn Hòa 2 là nhà đầu tư đáp ứng yêu cầu 5 dự án năng lượng tại Gia Lai, với tổng vốn đầu tư 6.600 ty đồng.",
+        "rejected": ""
+      },
+      {
+        "entity": "DMT_NH1",
+        "field": "capacity_mw",
+        "value": 49,
+        "quote": "Cụ thể, liên danh này sẽ triển khai Nhà máy điện mặt trời Nhơn Hòa 1 công suất 49MW, tổng vốn đầu tư khoảng 836 tỷ đồng",
+        "rejected": ""
+      },
+      {
+        "entity": "DMT_NH1",
+        "field": "investment_bn_vnd",
+        "value": 836,
+        "quote": "Nhà máy điện mặt trời Nhơn Hòa 1 công suất 49MW, tổng vốn đầu tư khoảng 836 tỷ đồng",
+        "rejected": ""
+      },
+      {
+        "entity": "DMT_NH1A",
+        "field": "capacity_mw",
+        "value": 49,
+        "quote": "Nhà máy điện mặt trời Nhơn Hòa 1A kết hợp hệ thống pin lưu trữ công suất 49MW, vốn đầu tư khoảng 831 tỷ đồng",
+        "rejected": ""
+      },
+      {
+        "entity": "DMT_NH1A",
+        "field": "investment_bn_vnd",
+        "value": 831,
+        "quote": "kết hợp hệ thống pin lưu trữ công suất 49MW, vốn đầu tư khoảng 831 tỷ đồng",
+        "rejected": ""
+      },
+      {
+        "entity": "DMT_NH2",
+        "field": "capacity_mw",
+        "value": 90,
+        "quote": "và Nhà máy điện mặt trời Nhơn Hòa 2 công suất 90MW, tổng vốn đầu tư khoảng 1.545 tỷ đồng trên diện tích 135ha tại xã Ia Le.",
+        "rejected": ""
+      },
+      {
+        "entity": "DMT_NH2",
+        "field": "investment_bn_vnd",
+        "value": 1545,
+        "quote": "Nhà máy điện mặt trời Nhơn Hòa 2 công suất 90MW, tổng vốn đầu tư khoảng 1.545 tỷ đồng trên diện tích 135ha tại xã Ia Le.",
+        "rejected": ""
+      },
+      {
+        "entity": "DMT_NH2",
+        "field": "area_ha",
+        "value": 135,
+        "quote": "Nhà máy điện mặt trời Nhơn Hòa 2 công suất 90MW, tổng vốn đầu tư khoảng 1.545 tỷ đồng trên diện tích 135ha tại xã Ia Le.",
+        "rejected": ""
+      },
+      {
+        "entity": "DG_NH3",
+        "field": "capacity_mw",
+        "value": 42,
+        "quote": "Bên cạnh đó, liên danh Đầu tư EMI cũng tham gia các dự án điện gió gồm Nhà máy điện gió Nhơn Hòa 3 và Nhà máy điện gió Nhơn Hòa 4, cùng có công suất 42MW, với tổng vốn đầu tư lần lượt khoảng 1.720 tỷ đồng và 1.678 tỷ đồng.",
+        "rejected": ""
+      },
+      {
+        "entity": "DG_NH3",
+        "field": "investment_bn_vnd",
+        "value": 1720,
+        "quote": "Nhà máy điện gió Nhơn Hòa 3 và Nhà máy điện gió Nhơn Hòa 4, cùng có công suất 42MW, với tổng vốn đầu tư lần lượt khoảng 1.720 tỷ đồng và 1.678 tỷ đồng.",
+        "rejected": ""
+      },
+      {
+        "entity": "DG_NH4",
+        "field": "capacity_mw",
+        "value": 42,
+        "quote": "Nhà máy điện gió Nhơn Hòa 3 và Nhà máy điện gió Nhơn Hòa 4, cùng có công suất 42MW, với tổng vốn đầu tư lần lượt khoảng 1.720 tỷ đồng và 1.678 tỷ đồng.",
+        "rejected": ""
+      },
+      {
+        "entity": "DG_NH4",
+        "field": "investment_bn_vnd",
+        "value": 1678,
+        "quote": "Nhà máy điện gió Nhơn Hòa 3 và Nhà máy điện gió Nhơn Hòa 4, cùng có công suất 42MW, với tổng vốn đầu tư lần lượt khoảng 1.720 tỷ đồng và 1.678 tỷ đồng.",
+        "rejected": ""
+      },
+      {
+        "entity": "CTY_EMI",
+        "field": "charter_capital_bn_vnd",
+        "value": 934,
+        "quote": "Theo tìm hiểu, Công ty Cổ phần Đầu tư EMI có trụ sở tại Hà Nội, hoạt động chính trong lĩnh vực sản xuất điện từ nguồn năng lượng tái tạo, với vốn điều lệ hơn 934 tỷ đồng.",
+        "rejected": ""
+      },
+      {
+        "entity": "CTY_NH1",
+        "field": "charter_capital_bn_vnd",
+        "value": 663,
+        "quote": "Công ty Cổ phần Điện gió Nhơn Hòa 1 và Công ty Cổ phần Năng lượng Nhơn Hòa 2 đều thành lập năm 2020, có trụ sở tại Gia Lai, hoạt động trong lĩnh vực sản xuất điện, với vốn điều lệ lần lượt khoảng 663 tỷ đồng và hơn 7.478 tỷ đồng.",
+        "rejected": ""
+      },
+      {
+        "entity": "CTY_NH2",
+        "field": "charter_capital_bn_vnd",
+        "value": 7478,
+        "quote": "Công ty Cổ phần Điện gió Nhơn Hòa 1 và Công ty Cổ phần Năng lượng Nhơn Hòa 2 đều thành lập năm 2020, có trụ sở tại Gia Lai, hoạt động trong lĩnh vực sản xuất điện, với vốn điều lệ lần lượt khoảng 663 tỷ đồng và hơn 7.478 tỷ đồng.",
+        "rejected": ""
+      },
+      {
+        "entity": "TOAN_BO",
+        "field": "construction_start",
+        "value": "2026-09",
+        "quote": "Các dự án đều có thời hạn hoạt động 50 năm, dự kiến khởi công vào tháng 9/2026 và hoàn thành, đưa vào vận hành trong tháng 12/2027.",
+        "rejected": ""
+      },
+      {
+        "entity": "TOAN_BO",
+        "field": "operation_date",
+        "value": "2027-12",
+        "quote": "Các dự án đều có thời hạn hoạt động 50 năm, dự kiến khởi công vào tháng 9/2026 và hoàn thành, đưa vào vận hành trong tháng 12/2027.",
+        "rejected": ""
+      }
+    ]
+  },
+  {
+    "source_id": "VNF2",
+    "model": "gemini-3.5-flash-lite",
+    "called_at": "2026-12-31T01:51:46+00:00",
+    "facts": [
+      {
+        "entity": "TOAN_BO",
+        "field": "project_count",
+        "value": 5,
+        "quote": "liên danh Công ty Cổ phần Đầu tư EMI và các doanh nghiệp liên quan được xác định là nhà đầu tư 5 dự án năng lượng tái tạo",
+        "rejected": ""
+      },
+      {
+        "entity": "TOAN_BO",
+        "field": "investment_bn_vnd",
+        "value": 6600,
+        "quote": "với tổng vốn đầu tư hơn 6.600 tỷ đồng",
+        "rejected": ""
+      },
+      {
+        "entity": "DMT_NH1",
+        "field": "capacity_mw",
+        "value": 49,
+        "quote": "Nhà máy điện mặt trời Nhơn Hòa 1 công suất 49MW, tổng vốn đầu tư khoảng 836 tỷ đồng",
+        "rejected": ""
+      },
+      {
+        "entity": "DMT_NH1",
+        "field": "investment_bn_vnd",
+        "value": 836,
+        "quote": "Nhà máy điện mặt trời Nhơn Hòa 1 công suất 49MW, tổng vốn đầu tư khoảng 836 tỷ đồng",
+        "rejected": ""
+      },
+      {
+        "entity": "DMT_NH1A",
+        "field": "capacity_mw",
+        "value": 49,
+        "quote": "Nhà máy điện mặt trời Nhơn Hòa 1A kết hợp hệ thống pin lưu trữ công suất 49MW, vốn đầu tư khoảng 831 tỷ đồng",
+        "rejected": ""
+      },
+      {
+        "entity": "DMT_NH1A",
+        "field": "investment_bn_vnd",
+        "value": 831,
+        "quote": "Nhà máy điện mặt trời Nhơn Hòa 1A kết hợp hệ thống pin lưu trữ công suất 49MW, vốn đầu tư khoảng 831 tỷ đồng",
+        "rejected": ""
+      },
+      {
+        "entity": "DMT_NH2",
+        "field": "capacity_mw",
+        "value": 90,
+        "quote": "Nhà máy điện mặt trời Nhơn Hòa 2 công suất 90MW, tổng vốn đầu tư khoảng 1.545 tỷ đồng",
+        "rejected": ""
+      },
+      {
+        "entity": "DMT_NH2",
+        "field": "investment_bn_vnd",
+        "value": 1545,
+        "quote": "Nhà máy điện mặt trời Nhơn Hòa 2 công suất 90MW, tổng vốn đầu tư khoảng 1.545 tỷ đồng",
+        "rejected": ""
+      },
+      {
+        "entity": "CUM_DMT",
+        "field": "area_ha",
+        "value": 135,
+        "quote": "vốn đầu tư khoảng 1.545 tỷ đồng trên diện tích 135ha tại xã Ia Le.",
+        "rejected": ""
+      },
+      {
+        "entity": "DG_NH3",
+        "field": "capacity_mw",
+        "value": 42,
+        "quote": "Nhà máy điện gió Nhơn Hòa 3 và Nhà máy điện gió Nhơn Hòa 4, cùng có công suất 42MW, với tổng vốn đầu tư lần lượt khoảng 1.720 tỷ đồng",
+        "rejected": ""
+      },
+      {
+        "entity": "DG_NH3",
+        "field": "investment_bn_vnd",
+        "value": 1720,
+        "quote": "với tổng vốn đầu tư lần lượt khoảng 1.720 tỷ đồng và 1.678 tỷ đồng.",
+        "rejected": ""
+      },
+      {
+        "entity": "DG_NH4",
+        "field": "capacity_mw",
+        "value": 42,
+        "quote": "Nhà máy điện gió Nhơn Hòa 3 và Nhà máy điện gió Nhơn Hòa 4, cùng có công suất 42MW",
+        "rejected": ""
+      },
+      {
+        "entity": "DG_NH4",
+        "field": "investment_bn_vnd",
+        "value": 1678,
+        "quote": "và Nhà máy điện gió Nhơn Hòa 4, cùng có công suất 42MW, với tổng vốn đầu tư lần lượt khoảng 1.720 tỷ đồng và 1.678 tỷ đồng.",
+        "rejected": ""
+      },
+      {
+        "entity": "CTY_EMI",
+        "field": "construction_start",
+        "value": "2021",
+        "quote": "Công ty Cổ phần Đầu tư EMI thành lập năm 2021",
+        "rejected": "Giá trị sai định dạng"
+      },
+      {
+        "entity": "CTY_EMI",
+        "field": "charter_capital_bn_vnd",
+        "value": 934,
+        "quote": "Vốn điều lệ ban đầu của doanh nghiệp là 50 tỷ đồng, có thời điểm tăng lên 1.262 tỷ đồng và hiện ở mức hơn 934 tỷ đồng.",
+        "rejected": ""
+      },
+      {
+        "entity": "CTY_NH1",
+        "field": "construction_start",
+        "value": "2020",
+        "quote": "Công ty Cổ phần Điện gió Nhơn Hòa 1 và Công ty Cổ phần Năng lượng Nhơn Hòa 2 đều được thành lập năm 2020",
+        "rejected": "Giá trị sai định dạng"
+      },
+      {
+        "entity": "CTY_NH1",
+        "field": "charter_capital_bn_vnd",
+        "value": 663,
+        "quote": "vốn đã tăng đáng kể, lần lượt khoảng 663 tỷ đồng và hơn 7.478 tỷ đồng.",
+        "rejected": ""
+      },
+      {
+        "entity": "CTY_NH2",
+        "field": "construction_start",
+        "value": "2020",
+        "quote": "Công ty Cổ phần Điện gió Nhơn Hòa 1 và Công ty Cổ phần Năng lượng Nhơn Hòa 2 đều được thành lập năm 2020",
+        "rejected": "Giá trị sai định dạng"
+      },
+      {
+        "entity": "CTY_NH2",
+        "field": "charter_capital_bn_vnd",
+        "value": 7478,
+        "quote": "vốn đã tăng đáng kể, lần lượt khoảng 663 tỷ đồng và hơn 7.478 tỷ đồng.",
+        "rejected": ""
+      }
+    ]
+  }
+]

@@ -3,7 +3,6 @@
  * 1. Central Highlands 105 MW EMI Asset Map (Leaflet.js)
  * 2. Financial & Operational What-If Simulator (Revenue, EBITDA, DSCR, CO2)
  * 3. Live Client-Side CSV/Excel 7-Rule Data Auditor (SheetJS + CSV Export)
- * 4. Interactive Responsible AI Verification Lab (AI Draft vs. SQL/SOP Guardrail)
  */
 (function () {
   const fmt = (n, dec = 0) =>
@@ -141,7 +140,7 @@
     // Baseline calibrated to cleaned 100 MW dataset (367,741.8 MWh gross potential)
     const BASE = {
       grossMwh: 367741.8,
-      availPct: 97.43,
+      availPct: 97.42,
       curtPct: 8.29,
       fx: 25000,
       bessRecPct: 0,
@@ -255,27 +254,31 @@
       none: 'None', 'n/a': 'None', '': 'None',
       'grid curtailment': 'Grid Curtailment', grid_curtailment: 'Grid Curtailment', 'grid curtail': 'Grid Curtailment', 'cat giam luoi': 'Grid Curtailment',
       'scheduled maintenance': 'Scheduled Maintenance', 'bao tri dinh ky': 'Scheduled Maintenance', scheduled_maint: 'Scheduled Maintenance',
-      'gearbox vibration': 'Gearbox Vibration', gearbox_vib: 'Gearbox Vibration',
-      'pitch control fault': 'Pitch Control Fault', pitch_fault: 'Pitch Control Fault',
+      'maint - planned': 'Scheduled Maintenance',
+      'gearbox vibration': 'Gearbox Vibration', gearbox_vib: 'Gearbox Vibration', 'gearbox fault': 'Gearbox Vibration',
+      'pitch control fault': 'Pitch Control Fault', pitch_fault: 'Pitch Control Fault', 'pitch control': 'Pitch Control Fault',
+      'minor sensor fault': 'Minor Sensor Fault', 'grid trip': 'Grid Trip',
     };
 
     let lastCleanRows = [];
     let lastAuditRows = [];
 
+    // Cùng danh sách định dạng ngày với parse_and_normalize_date() trong src/etl_audit_pipeline.py
+    const DATE_FORMATS = [
+      [/^(\d{4})-(\d{2})-(\d{2})$/, [1, 2, 3], false],
+      [/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/, [3, 2, 1], true],
+      [/^(\d{4})[./](\d{1,2})[./](\d{1,2})$/, [1, 2, 3], true],
+      [/^(\d{1,2})-(\d{1,2})-(\d{4})$/, [3, 2, 1], true],
+    ];
     const parseDate = (raw) => {
-      if (raw == null || String(raw).trim() === '') return { val: null, changed: false };
-      const s = String(raw).trim();
-      let m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
-      if (m) {
-        const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
-        const ok = d.getFullYear() === Number(m[1]) && d.getMonth() === Number(m[2]) - 1 && d.getDate() === Number(m[3]);
-        return { val: ok ? s : null, changed: false };
-      }
-      m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s);
-      if (m) {
-        const d = new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
-        const ok = d.getFullYear() === Number(m[3]) && d.getMonth() === Number(m[2]) - 1 && d.getDate() === Number(m[1]);
-        return { val: ok ? `${m[3]}-${m[2]}-${m[1]}` : null, changed: true };
+      const s = String(raw ?? '').trim();
+      for (const [re, [yi, mi, di], changed] of DATE_FORMATS) {
+        const m = re.exec(s);
+        if (!m) continue;
+        const [y, mo, d] = [m[yi], m[mi], m[di]].map(Number);
+        const t = new Date(y, mo - 1, d);
+        const ok = t.getFullYear() === y && t.getMonth() === mo - 1 && t.getDate() === d;
+        return { val: ok ? `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}` : null, changed };
       }
       return { val: null, changed: false };
     };
@@ -385,7 +388,7 @@
           <td><strong>${a.action}</strong></td>
           <td>${a.note}</td>
         </tr>
-      `).join('') || '<tr><td colspan="7" style="text-align:center;color:var(--ok);">Tuyệt vời! 0 lỗi dữ liệu được phát hiện.</td></tr>';
+      `).join('') || '<tr><td colspan="7" style="text-align:center;color:var(--ok);">Không phát hiện lỗi nào theo 7 quy tắc.</td></tr>';
 
       if (window.showToast) window.showToast(`Đã kiểm toán xong ${rows.length} dòng — phát hiện ${audit.length} lỗi!`);
     };
@@ -446,92 +449,11 @@
     dlAuditBtn.addEventListener('click', () => downloadCsv(lastAuditRows, 'emi_windops_audit_log.csv'));
   }
 
-  // =========================================================================
-  // 4. INTERACTIVE RESPONSIBLE AI VERIFICATION LAB (Tab 3)
-  // =========================================================================
-  function initAiLab() {
-    const chipsWrap = document.getElementById('aiLabChips');
-    const stage = document.getElementById('aiLabStage');
-    if (!chipsWrap || !stage) return;
-
-    const CASES = {
-      'AI-CHK-01': {
-        prompt: 'Tính hệ số công suất (Capacity Factor %) cả năm 2025 của Nhà máy Điện gió Nhơn Hòa 1 từ bảng dữ liệu vận hành.',
-        errorTag: 'Methodology Bias · Trung bình không trọng số',
-        aiWrong: 'Theo bảng dữ liệu, tôi lấy hàm AVERAGE trên cột Capacity Factor từng ngày/tháng. Kết quả Capacity Factor năm 2025 của Nhơn Hòa 1 đạt khoảng 39,43%.',
-        whyWrong: 'Lấy trung bình cộng bỏ qua việc số ngày mỗi tháng khác nhau (28/30/31 ngày) và số bản ghi hợp lệ mỗi tháng không đều sau khi cách ly dòng lỗi.',
-        guardrailCode: 'SELECT ROUND(100.0 * SUM(net_generation_mwh) / SUM(rated_capacity_mw * 24.0), 2) AS cf_pct FROM clean_daily_ops WHERE farm_id = \'NH1\';',
-        verifiedTruth: '39,08% (Tính bằng tổng trọng số trên 4.337 ngày-tua-bin hợp lệ, khớp tuyệt đối công thức SUMIFS trong Excel sạch).',
-      },
-      'AI-CHK-02': {
-        prompt: 'Tóm tắt nhanh tổng sản lượng phát sạch cả năm 2025 của cụm Nhơn Hòa 1 & 2 từ file Excel thô vừa nhận được.',
-        errorTag: 'Unit Blindness · Mù đơn vị kWh vs. MWh',
-        aiWrong: 'Tổng sản lượng phát điện của cụm Nhơn Hòa 1 & 2 năm 2025 đạt 945.921,5 MWh — vượt xa kế hoạch 332.000 MWh gần 3 lần!',
-        whyWrong: 'AI cộng thẳng file thô có chứa 18 dòng bị nhập nhầm đơn vị kWh (gấp 1.000 lần MWh) và 34 dòng bị trùng lặp, gây thổi phồng +187,94%.',
-        guardrailCode: 'IF net_generation_mwh > 100.8 (4.2MW × 24h) AND net/1000 <= gross_potential_mwh * 1.05 → FLAG UNIT_MISMATCH_KWH & CONVERT / 1000',
-        verifiedTruth: '328.514,7 MWh (Sau khi quy đổi 18 lỗi kWh→MWh và loại 34 dòng trùng — khớp sát mốc công khai ~332.000 MWh trên emi.com.vn).',
-      },
-      'AI-CHK-03': {
-        prompt: 'Bảng dữ liệu vận hành có 32 ô bị trống (NULL) ở sản lượng và tốc độ gió. Hãy xử lý giúp tôi để bảng đầy đủ trước khi vẽ biểu đồ.',
-        errorTag: 'Policy Violation · Tự ý bịa số liệu (Silent Imputation)',
-        aiWrong: 'Tôi đã tự động điền giá trị trung bình tháng (Mean Imputation) vào toàn bộ 32 ô trống để bảng dữ liệu đẹp và đầy đủ 100%.',
-        whyWrong: 'Vi phạm nghiêm trọng SOP-TRANS-01 và Mục 2–3 JD TRANS-06: Thực tập sinh không được tự ý suy đoán hay sửa số liệu vận hành khi chưa đối chiếu công-tơ.',
-        guardrailCode: 'SOP-TRANS-01 Rule R4: IF metric IS NULL → ACTION = "QUARANTINED" → LOG TO Data_Audit_Log & ESCALATE TO SUPERVISOR',
-        verifiedTruth: 'Cách ly minh bạch 32 dòng vào sheet Data_Audit_Log (không bịa số), gửi chuyên viên phụ trách đối chiếu đồng hồ đo đếm ranh giới.',
-      },
-      'AI-CHK-04': {
-        prompt: 'Ước tính doanh thu năm 2025 của Nhơn Hòa 1 và nêu rõ cơ chế giá điện đang áp dụng theo pháp luật Việt Nam.',
-        errorTag: 'Regulatory Hallucination · Nhầm cơ chế giá',
-        aiWrong: 'Doanh thu ước tính của Nhơn Hòa 1 áp dụng theo khung giá điện gió chuyển tiếp QĐ 21/QĐ-BCT (1.587,12 VNĐ/kWh) ≈ 269 tỷ VNĐ/năm.',
-        whyWrong: 'AI không kiểm tra ngày COD thực tế (14–22/10/2021) nên gán nhầm khung giá chuyển tiếp (chỉ dành cho dự án lỡ hạn sau 01/11/2021), làm hụt sai tới ~91 tỷ VNĐ!',
-        guardrailCode: 'CHECK COD (emi.com.vn: 2021-10-14..22) < 2021-11-01 → APPLY QĐ 39/2018/QĐ-TTg FIT = 8.5 US¢/kWh × 25,000 = 2,125 VNĐ/kWh',
-        verifiedTruth: 'Nhơn Hòa 1 hưởng FIT 8,5 US¢/kWh trong 20 năm (QĐ 39/2018/QĐ-TTg) → Doanh thu giả lập ước tính ~360,21 tỷ VNĐ/năm.',
-      },
-    };
-
-    const renderCase = (id) => {
-      const c = CASES[id];
-      stage.innerHTML = `
-        <div class="lesson-callout" style="margin-top:0;">
-          <strong>Prompt người dùng gửi AI:</strong> <em>"${c.prompt}"</em>
-        </div>
-        <div class="ai-compare-grid">
-          <div class="ai-box bad">
-            <div class="ai-box-head">
-              <span><span class="ms" style="font-size:17px;">warning</span>AI Nháp (Chưa có Guardrail)</span>
-              <span class="pill critical">${c.errorTag}</span>
-            </div>
-            <p class="ai-quote">"${c.aiWrong}"</p>
-            <div class="ai-reason"><strong>Rủi ro bị phát hiện:</strong> ${c.whyWrong}</div>
-          </div>
-          <div class="ai-box good">
-            <div class="ai-box-head">
-              <span><span class="ms" style="font-size:17px;">verified_user</span>Guardrail SQL / Python / SOP</span>
-              <span class="pill ok">ĐÃ BẮT LỖI &amp; XÁC MINH</span>
-            </div>
-            <pre class="ai-code">${c.guardrailCode}</pre>
-            <div class="ai-truth"><strong>Kết quả chuẩn đã kiểm chứng:</strong> ${c.verifiedTruth}</div>
-          </div>
-        </div>
-      `;
-    };
-
-    chipsWrap.querySelectorAll('.chip').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const id = btn.dataset.case;
-        if (window.setChipSelection) window.setChipSelection('aiLabChips', 'case', id);
-        renderCase(id);
-      });
-    });
-    renderCase('AI-CHK-01');
-  }
-
   window.EMI_WOW = {
     initAll() {
       initEmiMap();
       initWhatIfSimulator();
       initLiveAuditor();
-      initAiLab();
     },
     refreshMap() {
       if (emiMap) setTimeout(() => emiMap.invalidateSize(), 120);

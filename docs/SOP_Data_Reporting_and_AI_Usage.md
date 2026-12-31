@@ -1,9 +1,9 @@
 # SOP-TRANS-01: Quy trình Chuẩn hóa Dữ liệu Vận hành Điện gió & Sử dụng AI Có trách nhiệm
 
-- **Mã tài liệu:** `SOP-TRANS-01` (Phiên bản 1.0 — Mẫu đề xuất thực tập sinh)
+- **Mã tài liệu:** `SOP-TRANS-01` (Phiên bản 1.1 — Mẫu đề xuất thực tập sinh)
 - **Đơn vị áp dụng (mô phỏng):** Ban Tái cơ cấu và Chuyển đổi AI — Công ty Cổ phần Đầu tư EMI
 - **Phạm vi:** Xử lý dữ liệu giả lập / dữ liệu mẫu đã được cấp quyền để lập báo cáo KPI, dashboard quản trị và thử nghiệm công cụ AI nội bộ.
-- **Ngày lập / rà soát:** 25/12/2026
+- **Ngày lập / rà soát:** 25/12/2026, cập nhật 31/12/2026
 
 ---
 
@@ -54,7 +54,21 @@ Tuân thủ nghiêm ngặt **Mục 3 (Phạm vi quyền hạn và phối hợp)*
 
 ---
 
-## 4. Tóm tắt Tra cứu Thị trường & Pháp lý Điện gió Việt Nam (Có nguồn & giả định)
+## 4. Quy tắc dùng AI rút ra từ bài kiểm tra
+
+Kết quả đầy đủ: [`reports/ai_benchmark/results.json`](../reports/ai_benchmark/results.json).
+
+| Việc | Được giao cho AI? | Điều kiện bắt buộc |
+|---|---|---|
+| Cộng, tính tỷ lệ trên bảng số | Không | Tính bằng SQL hoặc Excel. AI chỉ viết câu lệnh. |
+| Viết SQL | Có | Gửi kèm từ điển dữ liệu: một dòng nghĩa là gì, danh sách giá trị hợp lệ. Kiểm tra kết quả bằng một phép tính độc lập. |
+| Điền ô trống | Không | Cách ly dòng thiếu, chuyển chuyên viên đối chiếu công tơ. |
+| Tra cứu pháp lý | Chỉ khi có văn bản đính kèm | Ghi số hiệu, ngày hiệu lực, ngày tra cứu. |
+| Trích dữ kiện từ bài báo, hồ sơ | Có | Mỗi dữ kiện kèm câu trích nguyên văn và được code kiểm tra. Người duyệt xem mọi chỗ gắn cờ. |
+
+---
+
+## 5. Tóm tắt Tra cứu Thị trường & Pháp lý Điện gió Việt Nam (Có nguồn & giả định)
 
 *Ngày tra cứu: 25/12/2026 — Phục vụ bối cảnh mô hình kinh doanh điện gió cho Ban Tái cơ cấu và Chuyển đổi AI.*
 
