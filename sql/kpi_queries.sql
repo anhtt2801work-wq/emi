@@ -77,3 +77,52 @@ SELECT
 FROM data_audit_log
 GROUP BY rule_code, severity, action_taken
 ORDER BY issue_count DESC;
+
+-- 6. Full 105 MW Portfolio Rollup (100 MW Wind + 5 MWp Rooftop Solar)
+SELECT
+    'Wind (Gia Lai)' AS segment,
+    100.0 AS capacity_mw,
+    ROUND(SUM(net_generation_mwh), 1) AS net_generation_mwh,
+    ROUND(100.0 * SUM(net_generation_mwh) / SUM(rated_capacity_mw * 24.0), 2) AS capacity_factor_pct,
+    ROUND(SUM(est_revenue_million_vnd) / 1000.0, 2) AS est_revenue_billion_vnd,
+    ROUND(SUM(co2_avoided_tons), 0) AS co2_avoided_tons
+FROM clean_daily_ops
+UNION ALL
+SELECT
+    'Rooftop Solar (Gia Lai & Kon Tum)' AS segment,
+    5.0 AS capacity_mw,
+    ROUND(SUM(net_generation_mwh), 1) AS net_generation_mwh,
+    ROUND(100.0 * SUM(net_generation_mwh) / (5.0 * 365.0 * 24.0), 2) AS capacity_factor_pct,
+    ROUND(SUM(est_revenue_million_vnd) / 1000.0, 2) AS est_revenue_billion_vnd,
+    ROUND(SUM(co2_avoided_tons), 0) AS co2_avoided_tons
+FROM solar_rooftop_monthly;
+
+-- 7. Full 377 MW EMI Portfolio Rollup (105 MW Operating + 272 MW Approved 2026-2028 Pipeline)
+SELECT
+    'Operating Wind (Gia Lai)' AS segment,
+    'Vận hành (FIT 8,5 US¢)' AS status_regime,
+    100.0 AS capacity_mw,
+    ROUND(SUM(net_generation_mwh), 1) AS est_annual_mwh,
+    ROUND(SUM(est_revenue_million_vnd) / 1000.0, 2) AS annual_rev_or_capex_bil_vnd,
+    'Doanh thu năm giả lập' AS financial_metric
+FROM clean_daily_ops
+UNION ALL
+SELECT
+    'Operating Rooftop Solar' AS segment,
+    'Vận hành (FIT2 8,38 US¢)' AS status_regime,
+    5.0 AS capacity_mw,
+    ROUND(SUM(net_generation_mwh), 1) AS est_annual_mwh,
+    ROUND(SUM(est_revenue_million_vnd) / 1000.0, 2) AS annual_rev_or_capex_bil_vnd,
+    'Doanh thu năm giả lập' AS financial_metric
+FROM solar_rooftop_monthly
+UNION ALL
+SELECT
+    'Pipeline 2026-2028 (Ia Le & Chư Pưh)' AS segment,
+    'Đã duyệt chủ trương (Hậu FIT / DPPA)' AS status_regime,
+    ROUND(SUM(capacity_mw), 1) AS capacity_mw,
+    ROUND(SUM(est_annual_mwh), 1) AS est_annual_mwh,
+    ROUND(SUM(capex_billion_vnd), 1) AS annual_rev_or_capex_bil_vnd,
+    'Tổng mức đầu tư (CAPEX)' AS financial_metric
+FROM pipeline_projects_2026;
+
+

@@ -56,6 +56,26 @@
       specs: '2 dự án điện mặt trời áp mái công nghiệp · Mở rộng vùng Tây Nguyên (emi.com.vn)',
       img: './assets/real_chu_se_solar.jpg',
     },
+    {
+      id: 'pl_sol',
+      name: 'Cụm ĐMT Nhơn Hòa 1, 1A (+BESS) & 2 — Pipeline 2026–2028',
+      type: 'pipeline',
+      mw: '188 MW · 3.212 tỷ VNĐ',
+      loc: 'Xã Ia Le, Huyện Chư Pưh, Gia Lai',
+      coords: [13.520, 108.015],
+      specs: 'Duyệt NĐT 04/2026 (~275 ha · ~345.715 MWh/năm) · Nhơn Hòa 1A tích hợp pin lưu trữ BESS · Khởi công T11/2026',
+      img: './assets/real_chu_se_solar.jpg',
+    },
+    {
+      id: 'pl_wnd',
+      name: 'Điện gió Nhơn Hòa 3 & 4 (SPV Thịnh Vượng) — Pipeline 2026–2028',
+      type: 'pipeline',
+      mw: '84 MW · 3.398 tỷ VNĐ',
+      loc: 'Xã Ia Le & Chư Pưh, Gia Lai',
+      coords: [13.560, 108.095],
+      specs: 'NH3 (42 MW · 1.720 tỷ) & NH4 (42 MW · 1.678 tỷ, SPV 340 tỷ tách 05/2026) · 20% VCSH / 80% vay · COD 2028',
+      img: './assets/real_nhon_hoa_2.jpg',
+    },
   ];
 
   function getMapTileUrl() {
@@ -75,29 +95,30 @@
 
     emiMap = L.map(el, { scrollWheelZoom: false }).setView([14.08, 107.98], 8);
     emiTileLayer = L.tileLayer(getMapTileUrl(), {
-      attribution: '&copy; OpenStreetMap &copy; CARTO | Thông số công khai từ emi.com.vn',
+      attribution: '&copy; OpenStreetMap &copy; CARTO | Thông số công khai từ emi.com.vn & QĐ Gia Lai 2026',
       maxZoom: 18,
     }).addTo(emiMap);
 
     const markers = {};
     EMI_ASSETS.forEach((a) => {
-      const isWind = a.type === 'wind';
+      const bg = a.type === 'wind' ? '#0b3b3c' : a.type === 'pipeline' ? '#6d28d9' : '#d97706';
+      const sym = a.type === 'wind' ? 'wind_power' : a.type === 'pipeline' ? 'rocket_launch' : 'solar_power';
       const iconHtml = `
         <div style="
           width:34px;height:34px;border-radius:999px;
-          background:${isWind ? '#0b3b3c' : '#d97706'};
+          background:${bg};
           border:2.5px solid #ffffff;color:#ffffff;
           display:grid;place-items:center;
           box-shadow:0 3px 10px rgba(0,0,0,0.28);
           font-family:'Material Symbols Rounded';font-size:18px;
-        ">${isWind ? 'wind_power' : 'solar_power'}</div>
+        ">${sym}</div>
       `;
       const icon = L.divIcon({ html: iconHtml, className: '', iconSize: [34, 34], iconAnchor: [17, 17] });
       const popup = `
-        <div style="width:245px;font-family:Roboto,sans-serif;line-height:1.45;">
+        <div style="width:255px;font-family:Roboto,sans-serif;line-height:1.45;">
           <img src="${a.img}" alt="${a.name}" style="width:100%;height:112px;object-fit:cover;border-radius:6px;margin-bottom:7px;cursor:zoom-in;" onclick="openLightbox('${a.img}','${a.name}')" />
-          <div style="font-weight:700;font-size:13px;color:#0b3b3c;">${a.name}</div>
-          <div style="font-size:11.5px;color:#0d9488;font-weight:700;margin:2px 0;">${a.mw} · ${a.loc}</div>
+          <div style="font-weight:700;font-size:13px;color:${a.type === 'pipeline' ? '#5b21b6' : '#0b3b3c'};">${a.name}</div>
+          <div style="font-size:11.5px;color:${a.type === 'pipeline' ? '#7c3aed' : '#0d9488'};font-weight:700;margin:2px 0;">${a.mw} · ${a.loc}</div>
           <div style="font-size:11.5px;color:#475569;">${a.specs}</div>
         </div>
       `;
@@ -113,6 +134,9 @@
         } else if (target === 'WIND') {
           emiMap.flyTo([13.62, 108.08], 11, { duration: 0.7 });
           markers.nh1.openPopup();
+        } else if (target === 'PIPELINE') {
+          emiMap.flyTo([13.54, 108.05], 11, { duration: 0.7 });
+          markers.pl_sol.openPopup();
         } else if (markers[target]) {
           const item = EMI_ASSETS.find((x) => x.id === target);
           emiMap.flyTo(item.coords, 11, { duration: 0.7 });
