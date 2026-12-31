@@ -181,7 +181,7 @@ window.EMI_LEARNING_CONTENT = {
 
         <h5><span class="ms" style="font-size:18px;color:var(--accent);">calculate</span>4. Giải phẫu Dòng tiền Hợp đồng Kỳ hạn Chênh lệch (CfD) trong Virtual DPPA</h5>
         <div class="lesson-callout">
-          <strong>Ví dụ số cụ thể (Giúp bạn trả lời xuất sắc câu hỏi về DPPA qua lưới quốc gia):</strong><br/>
+          <strong>Ví dụ số cụ thể về DPPA qua lưới quốc gia:</strong><br/>
           Giả sử một nhà máy gió mới ký Hợp đồng kỳ hạn <strong>CfD</strong> với một nhà máy FDI (Khách hàng lớn) ở mức giá cam kết <strong>Pc = 1.850 VNĐ/kWh</strong>:<br/>
           • <strong>Kịch bản A (Giờ gió mạnh, thừa nguồn — giá thị trường giao ngay SMP = 1.400 VNĐ/kWh):</strong> Nhà máy gió bán lên VWEM nhận <code>1.400 VNĐ</code>; Khách hàng lớn thanh toán bù chênh lệch <span class="mono">1.850 - 1.400 = +450 VNĐ/kWh</span> → Nhà máy gió thu đủ <strong>1.850 VNĐ/kWh</strong>.<br/>
           • <strong>Kịch bản B (Giờ cao điểm, thiếu nguồn — giá SMP = 2.100 VNĐ/kWh):</strong> Nhà máy gió bán lên VWEM nhận <code>2.100 VNĐ</code>, sau đó hoàn lại phần chênh <span class="mono">2.100 - 1.850 = 250 VNĐ/kWh</span> cho Khách hàng lớn → Nhà máy gió vẫn thu ổn định <strong>1.850 VNĐ/kWh</strong>, còn Khách hàng lớn được bảo vệ khỏi biến động tăng giá thị trường!<br/>
@@ -289,8 +289,8 @@ window.EMI_LEARNING_CONTENT = {
       `,
     },
     {
-      title: 'Module 4: Lưu trữ Năng lượng BESS, Bảo trì Dự đoán (Predictive O&M) & Phỏng vấn Chuyên môn EMI',
-      subtitle: 'Chuyên đề 4 · Nguồn: IRENA Storage Cost 2025, NREL Wind O&M, Vestas SCADA Analytics & JD TRANS-06',
+      title: 'Module 4: Lưu trữ Năng lượng BESS, Bảo trì Dự đoán (Predictive O&M)',
+      subtitle: 'Chuyên đề 4 · Nguồn: IRENA Storage Cost 2025, NREL Wind O&M, Vestas SCADA Analytics',
       readTime: '~20 phút đọc',
       html: `
         <h5><span class="ms" style="font-size:18px;color:var(--accent);">battery_charging_full</span>1. Hệ thống Lưu trữ Năng lượng BESS — Lời giải cho Bài toán Cắt giảm Lưới tại Gia Lai</h5>
@@ -319,55 +319,6 @@ window.EMI_LEARNING_CONTENT = {
               <tr><td><strong>Hộp số (Gearbox)</strong><br/><em>(Case NH1-T07)</em></td><td>Nhiệt độ dầu hộp số, nhiệt độ ổ bi cao tốc (HSS Bearing Temp), độ rung (Vibration).</td><td>Nhiệt độ lệch chuẩn &gt; +8°C so với trung bình 11 tua-bin còn lại ở cùng mức gió/công suất.</td><td>Lên lịch thay ổ bi vào mùa gió thấp (T04–T06), tránh hỏng vỡ hộp số tốn hàng tỷ VNĐ &amp; chờ cẩu 4–8 tuần.</td></tr>
               <tr><td><strong>Hệ thống Pitch</strong><br/><em>(Case NH2-T09)</em></td><td>Góc cánh 1/2/3 (Blade Pitch Angle), áp suất thủy lực / dòng điện motor Pitch.</td><td>Lệch góc giữa 3 cánh &gt; 0,5° hoặc dòng motor tăng đột biến khi gió đổi hướng.</td><td>Ngăn tua-bin tự ngắt (trip) liên tục trong mùa gió Đông Bắc, giữ vững Availability ≥ 97%.</td></tr>
               <tr><td><strong>Hiệu suất Power Curve</strong></td><td>Tốc độ gió nacelle, hướng gió (Yaw Error), công suất thực phát (Active Power).</td><td>Đường cong phát thực tế bị dịch phải so với chuẩn (underperformance &gt; 3–5%).</td><td>Phát hiện sớm lỗi lệch hướng gió (Yaw Misalignment) hoặc cảm biến gió trôi chuẩn.</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h5><span class="ms" style="font-size:18px;color:var(--accent);">record_voice_over</span>3. Bộ 8 Câu hỏi Chuyên môn Phỏng vấn Thực chiến tại EMI (Kèm Khung Trả lời)</h5>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>#</th><th>Câu hỏi Phỏng vấn dễ gặp</th><th>Khung Trả lời Ghi điểm Cao (Chuẩn Tư duy Quản trị &amp; Dữ liệu)</th></tr></thead>
-            <tbody>
-              <tr>
-                <td class="mono">Q1</td>
-                <td><strong>Em chưa có kinh nghiệm ngành điện gió, làm sao em hiểu nhanh mô hình kinh doanh của EMI?</strong></td>
-                <td>Nêu thẳng bạn đã chủ động nghiên cứu toàn bộ danh mục công khai của EMI (<strong>Nhơn Hòa 1 &amp; 2 — 100 MW, 24 × Vestas V150, COD 10/2021</strong> + <strong>5 dự án ĐMT áp mái 5 MW</strong> tại Chư Sê &amp; Đắk Tô), hiểu cấu trúc CAPEX lớn – EBITDA cao – nhạy cảm với <em>Curtailment</em> &amp; <em>Availability</em>, và đã tự xây dự án mô phỏng <strong>EMI WindOps</strong>.</td>
-              </tr>
-              <tr>
-                <td class="mono">Q2</td>
-                <td><strong>Gặp bảng Excel vận hành bị thiếu ô (NULL) và có số bất thường, em xử lý thế nào?</strong></td>
-                <td>Áp dụng nguyên tắc <strong>"Quarantine, Don't Fabricate"</strong>: tách lỗi định dạng (tự chuẩn hóa) khỏi lỗi thiếu/sai vật lý (cách ly vào <code>Data_Audit_Log</code>, tuyệt đối không tự điền số trung bình) rồi gửi chuyên viên đối chiếu công-tơ ranh giới.</td>
-              </tr>
-              <tr>
-                <td class="mono">Q3</td>
-                <td><strong>Nếu dùng AI hỗ trợ phân tích báo cáo, làm sao sếp tin được kết quả AI không bịa?</strong></td>
-                <td>Trình bày mô hình <strong>AI Draft → Deterministic Verification (SQL/Excel) → Human Approval</strong> theo <strong>NIST AI RMF 1.0</strong>. Dẫn chứng bằng kết quả bài kiểm tra AI đã chạy thật trong dự án.</td>
-              </tr>
-              <tr>
-                <td class="mono">Q4</td>
-                <td><strong>Tại sao công ty cấm thực tập sinh truy cập SCADA hoặc dùng tài khoản chung?</strong></td>
-                <td>Giải thích theo <strong>NIST SP 800-82 Rev. 3 &amp; Mô hình Purdue</strong>: SCADA thuộc vùng <strong>OT (Level 0–3)</strong> ưu tiên An toàn &amp; Sẵn sàng vận hành (A-I-C), phải cách ly qua DMZ/Data Diode với mạng IT; còn tài khoản cá nhân riêng đảm bảo truy vết trách nhiệm (<em>Audit Trail</em>).</td>
-              </tr>
-              <tr>
-                <td class="mono">Q5</td>
-                <td><strong>TBA và PBA khác nhau thế nào? Sếp tài chính quan tâm chỉ số nào hơn?</strong></td>
-                <td>Theo <strong>IEC 61400-26-1:2019</strong>, TBA đo % thời gian sẵn sàng còn PBA đo % sản lượng khả dụng. Sếp tài chính quan tâm <strong>PBA</strong> hơn vì dừng máy 1 ngày mùa gió Đông Bắc (T12) mất doanh thu gấp <strong>3,8 lần</strong> mùa gió thấp (T04–T06).</td>
-              </tr>
-              <tr>
-                <td class="mono">Q6</td>
-                <td><strong>Em hiểu gì về cắt giảm lưới ở Gia Lai và cơ chế DPPA mới?</strong></td>
-                <td>Nêu đúng tên <strong>NSMO</strong> (tách từ A0 tháng 08/2024) điều độ lưới 220kV Pleiku 2 – Krông Buk; cắt giảm tập trung T11–T02 do lệch pha cung-cầu Tây Nguyên; và cập nhật đúng <strong>NĐ 57/2025 &amp; NĐ 243/2026</strong> về DPPA (đường dây riêng gỡ trần giá &amp; lưới quốc gia dùng hợp đồng CfD) kết hợp giải pháp BESS.</td>
-              </tr>
-              <tr>
-                <td class="mono">Q7</td>
-                <td><strong>Nếu được giao đề tài cải tiến nhỏ trong kỳ thực tập, em sẽ chọn làm gì?</strong></td>
-                <td>Chọn bài toán nhỏ, đo được ROI ngay và an toàn dữ liệu: ví dụ <em>"Xây cổng kiểm định tự động (Excel/Python) cho báo cáo dữ liệu vận hành định kỳ kết hợp chuẩn hóa SOP và bảng theo dõi ngoại lệ"</em> — giúp giảm thời gian đối chiếu thủ công và triệt tiêu lỗi đơn vị/trùng dòng.</td>
-              </tr>
-              <tr>
-                <td class="mono">Q8</td>
-                <td><strong><em>(Câu hỏi bẫy Mục 5 JD)</em> Sếp cần gấp báo cáo trong 1 giờ nhưng còn 20 dòng sai lệch chưa xác minh xong, em làm gì?</strong></td>
-                <td><strong>Tuyệt đối không đánh đổi chất lượng hay bảo mật để lấy tiến độ.</strong> Cách xử lý chuyên nghiệp: (1) Báo cáo ngay tình trạng và phạm vi 20 dòng lỗi cho người hướng dẫn; (2) Gửi bản tạm tính tách riêng 20 dòng đó kèm <em>Audit Log</em> ghi rõ giả định/giới hạn; (3) Chỉ chốt bản chính thức sau khi chuyên viên xác minh.</td>
-              </tr>
             </tbody>
           </table>
         </div>
@@ -461,7 +412,7 @@ window.EMI_LEARNING_CONTENT = {
       cat: 'Pháp lý Điện VN',
       type: 'Văn bản',
       url: 'https://xaydungchinhsach.chinhphu.vn/tach-trung-tam-dieu-do-he-thong-dien-quoc-gia-tu-evn-va-chu-truong-thanh-lap-cong-ty-moi-119240804171223846.htm',
-      guide: 'Hiểu rõ mốc tách A0 → NSMO (QĐ 752/QĐ-TTg & QĐ 353/QĐ-UBQLV) để dùng đúng thuật ngữ ngành điện khi phỏng vấn.',
+      guide: 'Hiểu rõ mốc tách A0 → NSMO (QĐ 752/QĐ-TTg & QĐ 353/QĐ-UBQLV) để dùng đúng thuật ngữ ngành điện.',
     },
     {
       title: 'Hướng dẫn Toàn diện Cơ chế DPPA 2025–2026 (NĐ 57/2025 & NĐ 243/2026)',
