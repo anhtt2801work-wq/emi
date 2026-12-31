@@ -103,7 +103,7 @@ window.EMI_PROJECTS = {
      "source_id": "VNX"
     }
    ],
-   "note": "VietnamFinance tính thêm Điện gió Nhơn Hòa 4. Tin về quyết định ngày 16/4/2026 chỉ nêu 4 dự án, nên cần xác minh tư cách nhà đầu tư của Nhơn Hòa 4.",
+   "note": "Đã làm rõ: tin 16–17/4/2026 chỉ nêu 4 dự án; Nhơn Hòa 4 là dự án thứ năm. Vietstock (28/5/2026) ghi cùng liên danh được chấp thuận ngày 15/4/2026 và dự án được giao cho Công ty Nhơn Hòa Thịnh Vượng ngày 21/5/2026. Bài này nằm ngoài 5 bài đã đưa cho AI; nên đối chiếu số quyết định với văn bản gốc.",
    "cause": "source"
   },
   {
@@ -152,7 +152,7 @@ window.EMI_PROJECTS = {
      "source_id": "VNX"
     }
    ],
-   "note": "Chênh lệch khớp đúng với vốn của Nhơn Hòa 4 (1.678 tỷ): 4.932 + 1.678 = 6.610.",
+   "note": "Chênh lệch khớp đúng với vốn của Nhơn Hòa 4 (1.678 tỷ): 4.932 + 1.678 = 6.610. Hai con số đều đúng theo phạm vi của mình.",
    "cause": "source"
   },
   {

@@ -94,7 +94,7 @@ Tháng 4/2026, liên danh EMI – Nhơn Hòa 1 – Nhơn Hòa 2 được chấp 
 |---|---|
 | Ngày vận hành | 12/2027, 02/2028 hoặc 08/2028 |
 | Khởi công | 09/2026 hoặc 11/2026 |
-| Số dự án | 4 hoặc 5 (thêm Điện gió Nhơn Hòa 4) |
+| Số dự án | 4 hoặc 5 (đã làm rõ: Nhơn Hòa 4 được chấp thuận riêng cho cùng liên danh, theo Vietstock 28/5/2026) |
 | Tổng vốn | hơn 4.900 hoặc hơn 6.600 tỷ đồng (chênh đúng bằng vốn Nhơn Hòa 4) |
 | Vốn điều lệ CTCP Năng lượng Nhơn Hòa 2 | hơn 748 hoặc hơn 7.478 tỷ đồng |
 

@@ -733,7 +733,7 @@
             <div class="ai-box-head"><span><span class="ms">auto_awesome</span>Quy trình To-Be (EMI WindOps)</span><span class="pill ok">Chuẩn hóa &amp; Truy vết</span></div>
             <ul style="padding-left:18px;font-size:0.83rem;line-height:1.65;">
               <li>Chạy <strong>7-Rule Data Quality Gate</strong> (Python hoặc Live Browser Auditor).</li>
-              <li>Cách ly minh bạch 100% dòng lỗi vào <strong>Data_Audit_Log</strong> &amp; Phiếu BM-TRANS-01.</li>
+              <li>Ghi mọi lỗi phát hiện vào <strong>Data_Audit_Log</strong> &amp; Phiếu BM-TRANS-01.</li>
               <li>Lưu trữ tập trung trên <strong>SQLite Read-Only</strong> + Excel công thức động <code>SUMIFS</code>.</li>
               <li>Mọi diễn giải của AI đều phải vượt qua checklist kiểm chứng SQL/SOP (BM-TRANS-02).</li>
             </ul>
@@ -771,13 +771,13 @@
     },
     {
       tag: 'Slide 4 / 6 · Kết quả Thực nghiệm',
-      title: 'Bốn Bằng chứng Định lượng từ Bộ Dữ liệu Hiệu chuẩn 105 MW',
+      title: 'Kết quả trên bộ dữ liệu giả lập 105 MW',
       body: `
         <div class="kpi-grid" style="margin-bottom:12px;">
           <div class="kpi-card">
             <div class="kpi-top"><span class="kpi-label">Chất lượng dữ liệu</span></div>
-            <div class="kpi-value">186 / 186</div>
-            <div class="kpi-sub">Lỗi được bắt &amp; ghi vết (chặn +187,94% sai lệch)</div>
+            <div class="kpi-value">186 lỗi</div>
+            <div class="kpi-sub">Do dự án tự cài vào để thử; pipeline tìm lại đủ. Chưa thử trên lỗi thật</div>
           </div>
           <div class="kpi-card warn">
             <div class="kpi-top"><span class="kpi-label">Thương mại &amp; Lưới</span></div>
@@ -801,8 +801,8 @@
       `,
     },
     {
-      tag: 'Slide 5 / 6 · Đánh giá Hiệu quả Đầu tư (ROI)',
-      title: 'Bộ Tính ROI Giờ công & Hiệu quả Cải tiến Tự động hóa',
+      tag: 'Slide 5 / 6 · Ước tính theo giả định (chưa đo)',
+      title: 'Tính thử giờ công tiết kiệm theo giả định của bạn',
       body: `
         <div class="sim-grid">
           <div class="sim-control">
@@ -819,6 +819,11 @@
             <div class="sim-control-head"><span>Chi phí nhân sự quy đổi / giờ</span><span class="sim-val" id="roiRateVal">120k VNĐ</span></div>
             <input type="range" class="sim-slider" id="roiRate" min="50" max="400" step="10" value="120" />
             <div class="sim-hint">Đơn giá nội bộ giả định (nghìn VNĐ/giờ công)</div>
+          </div>
+          <div class="sim-control">
+            <div class="sim-control-head"><span>Tỷ lệ giảm thời gian (giả định)</span><span class="sim-val" id="roiSavedVal">30%</span></div>
+            <input type="range" class="sim-slider" id="roiSaved" min="0" max="90" step="5" value="30" />
+            <div class="sim-hint">Chưa có số đo. Cần bấm giờ trước và sau khi thử nghiệm</div>
           </div>
         </div>
         <div class="kpi-grid" id="roiOutputGrid" style="margin-bottom:0;"></div>
@@ -866,8 +871,9 @@
       const rRep = document.getElementById('roiReports');
       const rHr = document.getElementById('roiHours');
       const rRate = document.getElementById('roiRate');
+      const rSaved = document.getElementById('roiSaved');
       const outGrid = document.getElementById('roiOutputGrid');
-      if (!rRep || !rHr || !rRate || !outGrid) return;
+      if (!rRep || !rHr || !rRate || !rSaved || !outGrid) return;
 
       const calcRoi = () => {
         const reps = Number(rRep.value);
@@ -878,7 +884,8 @@
         document.getElementById('roiRateVal').textContent = `${rateK}k VNĐ`;
 
         const annualManualHrs = reps * hrs * 12;
-        const savedPct = 0.85; // ~85% time reduction via automated 7-Rule gate + SQL presets + AI drafting
+        const savedPct = Number(rSaved.value) / 100;
+        document.getElementById('roiSavedVal').textContent = `${rSaved.value}%`;
         const savedHrs = annualManualHrs * savedPct;
         const savedMilVnd = (savedHrs * rateK) / 1000.0;
         const newMins = Math.round(hrs * 60 * (1 - savedPct));
@@ -892,7 +899,7 @@
           <div class="kpi-card">
             <div class="kpi-top"><span class="kpi-label">Thời gian sau tự động hóa</span></div>
             <div class="kpi-value">~${newMins} phút/BC</div>
-            <div class="kpi-sub">Rút ngắn <strong>85%</strong> thời gian lặp lại</div>
+            <div class="kpi-sub">Nếu giảm được <strong>${rSaved.value}%</strong> (giả định)</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-top"><span class="kpi-label">Giờ công tiết kiệm / năm</span></div>
@@ -906,7 +913,7 @@
           </div>
         `;
       };
-      [rRep, rHr, rRate].forEach((el) => el.addEventListener('input', calcRoi));
+      [rRep, rHr, rRate, rSaved].forEach((el) => el.addEventListener('input', calcRoi));
       calcRoi();
     };
 
@@ -1003,7 +1010,7 @@
       {
         title: '6/6 · Case Study 377 MW & Đề tài Cải tiến',
         jd: 'Khớp JD Mục 1, 2 & 5: Giải bài toán 2026–2028 & sản phẩm cải tiến',
-        desc: 'Hồ sơ tái cơ cấu 105 MW → 377 MW (~6.610 tỷ CAPEX), Stress-Test nợ 80%, 10 câu phản biện khó & 6 slide đề tài cải tiến. Bấm "Xuất PDF" để tải báo cáo A4.',
+        desc: 'Hồ sơ tái cơ cấu 105 MW → 377 MW (~6.610 tỷ CAPEX), Stress-Test nợ 80% & 6 slide đề tài cải tiến. Bấm "Xuất PDF" để tải báo cáo A4.',
         action: () => {
           closeTurbineDrawer();
           if (window.switchTab) window.switchTab('capstone');
@@ -1089,7 +1096,7 @@
 
         <h4 class="brief-sec">1. Phát hiện Trọng yếu &amp; Trọng tâm Tái cơ cấu 2026–2028</h4>
         <ul class="brief-list">
-          <li><strong>Bước nhảy 3,6× &amp; Mốc 12 tháng (04/2027):</strong> Liên danh EMI – NH1 – NH2 được duyệt 5 dự án mới (272 MW, ~6.610 tỷ CAPEX; riêng Nhơn Hòa 4 tách SPV Nhơn Hòa Thịnh Vượng 340 tỷ, vay 80%). Đề xuất PMO Critical Path &amp; chuẩn hóa đa SPV qua <code>BM-TRANS-01..04</code>.</li>
+          <li><strong>Danh mục tăng 3,6×:</strong> Liên danh EMI – NH1 – NH2 được chấp thuận 5 dự án mới (272 MW, ~6.610 tỷ CAPEX; ngày vận hành 02/2028 hoặc 08/2028 tùy nguồn; riêng Nhơn Hòa 4 tách SPV Nhơn Hòa Thịnh Vượng 340 tỷ, vay 80%). Đề xuất PMO Critical Path &amp; chuẩn hóa đa SPV qua <code>BM-TRANS-01..04</code>.</li>
           <li><strong>Cắt giảm lưới mùa gió Đông Bắc (T11–T02):</strong> Chiếm ${fmt(pc.peak_share_pct || 75.3, 1)}% tổng cắt giảm năm (${fmt(pc.peak_curt_mwh || 22952.1, 0)} / ${fmt(pc.total_curt_mwh || 30499.7, 0)} MWh ≈ ${fmt(pc.total_loss_billion_vnd || 64.81, 2)} tỷ VNĐ). <em>Đề xuất:</em> Thí điểm BESS tại Nhơn Hòa 1A &amp; chuẩn bị DPPA (NĐ 57/2025 &amp; 243/2026) cho giai đoạn hậu FIT.</li>
           <li><strong>Độ tin cậy thiết bị &amp; Quản trị AI:</strong> NH2-T09 (89,65%) và NH1-T07 (92,42%) tụt chuẩn 97%; bảo trì mùa gió mạnh thiệt hại gấp 3,8× mùa gió thấp. Dữ liệu thô sai lệch +${fmt(ba.net_gen_distortion_pct || 187.94, 2)}% nếu thiếu cổng 7-Rule &amp; kiểm chứng SQL/SOP.</li>
         </ul>

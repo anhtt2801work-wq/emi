@@ -529,7 +529,7 @@ def write_excel_templates(templates: list[dict[str, Any]], output_path: Path) ->
 
 
 def build_pipeline_table(conn: sqlite3.Connection) -> list[dict[str, Any]]:
-    """5 newly approved 2026-2028 projects (272 MW, ~6,610 tỷ VNĐ) from public Gia Lai decisions."""
+    """5 newly approved 2026-2028 projects (272 MW, ~6,610 tỷ VNĐ) as reported by the press."""
     cur = conn.cursor()
     cur.execute("DROP TABLE IF EXISTS pipeline_projects_2026")
     cur.execute(
@@ -547,7 +547,7 @@ def build_pipeline_table(conn: sqlite3.Connection) -> list[dict[str, Any]]:
             approval_date TEXT NOT NULL,
             target_groundbreaking TEXT NOT NULL,
             target_cod TEXT NOT NULL,
-            revoc_deadline TEXT NOT NULL,
+            review_milestone TEXT NOT NULL,
             est_annual_mwh REAL NOT NULL,
             pricing_regime TEXT NOT NULL,
             key_risk TEXT NOT NULL
@@ -555,6 +555,8 @@ def build_pipeline_table(conn: sqlite3.Connection) -> list[dict[str, Any]]:
         """
     )
 
+    # Báo chí nêu hai ngày vận hành khác nhau cho 4 dự án của tin 16/4/2026.
+    # review_milestone là mốc tự rà soát được đề xuất, không phải hạn pháp lý.
     projects = [
         (
             "NH-SOL-1A",
@@ -568,7 +570,7 @@ def build_pipeline_table(conn: sqlite3.Connection) -> list[dict[str, Any]]:
             20.0,
             "2026-04-15",
             "2026-11",
-            "2028-02",
+            "2028-02 hoặc 2028-08",
             "2027-04-15",
             90100.0,
             "Hậu FIT (Khung giá / DPPA + BESS)",
@@ -586,7 +588,7 @@ def build_pipeline_table(conn: sqlite3.Connection) -> list[dict[str, Any]]:
             20.0,
             "2026-04-15",
             "2026-11",
-            "2028-02",
+            "2028-02 hoặc 2028-08",
             "2027-04-15",
             90100.0,
             "Hậu FIT (Khung giá / DPPA)",
@@ -604,7 +606,7 @@ def build_pipeline_table(conn: sqlite3.Connection) -> list[dict[str, Any]]:
             20.0,
             "2026-04-15",
             "2026-11",
-            "2028-02",
+            "2028-02 hoặc 2028-08",
             "2027-04-15",
             165515.0,
             "Hậu FIT (Khung giá / DPPA)",
@@ -622,7 +624,7 @@ def build_pipeline_table(conn: sqlite3.Connection) -> list[dict[str, Any]]:
             20.0,
             "2026-04-15",
             "2026-11",
-            "2028-08",
+            "2028-02 hoặc 2028-08",
             "2027-04-15",
             138000.0,
             "Hậu FIT (Khung giá / DPPA)",
@@ -636,7 +638,7 @@ def build_pipeline_table(conn: sqlite3.Connection) -> list[dict[str, Any]]:
             42.0,
             1678.0,
             27.0,
-            "CTCP NLG Nhơn Hòa Thịnh Vượng (SPV 340 tỷ: EMI 25%, NH1 35%, NH2 35%)",
+            "CTCP Năng lượng Gió Nhơn Hòa Thịnh Vượng (SPV 340 tỷ: EMI 25%, NH1 35%, NH2 35%)",
             20.0,
             "2026-04-15",
             "2026-11",
@@ -653,7 +655,7 @@ def build_pipeline_table(conn: sqlite3.Connection) -> list[dict[str, Any]]:
         INSERT INTO pipeline_projects_2026 (
             project_code, project_name, tech_type, location, capacity_mw,
             capex_billion_vnd, land_ha, spv_entity, equity_pct, approval_date,
-            target_groundbreaking, target_cod, revoc_deadline, est_annual_mwh,
+            target_groundbreaking, target_cod, review_milestone, est_annual_mwh,
             pricing_regime, key_risk
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """,
@@ -664,7 +666,7 @@ def build_pipeline_table(conn: sqlite3.Connection) -> list[dict[str, Any]]:
     cols = [
         "project_code", "project_name", "tech_type", "location", "capacity_mw",
         "capex_billion_vnd", "land_ha", "spv_entity", "equity_pct", "approval_date",
-        "target_groundbreaking", "target_cod", "revoc_deadline", "est_annual_mwh",
+        "target_groundbreaking", "target_cod", "review_milestone", "est_annual_mwh",
         "pricing_regime", "key_risk",
     ]
     return [dict(zip(cols, row)) for row in projects]

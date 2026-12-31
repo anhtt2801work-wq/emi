@@ -2,10 +2,9 @@
  * EMI WindOps Console — Strategic Case Study 2026–2028 (105 MW → 377 MW · 6,610 tỷ VNĐ)
  * Interactive sections rendered inside #tab-capstone:
  * A. 4-Problem Issue Tree (clickable diagnostic cards)
- * B. Multi-SPV Governance & PMO 12-Month Critical Path Tracker (from pipeline_2026)
+ * B. Multi-SPV Governance & Project Schedule Tracker (from pipeline_2026)
  * C. 272 MW Post-FIT + BESS + 80% Debt Financial Stress-Test Simulator
  * D. 3-Pillar Transformation & Responsible AI Solution Explorer
- * E. 5-Minute Interview Pitch Script & 10 Tough Q&As Accordion
  */
 (function () {
   const fmt = (n, dec = 0) =>
@@ -25,7 +24,7 @@
 
     const ISSUES = [
       {
-        tag: 'Vấn đề 01 · Tổ chức & Dữ liệu',
+        tag: 'Giả thuyết 01 · Tổ chức & Dữ liệu',
         cls: 'f1',
         title: 'Quản trị & Dữ liệu phân mảnh đa SPV khi tăng tốc ×3,6 lần',
         evidence: 'Hệ sinh thái gồm EMI (~935 tỷ), NH1 (663 tỷ), NH2 (~749 tỷ) và SPV mới lập 14/05/2026: Nhơn Hòa Thịnh Vượng (340 tỷ); đang tuyển đồng thời Kế toán dự án, Dự toán & GĐ Nhân sự.',
@@ -33,15 +32,15 @@
         action: 'Chuẩn hóa Master Data 377 MW, áp cổng 7-Rule Data Quality & bộ biểu mẫu BM-TRANS-01..04.',
       },
       {
-        tag: 'Vấn đề 02 · Pháp lý & Tiến độ',
+        tag: 'Giả thuyết 02 · Pháp lý & Tiến độ',
         cls: 'f2',
-        title: 'Lằn ranh đỏ 12 tháng (04/2027) & Kiểm soát CAPEX ~6.610 tỷ',
-        evidence: 'QĐ UBND Gia Lai (04/2026) nêu rõ: sau 12 tháng không triển khai đúng tiến độ có thể bị xem xét thu hồi dự án; cấm chuyển nhượng/đổi sở hữu khi chưa được chấp thuận.',
-        impact: 'GPMB gần 275 ha ĐMT (Ia Le), đấu nối & đàm phán PPA dồn cục; trễ COD 6 tháng làm đội lãi vay & mất hàng trăm tỷ dòng tiền.',
+        title: 'Tiến độ gấp & Kiểm soát CAPEX ~6.610 tỷ',
+        evidence: 'Kế hoạch công bố: thủ tục và mặt bằng tháng 5–10/2026, khởi công 11/2026. Tỉnh không cho chuyển nhượng dự án hoặc vốn góp khi chưa có chấp thuận bằng văn bản (Báo Đầu tư).',
+        impact: 'GPMB gần 275 ha ĐMT (Ia Le), đấu nối & đàm phán PPA dồn cục; trễ COD 6 tháng làm tăng lãi vay & mất dòng tiền.',
         action: 'Vận hành bảng theo dõi PMO Critical Path hàng tuần & báo cáo chênh lệch dự toán EPC (Budget vs. Actual).',
       },
       {
-        tag: 'Vấn đề 03 · Thương mại & Tài chính',
+        tag: 'Giả thuyết 03 · Thương mại & Tài chính',
         cls: 'warn',
         title: 'Bài toán Hậu FIT, Cạnh tranh lưới >5.500 MW & Đòn bẩy nợ 80%',
         evidence: 'Gia Lai quy hoạch 110 dự án nguồn (5.501 MW). Nhơn Hòa 4 (1.678 tỷ) góp vốn 20% (335,6 tỷ), vay 80% (~1.342 tỷ). Các dự án 2026–2028 không còn giá FIT ưu đãi.',
@@ -49,10 +48,10 @@
         action: 'Tối ưu Cash-Cow 105 MW FIT, thí điểm BESS tại Nhơn Hòa 1A & đánh giá DPPA theo NĐ 57/2025 & 243/2026.',
       },
       {
-        tag: 'Vấn đề 04 · AI & An ninh Mạng',
+        tag: 'Giả thuyết 04 · AI & An ninh Mạng',
         cls: 'f3',
         title: 'Rủi ro ứng dụng AI thiếu kiểm chứng & Ranh giới OT/SCADA',
-        evidence: 'Ban Tái cơ cấu & Chuyển đổi AI vừa hình thành; nhu cầu tăng năng suất báo cáo cao nhưng tuyệt đối phải tuân thủ bảo mật dữ liệu nội bộ & hệ thống OT.',
+        evidence: 'JD TRANS-06 yêu cầu thử nghiệm AI có ghi lỗi và giới hạn, đồng thời không cho thực tập sinh truy cập SCADA hay dữ liệu mật.',
         impact: 'Nguy cơ AI tự bịa số ô trống, nhầm cơ chế giá FIT vs. chuyển tiếp hoặc rò rỉ dữ liệu hợp đồng/SCADA.',
         action: 'Thiết lập Responsible AI Co-Pilot Zero-SCADA (NIST AI RMF 1.0) & bắt buộc kiểm chứng chéo SQL/SOP.',
       },
@@ -64,8 +63,8 @@
         <div>
           <div class="finding-tag">${esc(it.tag)}</div>
           <h3>${esc(it.title)}</h3>
-          <p><strong>Bằng chứng công khai:</strong> ${esc(it.evidence)}</p>
-          <p style="margin-bottom:8px;"><strong>Hệ quả kinh doanh:</strong> ${esc(it.impact)}</p>
+          <p><strong>Dữ kiện công khai:</strong> ${esc(it.evidence)}</p>
+          <p style="margin-bottom:8px;"><strong>Hệ quả có thể xảy ra:</strong> ${esc(it.impact)}</p>
         </div>
         <div class="finding-metric"><span style="color:var(--accent);">Hướng giải (TRANS-06):</span> ${esc(it.action)}</div>
       </article>
@@ -73,7 +72,7 @@
     ).join('');
   }
 
-  // B. Multi-SPV & PMO 12-Month Critical Path Tracker
+  // B. Multi-SPV & Project Schedule Tracker
   function initPmoTracker() {
     const chips = document.getElementById('pmoFilterChips');
     const tbody = document.getElementById('pmoTableBody');
@@ -105,7 +104,7 @@
                 <div style="font-size:0.72rem;color:var(--text-muted);">Nợ ~80%: ${fmt(debtBil, 0)} tỷ</div>
               </td>
               <td style="font-size:0.76rem;">${esc(p.spv_entity)}</td>
-              <td class="mono">${esc(p.target_groundbreaking)} → ${esc(p.target_cod)}<br/><span class="pill critical" style="margin-top:3px;">Hạn 12T: ${esc(p.revoc_deadline)}</span></td>
+              <td class="mono">${esc(p.target_groundbreaking)} → ${esc(p.target_cod)}<br/></td>
               <td style="font-size:0.77rem;">${esc(p.key_risk)}</td>
             </tr>
           `;
@@ -195,7 +194,7 @@
         <div class="kpi-card ${delayMo >= 6 ? 'danger' : delayMo > 0 ? 'warn' : ''}">
           <div class="kpi-top"><span class="kpi-label">Chi phí cơ hội trễ COD</span><span class="kpi-icon"><span class="ms" style="font-size:17px;">schedule</span></span></div>
           <div class="kpi-value">${fmt(delayCostBil, 0)} tỷ</div>
-          <div class="kpi-sub">${delayMo === 0 ? 'Đúng tiến độ T02–T08/2028' : `Trễ ${delayMo} tháng (hụt EBITDA + lãi thi công)`}</div>
+          <div class="kpi-sub">${delayMo === 0 ? 'Đúng tiến độ (02/2028 hoặc 08/2028, tùy nguồn)' : `Trễ ${delayMo} tháng (hụt EBITDA + lãi thi công)`}</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-top"><span class="kpi-label">Tổng Doanh thu Hợp nhất 377 MW</span><span class="kpi-icon"><span class="ms" style="font-size:17px;">hub</span></span></div>
@@ -236,7 +235,7 @@
         items: [
           ['Master Data 377 MW thống nhất', 'Gắn mã duy nhất cho 4 pháp nhân (EMI, NH1, NH2, Nhơn Hòa Thịnh Vượng) và 10 dự án gió/ĐMT/BESS để hợp nhất tức thì không tính đúp.'],
           ['Cổng kiểm định 7-Rule tự động', 'Chặn lỗi đơn vị kWh→MWh, khóa trùng ngày/tua-bin, cân bằng năng lượng và cách ly dòng thiếu vào Data_Audit_Log.'],
-          ['PMO 12-Month Critical Path', 'Theo dõi chuỗi phụ thuộc GPMB 275 ha → FS → Đấu nối → PPA → Đóng tài chính để không vi phạm mốc 04/2027 của UBND Gia Lai.'],
+          ['Theo dõi tiến độ dự án', 'Theo dõi chuỗi phụ thuộc GPMB 275 ha → FS → Đấu nối → PPA → Đóng tài chính, cảnh báo khi một mắt xích trễ.'],
           ['Hỗ trợ Kế toán Dự án & Dự toán', 'Chuẩn hóa bảng Budget-vs-Actual giải ngân EPC (~6.610 tỷ) bằng biểu mẫu BM-TRANS-01..04 có công thức Excel động.'],
         ],
       },
@@ -257,7 +256,7 @@
           ['UC1 · Multi-SPV Audit Explainer', 'AI đọc bảng Audit Log đã gắn cờ để giải thích nhanh nguyên nhân lỗi theo ngôn ngữ quản trị — không tự sửa số gốc.'],
           ['UC2 · EPC / CAPEX Variance Checker', 'Soạn nháp giải trình sai lệch dự toán vs. thực chi (từng hạng mục GPMB, tua-bin, trạm biến áp), đối chiếu bằng SQL/SUMIFS.'],
           ['UC3 · Legal & PPA Citation Assistant', 'Tra cứu văn bản bắt buộc trích dẫn nguồn/ngày (QĐ 39/2018, NĐ 57/2025, 243/2026, QĐ 768/QĐ-TTg, QĐ Gia Lai 04/2026).'],
-          ['UC4 · PMO Meeting Minutes & RACI', 'Chuyển ghi chú họp thô sang Action Items chuẩn BM-TRANS-03 kèm vai trò RACI và cảnh báo mốc hạn 12 tháng.'],
+          ['UC4 · PMO Meeting Minutes & RACI', 'Chuyển ghi chú họp thô sang Action Items chuẩn BM-TRANS-03 kèm vai trò RACI và cảnh báo hạn hoàn thành.'],
         ],
       },
     };
@@ -287,59 +286,12 @@
     render('P1');
   }
 
-  // E. 5-Minute Interview Pitch & 10 Hard Q&As Accordion
-  function initPitchAndQa() {
-    const pitchEl = document.getElementById('pitchTimeline');
-    const qaEl = document.getElementById('hardQaList');
-    if (pitchEl) {
-      const beats = [
-        ['0:00 – 1:00', 'Bối cảnh 3,6× của EMI', 'Trình bày thông tin công khai 04–05/2026 (105 MW → 377 MW, ~6.610 tỷ CAPEX, SPV Thịnh Vượng) để chứng minh hiểu rõ lý do EMI lập Ban Tái cơ cấu & Chuyển đổi AI.'],
-        ['1:00 – 2:30', 'Live Demo Thực chiến', 'Bật Tour 60s: mở Power Curve NH2-T09, chạy Live Auditor bắt 7 lỗi trên 14 dòng bẩn và chạy SQL Q7 hợp nhất 377 MW ngay trên trình duyệt.'],
-        ['2:30 – 4:00', 'Case Study & Stress-Test', 'Kéo thanh trượt 272 MW (giá Hậu FIT, lãi suất 11%, cắt giảm 18%, trễ COD 6 tháng) chỉ ra điểm gãy DSCR và vai trò của BESS/DPPA.'],
-        ['4:00 – 5:00', 'Chốt Cam kết TRANS-06', 'Khẳng định kỷ luật bảo mật Zero-SCADA (Mục 3 JD), tinh thần làm thật từ việc nhỏ (Excel/SQL/SOP) và để lại công cụ dùng được ngay.'],
-      ];
-      pitchEl.innerHTML = beats
-        .map(([time, title, desc]) => `
-          <div class="flow-step">
-            <div class="step-idx">${esc(time)}</div>
-            <h4>${esc(title)}</h4>
-            <p>${esc(desc)}</p>
-          </div>
-        `)
-        .join('');
-    }
-
-    if (qaEl) {
-      const QAS = [
-        ['1. Làm sao em biết EMI vừa mở rộng 272 MW và lập SPV mới?', 'Em chỉ sử dụng nguồn báo chí kinh tế & văn bản công khai (emi.com.vn, Báo Đầu Tư, VnEconomy, VietnamPlus, Vietstock, QĐ UBND Gia Lai 04–05/2026) có ghi rõ ngày tra cứu 30/12/2026. Em tuyệt đối không tiếp cận hay suy đoán dữ liệu mật nội bộ.'],
-        ['2. Với vị trí thực tập sinh, em đóng góp thực tế gì cho bài toán 6.610 tỷ?', 'Em không làm thay quyết định tài chính của lãnh đạo mà giải đúng phần nền tảng trong JD: chuẩn hóa biểu mẫu PMO/dự toán (BM-TRANS-01..04), kiểm định dữ liệu mẫu tránh sai số +187,94%, theo dõi mốc hạn 12 tháng và xây AI co-pilot kiểm chứng chéo bằng SQL/Excel.'],
-        ['3. Nếu cắt giảm lưới Gia Lai chạm 18% thì thứ tự ưu tiên giải pháp là gì?', 'Ngắn hạn: nâng Availability NH2-T09/NH1-T07 về ≥97% và dời bảo trì sang T04–T06 (chi phí gần 0). Trung hạn: tối ưu vận hành thí điểm BESS ở Nhơn Hòa 1A. Dài hạn: nghiên cứu DPPA theo NĐ 57/2025 & 243/2026 cho giai đoạn hậu FIT.'],
-        ['4. Vì sao cần tách SPV CTCP NLG Nhơn Hòa Thịnh Vượng cho Nhơn Hòa 4?', 'Trong tài trợ dự án (Project Finance), tách SPV giúp cô lập rủi ro nợ vay 80% (~1.342 tỷ), minh bạch tỷ lệ vốn góp (EMI 25%, NH1 35%, NH2 35%) và đáp ứng điều kiện thế chấp tài sản độc lập của ngân hàng.'],
-        ['5. Làm sao bảo đảm AI không bịa số khi tóm tắt báo cáo EPC/vận hành?', 'Theo nguyên tắc Deterministic First, AI Second: luôn chạy Python/SQL/Excel để tính ra con số gốc (Ground Truth) trước, sau đó mới dùng AI để viết diễn giải/nháp và ghi nhật ký kiểm chứng chéo vào BM-TRANS-02.'],
-        ['6. Điểm khác biệt lớn nhất giữa dữ liệu mô phỏng và dữ liệu thật của EMI là gì?', 'Các giả định tỷ giá (25.000), FIT (8,5 / 8,38 US¢), lãi suất (9%), kỳ hạn vay (12 năm) và phân bố ngày/gió đều được gắn nhãn Simulated. Khi vào làm thật, chỉ cần thay file đầu vào được cấp quyền và hợp đồng PPA/term-sheet thật là bộ khung kiểm toán & SQL chạy lại ngay.'],
-        ['7. Mốc 12 tháng (04/2027) của UBND Gia Lai rủi ro nhất ở mắt xích nào?', 'Rủi ro nằm ở hiệu ứng domino pháp lý: thẩm định FS → GPMB 275 ha (đặc biệt ĐMT Nhơn Hòa 2: 135 ha) → thỏa thuận đấu nối → PPA → đóng tài chính 80%. PMO Tracker cần đánh dấu đỏ ngay khi bất kỳ mắt xích nào trễ >2 tuần.'],
-        ['8. Gió và ĐMT áp mái/đất của EMI bù trừ cho nhau thế nào?', 'Mùa khô T02–T05 tại Tây Nguyên gió suy yếu (CF gió Q2 tụt ~17–21%) nhưng bức xạ GHI đạt đỉnh (CF ĐMT ~19–21%), giúp ổn định dòng tiền năm. Tuy nhiên phải theo dõi chỉ số PR mùa khô để xử lý bụi bẩn tấm pin kịp thời.'],
-        ['9. Nếu nhận file Excel nội bộ để làm sạch, quy tắc bảo mật đầu tiên em áp dụng là gì?', 'Kiểm tra phạm vi phân quyền (không đụng SCADA/PII, không dùng tài khoản chung), lưu vết thay đổi qua Data_Audit_Log (không ghi đè file gốc) và ẩn danh hóa tuyệt đối trước khi đưa vào công cụ AI được công ty cho phép.'],
-        ['10. Đầu ra hữu hình em để lại sau kỳ thực tập là gì?', 'Gồm 4 bàn giao dùng lại được ngay: quy trình SOP-TRANS-01, workbook Excel 4 biểu mẫu chuẩn TRANS-06, pipeline Python 7-Rule + bộ truy vấn SQL đối chiếu, và báo cáo kiểm chứng các thử nghiệm AI kèm đề xuất mở rộng.'],
-      ];
-      qaEl.innerHTML = QAS.map(
-        ([q, a], idx) => `
-        <details class="qa-item" ${idx === 0 ? 'open' : ''}>
-          <summary class="qa-q">${esc(q)}</summary>
-          <div class="qa-a">${esc(a)}</div>
-        </details>
-      `
-      ).join('');
-    }
-  }
-
   window.EMI_CASE_377 = {
     initAll() {
       initIssueTree();
       initPmoTracker();
       initPipelineSimulator();
       initPillars();
-      initPitchAndQa();
     },
   };
 })();

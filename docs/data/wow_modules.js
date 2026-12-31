@@ -62,7 +62,7 @@
       mw: '188 MW · 3.212 tỷ VNĐ',
       loc: 'Xã Ia Le, Huyện Chư Pưh, Gia Lai',
       coords: [13.520, 108.015],
-      specs: 'Duyệt NĐT 04/2026 (~275 ha · ~345.715 MWh/năm) · Nhơn Hòa 1A tích hợp pin lưu trữ BESS · Khởi công T11/2026',
+      specs: 'Duyệt NĐT 04/2026 (~275 ha · ~345.715 MWh/năm) · Nhơn Hòa 1A tích hợp pin lưu trữ BESS · Kế hoạch khởi công 11/2026',
       img: './assets/real_chu_se_solar.jpg',
     },
     {
@@ -72,7 +72,7 @@
       mw: '84 MW · 3.398 tỷ VNĐ',
       loc: 'Xã Ia Le & Chư Pưh, Gia Lai',
       coords: [13.560, 108.095],
-      specs: 'NH3 (42 MW · 1.720 tỷ) & NH4 (42 MW · 1.678 tỷ, SPV 340 tỷ tách 05/2026) · 20% VCSH / 80% vay · COD 2028',
+      specs: 'NH3 (42 MW · 1.720 tỷ) & NH4 (42 MW · 1.678 tỷ, SPV 340 tỷ tách 05/2026) · 20% VCSH / 80% vay · COD 2028 (kế hoạch)',
       img: './assets/real_nhon_hoa_2.jpg',
     },
   ];
