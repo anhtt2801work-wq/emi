@@ -10,7 +10,7 @@ window.EMI_DASHBOARD_DATA = {
       "fit_vnd_mwh": 2125000,
       "co2_factor_t_per_mwh": 0.7711
     },
-    "generated_at": "2026-12-26 06:44 UTC"
+    "generated_at": "2026-12-31 02:14 UTC"
   },
   "before_after": {
     "raw_row_count": 8794,

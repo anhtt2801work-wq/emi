@@ -5,7 +5,8 @@
 
 -- 1. Farm-Level Annual Executive KPI Summary
 -- Note: Capacity Factor = SUM(net_generation_mwh) / SUM(rated_capacity_mw * 24)
--- Using weighted totals (never unweighted mean of daily CFs) to prevent AI/reporting bias.
+-- Weighted totals stay correct when periods or turbine ratings differ. In this dataset every row has the
+-- same rating, so AVG(capacity_factor_pct) happens to give the same 39.08% for NH1.
 SELECT
     farm_id,
     farm_name,

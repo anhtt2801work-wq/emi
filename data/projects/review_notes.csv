@@ -1,0 +1,7 @@
+entity,field,cause,note
+TOAN_BO,project_count,source,"Đã làm rõ: tin 16–17/4/2026 chỉ nêu 4 dự án; Nhơn Hòa 4 là dự án thứ năm. Vietstock (28/5/2026) ghi cùng liên danh được chấp thuận ngày 15/4/2026 và dự án được giao cho Công ty Nhơn Hòa Thịnh Vượng ngày 21/5/2026. Bài này nằm ngoài 5 bài đã đưa cho AI; nên đối chiếu số quyết định với văn bản gốc."
+TOAN_BO,investment_bn_vnd,source,Chênh lệch khớp đúng với vốn của Nhơn Hòa 4 (1.678 tỷ): 4.932 + 1.678 = 6.610. Hai con số đều đúng theo phạm vi của mình.
+TOAN_BO,construction_start,source,"Mốc 09/2026 nằm trong tin về kết quả mời quan tâm, đăng trước quyết định 16/4/2026. Chưa tìm thấy tin xác nhận đã khởi công (tra cứu 31/12/2026)."
+TOAN_BO,operation_date,source,"Ba mốc khác nhau. Lệch 6 tháng giữa 02/2028 và 08/2028 dù cùng nói về một quyết định, cần xem văn bản gốc."
+CUM_DMT,area_ha,ai,"Lỗi của AI, không phải mâu thuẫn thật: câu gốc nói 135 ha là của riêng Nhơn Hòa 2, AI gán nhầm cho cả cụm. Đây là lý do cần người duyệt."
+CTY_NH2,charter_capital_bn_vnd,source,"Chênh 10 lần. Nghi lỗi dấu phẩy (747,8 thành 7.478) nhưng đây chỉ là suy luận; cần tra đăng ký doanh nghiệp."

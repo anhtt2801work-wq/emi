@@ -13,7 +13,10 @@ from __future__ import annotations
 import datetime as dt
 import json
 import re
+import shutil
 import sqlite3
+import subprocess
+import tempfile
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
@@ -649,6 +652,20 @@ def write_clean_excel(
     wb.save(output_path)
 
 
+def cache_formula_values(path: Path) -> bool:
+    """Mở và lưu lại bằng LibreOffice để ô công thức có sẵn giá trị khi xem trước trên email/điện thoại."""
+    soffice = shutil.which("soffice")
+    if not soffice:
+        return False
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run(
+            [soffice, f"-env:UserInstallation=file://{tmp}/profile", "--headless", "--convert-to", "xlsx:Calc MS Excel 2007 XML", "--outdir", tmp, str(path)],
+            check=True, capture_output=True, timeout=300,
+        )
+        shutil.copyfile(Path(tmp) / path.name, path)
+    return True
+
+
 def export_dashboard_json(
     db_path: Path,
     before_after: dict[str, Any],
@@ -823,6 +840,7 @@ def main() -> None:
     clean_records, audit_log, before_after = run_cleaning_and_audit(raw_records)
     write_sqlite_db(clean_records, audit_log, db_path)
     write_clean_excel(clean_records, audit_log, before_after, clean_excel_path)
+    cached = cache_formula_values(clean_excel_path)
     payload = export_dashboard_json(db_path, before_after, audit_log, json_path)
 
     print("=== EMI WindOps AI-Audit ETL Complete ===")
@@ -833,6 +851,7 @@ def main() -> None:
     print(f"Clean Net Gen       : {before_after['clean_net_gen_mwh']:,.1f} MWh (Distortion: +{before_after['net_gen_distortion_pct']}%)")
     print(f"Peak Curtailment    : {payload['peak_curtailment']['peak_curt_mwh']:,.1f} MWh ({payload['peak_curtailment']['peak_share_pct']}% of total {payload['peak_curtailment']['total_curt_mwh']:,.1f} MWh)")
     print(f"Clean Excel saved   : {clean_excel_path}")
+    print(f"Formula values      : {'đã lưu sẵn' if cached else 'chưa có (cần LibreOffice, Excel sẽ tự tính khi mở)'}")
     print(f"SQLite DB saved     : {db_path}")
     print(f"Dashboard JSON saved: {json_path}")
 

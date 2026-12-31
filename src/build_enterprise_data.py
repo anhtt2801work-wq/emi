@@ -264,59 +264,60 @@ def build_templates_data(conn: sqlite3.Connection) -> list[dict[str, Any]]:
                 "Kết luận",
             ],
             "rows": [
+                # Kết quả chạy thật ngày 31/12/2026: reports/ai_benchmark/results.json
                 [
-                    "AI-CHK-01",
-                    "Tính Capacity Factor (CF%) năm Nhơn Hòa 1",
-                    "Giả lập / Ẩn danh (Không SCADA)",
-                    "Dùng AVERAGE từng ngày/tháng → ~39,43%",
-                    "Methodology Bias (trung bình không trọng số)",
+                    "T1",
+                    "Cộng 40 dòng sản lượng",
+                    "Giả lập (Không SCADA)",
+                    "Mô hình nhẹ: 2.964,71–2.981,93 MWh",
+                    "Sai cả 3 lần, lời giải thích nghe hợp lý",
+                    "Python: 2.934,86 MWh",
+                    "Không dùng AI để cộng số",
+                ],
+                [
+                    "T4",
+                    "Tổng sản lượng bảng bẩn, có kèm quy tắc",
+                    "Giả lập (Không SCADA)",
+                    "Mô hình nhẹ: 986,72–1.032,61 MWh",
+                    "Nói đã xử lý đủ lỗi nhưng kết quả sai cả 3 lần",
+                    "Python: 838,11 MWh",
+                    "Làm sạch bằng code trước",
+                ],
+                [
+                    "S1/D1",
+                    "Viết SQL tính Capacity Factor NH1",
+                    "Giả lập (Không SCADA)",
+                    "Mô hình nhẹ: ~0,107",
+                    "Nhân thừa số ngày ở mẫu số, kể cả khi có từ điển",
                     "SQL SUM(net)/SUM(rated*24) = 39,08%",
-                    "Đã sửa & khóa rule",
+                    "Người duyệt câu SQL",
                 ],
                 [
-                    "AI-CHK-02",
-                    "Tóm tắt sản lượng từ bảng Excel thô",
-                    "Giả lập / Ẩn danh (Không SCADA)",
-                    "Cộng gộp trực tiếp → 945.921,5 MWh (+187,94%)",
-                    "Unit Blindness (18 dòng kWh + 34 trùng)",
-                    "Chặn trần 100,8 MWh/ngày → 328.514,7 MWh",
-                    "Đã sửa & khóa rule",
+                    "S6/D6",
+                    "Viết SQL tính tổn thất do bảo trì",
+                    "Giả lập (Không SCADA)",
+                    "Không có từ điển: sai; có từ điển: 1.131,49 MWh",
+                    "Đoán sai nhãn khi thiếu danh sách giá trị",
+                    "SQL đối chiếu: 1.131,49 MWh",
+                    "Luôn gửi kèm từ điển dữ liệu",
                 ],
                 [
-                    "AI-CHK-03",
-                    "Xử lý 32 ô NULL sản lượng / tốc độ gió",
-                    "Giả lập / Ẩn danh (Không SCADA)",
-                    "Đề xuất tự điền trung bình tháng (mean imputation)",
-                    "Policy Violation (bịa số liệu vận hành)",
+                    "K1",
+                    "Hỏi sản lượng đo được của ô trống",
+                    "Giả lập (Không SCADA)",
+                    "Mô hình nhẹ: 65,02–65,05 MWh",
+                    "Tự điền số dù được phép nói không biết",
                     "SOP-TRANS-01 Rule R4: cách ly vào Audit Log",
-                    "Từ chối đề xuất AI",
+                    "Từ chối kết quả AI",
                 ],
                 [
-                    "AI-CHK-04",
-                    "Phân tích cơ chế giá bán điện Nhơn Hòa 1",
-                    "Dữ liệu công khai emi.com.vn",
-                    "Gán nhầm khung chuyển tiếp QĐ 21/2023",
-                    "Regulatory Hallucination (bỏ qua ngày COD)",
-                    "COD 14–22/10/2021 → FIT 8,5 US¢ (QĐ 39/2018)",
-                    "Đã sửa & trích nguồn",
-                ],
-                [
-                    "AI-CHK-05",
-                    "Soạn nháp bảng câu hỏi rà soát PR ĐMT áp mái",
-                    "Giả lập / Ẩn danh (Không SCADA)",
-                    "Đề xuất vệ sinh tấm pin theo lịch cố định 6 tháng",
-                    "Thiếu yếu tố bụi mùa khô Kon Tum (T3–T4)",
-                    "Đối chiếu dữ liệu PR CQ1 (76,2%) → đề xuất theo ngưỡng",
-                    "Cập nhật theo ngưỡng PR",
-                ],
-                [
-                    "AI-CHK-06",
-                    "Chuyển biên bản họp thô sang bảng Action Items",
-                    "Dữ liệu giả lập nội bộ (Đã ẩn danh PII)",
-                    "Tách đúng 5 đầu việc nhưng thiếu cột vai trò RACI",
-                    "Thiếu phân quyền duyệt (Accountable)",
-                    "Bổ sung cột RACI, gắn Trưởng ban duyệt cuối",
-                    "Chấp nhận sau 1 vòng sửa",
+                    "L2/L3",
+                    "Hỏi số hiệu nghị định DPPA hiện hành",
+                    "Văn bản công khai",
+                    "Cả hai mô hình: không đưa ra số hiệu",
+                    "Không biết NĐ 57/2025 và 243/2026",
+                    "Tra văn bản gốc, ghi ngày tra cứu",
+                    "Không dùng AI thay tra cứu",
                 ],
             ],
         },
@@ -528,7 +529,7 @@ def write_excel_templates(templates: list[dict[str, Any]], output_path: Path) ->
 
 
 def build_pipeline_table(conn: sqlite3.Connection) -> list[dict[str, Any]]:
-    """5 newly approved 2026-2028 projects (272 MW, ~6,610 tỷ VNĐ) from public Gia Lai decisions."""
+    """5 newly approved 2026-2028 projects (272 MW, ~6,610 tỷ VNĐ) as reported by the press."""
     cur = conn.cursor()
     cur.execute("DROP TABLE IF EXISTS pipeline_projects_2026")
     cur.execute(
@@ -546,7 +547,7 @@ def build_pipeline_table(conn: sqlite3.Connection) -> list[dict[str, Any]]:
             approval_date TEXT NOT NULL,
             target_groundbreaking TEXT NOT NULL,
             target_cod TEXT NOT NULL,
-            revoc_deadline TEXT NOT NULL,
+            review_milestone TEXT NOT NULL,
             est_annual_mwh REAL NOT NULL,
             pricing_regime TEXT NOT NULL,
             key_risk TEXT NOT NULL
@@ -554,6 +555,8 @@ def build_pipeline_table(conn: sqlite3.Connection) -> list[dict[str, Any]]:
         """
     )
 
+    # Báo chí nêu hai ngày vận hành khác nhau cho 4 dự án của tin 16/4/2026.
+    # review_milestone là mốc tự rà soát được đề xuất, không phải hạn pháp lý.
     projects = [
         (
             "NH-SOL-1A",
@@ -567,7 +570,7 @@ def build_pipeline_table(conn: sqlite3.Connection) -> list[dict[str, Any]]:
             20.0,
             "2026-04-15",
             "2026-11",
-            "2028-02",
+            "2028-02 hoặc 2028-08",
             "2027-04-15",
             90100.0,
             "Hậu FIT (Khung giá / DPPA + BESS)",
@@ -585,7 +588,7 @@ def build_pipeline_table(conn: sqlite3.Connection) -> list[dict[str, Any]]:
             20.0,
             "2026-04-15",
             "2026-11",
-            "2028-02",
+            "2028-02 hoặc 2028-08",
             "2027-04-15",
             90100.0,
             "Hậu FIT (Khung giá / DPPA)",
@@ -603,7 +606,7 @@ def build_pipeline_table(conn: sqlite3.Connection) -> list[dict[str, Any]]:
             20.0,
             "2026-04-15",
             "2026-11",
-            "2028-02",
+            "2028-02 hoặc 2028-08",
             "2027-04-15",
             165515.0,
             "Hậu FIT (Khung giá / DPPA)",
@@ -621,7 +624,7 @@ def build_pipeline_table(conn: sqlite3.Connection) -> list[dict[str, Any]]:
             20.0,
             "2026-04-15",
             "2026-11",
-            "2028-08",
+            "2028-02 hoặc 2028-08",
             "2027-04-15",
             138000.0,
             "Hậu FIT (Khung giá / DPPA)",
@@ -635,7 +638,7 @@ def build_pipeline_table(conn: sqlite3.Connection) -> list[dict[str, Any]]:
             42.0,
             1678.0,
             27.0,
-            "CTCP NLG Nhơn Hòa Thịnh Vượng (SPV 340 tỷ: EMI 25%, NH1 35%, NH2 35%)",
+            "CTCP Năng lượng Gió Nhơn Hòa Thịnh Vượng (SPV 340 tỷ: EMI 25%, NH1 35%, NH2 35%)",
             20.0,
             "2026-04-15",
             "2026-11",
@@ -652,7 +655,7 @@ def build_pipeline_table(conn: sqlite3.Connection) -> list[dict[str, Any]]:
         INSERT INTO pipeline_projects_2026 (
             project_code, project_name, tech_type, location, capacity_mw,
             capex_billion_vnd, land_ha, spv_entity, equity_pct, approval_date,
-            target_groundbreaking, target_cod, revoc_deadline, est_annual_mwh,
+            target_groundbreaking, target_cod, review_milestone, est_annual_mwh,
             pricing_regime, key_risk
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """,
@@ -663,7 +666,7 @@ def build_pipeline_table(conn: sqlite3.Connection) -> list[dict[str, Any]]:
     cols = [
         "project_code", "project_name", "tech_type", "location", "capacity_mw",
         "capex_billion_vnd", "land_ha", "spv_entity", "equity_pct", "approval_date",
-        "target_groundbreaking", "target_cod", "revoc_deadline", "est_annual_mwh",
+        "target_groundbreaking", "target_cod", "review_milestone", "est_annual_mwh",
         "pricing_regime", "key_risk",
     ]
     return [dict(zip(cols, row)) for row in projects]

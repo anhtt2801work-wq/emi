@@ -1,0 +1,42 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trần Tuấn Anh · Bài làm TRANS-06</title>
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box;margin:0}body{font:12.2px/1.45 "Roboto","Noto Sans","DejaVu Sans",sans-serif;color:#16292b;background:#fff}
+main{max-width:210mm;margin:auto;padding:12mm 14mm}h1{font-size:23px;color:#0b3b3c;line-height:1.2}h2{font-size:14.5px;color:#0b3b3c;margin:13px 0 4px}
+.sub{color:#47605f;margin-top:3px}header{border-bottom:2px solid #0d9488;padding-bottom:9px}table{width:100%;border-collapse:collapse;margin-top:5px}
+th,td{text-align:left;padding:4px 7px;border-bottom:1px solid #d5e0df;vertical-align:top}th{background:#eaf4f2;color:#0b3b3c}ul{padding-left:17px}li{margin:2px 0}
+.n{font-weight:700;white-space:nowrap}a{color:#0b7a70}footer{margin-top:11px;padding-top:7px;border-top:1px solid #d5e0df;color:#47605f;font-size:11px}
+@media(max-width:600px){main{padding:18px}}
+</style></head><body><main>
+<header><h1>Trần Tuấn Anh</h1>
+<p class="sub"><strong>Bài làm ứng tuyển TRANS-06, Thực tập sinh Chuyển đổi số và AI, EMI</strong><br>Sinh viên năm cuối song ngành Quản trị kinh doanh quốc tế và Phân tích tài chính, Đại học Ngoại thương. Từng thực tập Analytics Translator tại Khối Dữ liệu và AI, VietinBank (4–6/2026).</p></header>
+
+<h2>1. Làm sạch bảng Excel và 3 phát hiện (dữ liệu giả lập)</h2>
+<p>8.794 dòng thô còn 8.674 dòng sạch. 186 lỗi được ghi lại từng dòng; dòng thiếu được cách ly, không tự điền.</p>
+<ul>
+<li><strong>Lỗi đơn vị nguy hiểm nhất.</strong> 18 dòng nhập kWh vào cột MWh, cùng dòng trùng, làm tổng sản lượng tăng từ 328.515 lên 945.922 MWh.</li>
+<li><strong>Cắt giảm lưới dồn vào mùa gió mạnh.</strong> Tháng 11 đến tháng 2 chiếm 75% lượng điện bị cắt giảm cả năm.</li>
+<li><strong>Hai tua-bin cần ưu tiên kiểm tra.</strong> NH2-T09 sẵn sàng 89,7% và NH1-T07 92,4%, trong khi mục tiêu là 97%.</li>
+</ul>
+<p>Xu hướng vận hành được cài sẵn trong dữ liệu giả lập, nên đây là minh họa phương pháp, không phải nhận định về nhà máy của EMI.</p>
+
+<h2>2. Dùng AI mà vẫn kiểm chứng</h2>
+<p>Tôi giao 21 câu hỏi cho hai mô hình Gemini, rồi chấm bằng SQL. Mô hình nhẹ đúng 33/63 lượt, mô hình thứ hai đúng 14/19 lượt.</p>
+<table><tr><th>AI đã làm gì</th><th>Cách kiểm soát đề xuất</th></tr>
+<tr><td>Mô hình nhẹ cộng 40 số sai cả 3 lần, kèm lời giải thích nghe hợp lý</td><td>AI viết câu lệnh, SQL hoặc Excel tính số</td></tr>
+<tr><td>Mô hình nhẹ trả 65 MWh cho một ô trống dù được phép nói "không biết"</td><td>Cách ly dòng thiếu, chuyển người đối chiếu công tơ</td></tr>
+<tr><td>Cả hai đoán sai nhãn dữ liệu khi viết SQL về tổn thất bảo trì</td><td>Gửi kèm từ điển dữ liệu: câu này đúng ở mọi lượt chạy lại</td></tr></table>
+
+<h2>3. Đề tài nhỏ: theo dõi 4 dự án mới của EMI tại Gia Lai</h2>
+<p>AI trích 79 dữ kiện từ 5 bài báo, đúng 78. Mỗi dữ kiện phải có câu trích nguyên văn chứa đúng con số thì mới được nhận. Bảng theo dõi chỉ ra chỗ cần đối chiếu với văn bản gốc:</p>
+<table><tr><th>Chỉ tiêu</th><th>Các báo nêu</th></tr>
+<tr><td>Ngày vận hành</td><td class="n">12/2027 · 02/2028 · 08/2028</td></tr>
+<tr><td>Khởi công</td><td class="n">09/2026 · 11/2026</td></tr>
+<tr><td>Số dự án và tổng vốn</td><td><span class="n">4 dự án, hơn 4.900 tỷ · 5 dự án, hơn 6.600 tỷ</span> (chênh do tính thêm Điện gió Nhơn Hòa 4, cùng liên danh)</td></tr>
+<tr><td>Vốn điều lệ CTCP Năng lượng Nhơn Hòa 2</td><td class="n">hơn 748 tỷ · hơn 7.478 tỷ</td></tr></table>
+
+<h2>4. Nếu được nhận, tôi đề xuất</h2>
+<table><tr><th>30 ngày</th><th>60 ngày</th><th>90 ngày</th></tr>
+<tr><td>Học quy tắc bảo mật và AI. Lập từ điển dữ liệu cho một báo cáo đang dùng.</td><td>Thử bảng theo dõi trên một bộ hồ sơ dự án được cấp quyền, chuyên viên duyệt từng chỗ gắn cờ.</td><td>Báo cáo thời gian tiết kiệm, tỷ lệ lỗi, giới hạn, và đề xuất dừng, sửa hoặc mở rộng.</td></tr></table>
+
+<footer>Xem trực tiếp: <a href="https://anhtt2801work-wq.github.io/emi/">anhtt2801work-wq.github.io/emi</a> · Mã nguồn: <a href="https://github.com/anhtt2801work-wq/emi">github.com/anhtt2801work-wq/emi</a><br>Tra cứu và chạy AI ngày 31/12/2026. Không dùng dữ liệu nội bộ của EMI. Mã nguồn viết với sự hỗ trợ của AI (Claude Code).</footer>
+</main></body></html>
