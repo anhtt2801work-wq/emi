@@ -95,5 +95,15 @@ class Tracker(unittest.TestCase):
         self.assertFalse(tracker.same("operation_date", "2028-02", "2028-08"))
 
 
+class PromptStaysAsSent(unittest.TestCase):
+    def test_prompt_excludes_tables_added_after_the_run(self):
+        """Câu hỏi hiển thị phải đúng như lúc AI được hỏi, dù CSDL có thêm bảng."""
+        import ai_benchmark
+
+        for case in ai_benchmark.build_cases():
+            self.assertNotIn("solar_rooftop_monthly", case["prompt"])
+            self.assertNotIn("pipeline_projects_2026", case["prompt"])
+
+
 if __name__ == "__main__":
     unittest.main()

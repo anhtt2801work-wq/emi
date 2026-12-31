@@ -14,6 +14,12 @@ Bài làm cho vị trí **Thực tập sinh Chuyển đổi số và AI (TRANS-0
 | **2. Kiểm tra AI thật** | 21 câu hỏi, 2 mô hình Gemini, chấm bằng SQL. Mô hình nhẹ đúng 33/63, mô hình thứ hai đúng 14/19. | [`reports/ai_benchmark/`](reports/ai_benchmark/) |
 | **3. Theo dõi 4 dự án mới của EMI** | AI trích 79 dữ kiện từ 5 bài báo, đúng 78. Tìm ra 5 chỗ các báo nói khác nhau. | [`data/projects/emi_new_projects_tracker.xlsx`](data/projects/emi_new_projects_tracker.xlsx) |
 
+## Phần mở rộng
+
+- **Case study 377 MW:** [`reports/02_emi_2026_2028_strategic_case_study.md`](reports/02_emi_2026_2028_strategic_case_study.md), kèm tab tương tác trên web.
+- **Bộ 4 biểu mẫu Excel:** [`docs/templates/EMI_TRANS06_Standard_Templates.xlsx`](docs/templates/EMI_TRANS06_Standard_Templates.xlsx).
+- **Bảng điều khiển mở rộng:** SQL chạy trong trình duyệt, đường cong công suất V150, điện mặt trời áp mái 5 MWp và sơ đồ BPMN 4 làn, dựng bằng [`src/build_enterprise_data.py`](src/build_enterprise_data.py).
+
 ## Dữ liệu nào là thật?
 
 - **Giả lập:** toàn bộ số liệu vận hành tua-bin. Quy mô được chỉnh theo số công khai trên [emi.com.vn](https://emi.com.vn) (100 MW, khoảng 332.000 MWh/năm). Các "phát hiện" vận hành được cài sẵn khi sinh dữ liệu, nên chỉ minh họa phương pháp.
@@ -29,7 +35,7 @@ pip install -r requirements.txt
 ```
 
 ```bash
-python src/generate_simulated_data.py && python src/etl_audit_pipeline.py
+python src/generate_simulated_data.py && python src/etl_audit_pipeline.py && python src/build_enterprise_data.py
 ```
 
 ```bash

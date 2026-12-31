@@ -82,7 +82,7 @@ def as_csv(rows: list[dict[str, Any]], cols: list[str]) -> str:
 def schema() -> str:
     conn = connect()
     try:
-        return "\n".join(r[0] for r in conn.execute("SELECT sql FROM sqlite_master WHERE type='table' AND sql IS NOT NULL AND name NOT LIKE 'sqlite_%'"))
+        return "\n".join(r[0] for r in conn.execute("SELECT sql FROM sqlite_master WHERE type='table' AND name IN ('clean_daily_ops','data_audit_log') AND sql IS NOT NULL AND name NOT LIKE 'sqlite_%'"))
     finally:
         conn.close()
 
