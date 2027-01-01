@@ -947,103 +947,6 @@
   // =========================================================================
   // 6. 60-SECOND RECRUITER TOUR & 1-CLICK A4 PDF EXECUTIVE BRIEFING
   // =========================================================================
-  function initRecruiterTour() {
-    const startBtn = document.getElementById('startTourBtn');
-    const card = document.getElementById('recruiterTourCard');
-    const closeBtn = document.getElementById('tourCloseBtn');
-    const prevBtn = document.getElementById('tourPrevBtn');
-    const nextBtn = document.getElementById('tourNextBtn');
-    if (!startBtn || !card || !closeBtn || !prevBtn || !nextBtn) return;
-
-    const STEPS = [
-      {
-        title: '1/6 · Tổng quan Danh mục 105 MW của EMI',
-        jd: 'Khớp JD Mục 1: Hiểu mô hình kinh doanh & chỉ tiêu quản trị',
-        desc: 'Dashboard hợp nhất 100 MW Điện gió (Nhơn Hòa 1 & 2) và 5 MWp ĐMT áp mái (Chư Sê 1–3 & Đắk Tô), kèm bản đồ Tây Nguyên & bộ giả lập What-If DSCR.',
-        action: () => {
-          closeTurbineDrawer();
-          if (window.switchTab) window.switchTab('overview');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        },
-      },
-      {
-        title: '2/6 · Đường cong Công suất Vestas V150 (NH2-T09)',
-        jd: 'Khớp JD Mục 2: Phân tích kỹ thuật & phát hiện bất thường',
-        desc: 'Vừa tự động mở bảng phân tích chuyên sâu của NH2-T09: các điểm đỏ nằm dưới đường cong lý thuyết chứng minh tổn thất do lỗi Pitch Control.',
-        action: () => {
-          if (window.switchTab) window.switchTab('overview');
-          openTurbineDrawer('NH2-T09');
-        },
-      },
-      {
-        title: '3/6 · Trình Kiểm toán Dữ liệu 7-Rule trực tiếp',
-        jd: 'Khớp JD Mục 7 (Bài đánh giá tuyển dụng)',
-        desc: 'Vừa tự động chạy bộ mẫu bẩn 14 dòng đủ 7 lỗi ngay trên trình duyệt — cách ly dòng thiếu/bất khả thi, không tự bịa số, xuất được Clean & Audit CSV.',
-        action: () => {
-          closeTurbineDrawer();
-          if (window.switchTab) window.switchTab('audit');
-          const demoBtn = document.getElementById('runDemoAuditBtn');
-          if (demoBtn) demoBtn.click();
-          const resEl = document.getElementById('liveAuditResult');
-          if (resEl) resEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        },
-      },
-      {
-        title: '4/6 · SQL Console Sống (SQLite Read-Only)',
-        jd: 'Khớp JD Mục 4: Ưu tiên SQL / Python & Bảo mật dữ liệu',
-        desc: 'Vừa chạy truy vấn SQL trực tiếp trên 8.674 dòng sạch ngay trên trình duyệt. Có chốt chặn SOP-TRANS-01 cấm mọi lệnh DROP/DELETE/UPDATE.',
-        action: () => {
-          closeTurbineDrawer();
-          if (window.switchTab) window.switchTab('sql');
-          runSqlQuery();
-        },
-      },
-      {
-        title: '5/6 · BPMN 4 Làn & 4 Biểu mẫu Chuẩn TRANS-06',
-        jd: 'Khớp JD Mục 2: Lập sơ đồ quy trình, biểu mẫu, biên bản & tiến độ',
-        desc: 'Tách bạch rõ 4 làn trách nhiệm RACI với ranh giới đỏ Zero-SCADA. Tải trực tiếp workbook Excel 4 sheet (BM-TRANS-01..04) ngay tại đây.',
-        action: () => {
-          closeTurbineDrawer();
-          if (window.switchTab) window.switchTab('sop');
-        },
-      },
-      {
-        title: '6/6 · Case Study 377 MW & Đề tài Cải tiến',
-        jd: 'Khớp JD Mục 1, 2 & 5: Giải bài toán 2026–2028 & sản phẩm cải tiến',
-        desc: 'Hồ sơ tái cơ cấu 105 MW → 377 MW (~6.610 tỷ CAPEX), Stress-Test nợ 80% & 6 slide đề tài cải tiến. Bấm "Xuất PDF" để tải báo cáo A4.',
-        action: () => {
-          closeTurbineDrawer();
-          if (window.switchTab) window.switchTab('capstone');
-        },
-      },
-    ];
-
-    let stepIdx = 0;
-    const renderStep = (i) => {
-      stepIdx = i;
-      const s = STEPS[stepIdx];
-      document.getElementById('tourStepTitle').textContent = s.title;
-      document.getElementById('tourJdTag').textContent = s.jd;
-      document.getElementById('tourStepDesc').textContent = s.desc;
-      prevBtn.disabled = stepIdx === 0;
-      nextBtn.textContent = stepIdx === STEPS.length - 1 ? 'Hoàn tất Tour' : 'Bước tiếp →';
-      s.action();
-    };
-
-    startBtn.addEventListener('click', () => {
-      card.classList.add('open');
-      renderStep(0);
-    });
-    closeBtn.addEventListener('click', () => card.classList.remove('open'));
-    prevBtn.addEventListener('click', () => { if (stepIdx > 0) renderStep(stepIdx - 1); });
-    nextBtn.addEventListener('click', () => {
-      if (stepIdx < STEPS.length - 1) renderStep(stepIdx + 1);
-      else {
-        card.classList.remove('open');
-        if (window.showToast) window.showToast('Cảm ơn anh/chị đã xem Tour 60s! Bấm "Xuất PDF" để tải bản báo cáo A4.');
-      }
-    });
-  }
 
   function initExecBriefing() {
     const openBtn = document.getElementById('exportBriefBtn');
@@ -1148,7 +1051,6 @@
       initSqlConsole();
       initTemplatesHub();
       initCapstoneTab();
-      initRecruiterTour();
       initExecBriefing();
     },
     refreshTheme() {

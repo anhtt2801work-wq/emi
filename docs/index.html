@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EMI Natural Energy · WindOps Console | Business Transformation &amp; AI (TRANS-06)</title>
+  <title>EMI: từ 105 lên 377 MW | Bài làm TRANS-06, Trần Tuấn Anh</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500;600&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&display=swap" rel="stylesheet" />
@@ -22,6 +22,7 @@
   <script src="./data/sqlite_bundle.js"></script>
   <script src="./data/enterprise_suite.js"></script>
   <script src="./data/case_study_377mw.js"></script>
+  <script src="./data/story.js"></script>
   <style>
     :root {
       /* EMI Teal & Emerald — Material Design 3 Light Tokens */
@@ -1203,7 +1204,7 @@
       position: fixed; top: 0; right: 0; bottom: 0; width: min(640px, 95vw);
       background: var(--surface); border-left: 1px solid var(--border);
       box-shadow: -8px 0 32px rgba(0, 0, 0, 0.28);
-      transform: translateX(102%); transition: transform 0.24s cubic-bezier(0.2, 0, 0, 1);
+      transform: translateX(110%); transition: transform 0.24s cubic-bezier(0.2, 0, 0, 1);
       z-index: 250; display: flex; flex-direction: column; overflow: hidden;
     }
     .side-drawer.open { transform: translateX(0); }
@@ -1295,19 +1296,6 @@
     }
     .finding-card.warn { border-left-color: #d97706; }
 
-    /* Recruiter 60s Tour Floating Coach */
-    .tour-card {
-      position: fixed; right: 18px; bottom: 18px; width: min(370px, calc(100vw - 36px));
-      background: var(--surface); border: 2px solid var(--accent); border-radius: 14px;
-      padding: 15px 16px; box-shadow: var(--shadow-2); z-index: 260; display: none;
-    }
-    .tour-card.open { display: block; animation: fadeIn 0.18s ease; }
-    .tour-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
-    .tour-head strong { font-size: 0.88rem; color: var(--text); }
-    .tour-jd { font-size: 0.72rem; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
-    .tour-desc { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.48; margin-bottom: 12px; }
-    .tour-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-
     /* Executive Briefing Modal & A4 Print Layout */
     .brief-modal {
       position: fixed; inset: 0; background: rgba(6, 18, 20, 0.72); z-index: 320;
@@ -1363,6 +1351,91 @@
       .bpmn-lane { grid-template-columns: 1fr; }
       .content { padding: 14px; }
     }
+    /* ================= CÂU CHUYỆN ================= */
+    .story { max-width: 1080px; margin: 0 auto; font-size: 1rem; line-height: 1.6; }
+    .story h1 { font: 800 clamp(1.5rem, 3.2vw, 2.2rem)/1.22 'Plus Jakarta Sans', sans-serif; color: var(--text); text-wrap: balance; }
+    .story h2 { font: 700 1.2rem/1.35 'Plus Jakarta Sans', sans-serif; margin-bottom: 10px; }
+    .story h3 { font: 700 1rem/1.4 'Plus Jakarta Sans', sans-serif; margin-bottom: 6px; }
+    .story p { max-width: 72ch; }
+    .story a { color: var(--accent-hover); }
+    .story a.m3-btn, .story a.m3-btn-outline { text-decoration: none; }
+    .story a.m3-btn { color: #fff; }
+    [data-theme="dark"] .story a.m3-btn { color: #062829; }
+    .st-head { padding: 12px 0 20px; }
+    .st-step { font-size: 0.85rem; font-weight: 700; color: var(--accent-hover); margin-bottom: 6px; }
+    .st-lead { font-size: 1.08rem; color: var(--text-secondary); margin-top: 10px; }
+    .st-sec { border-top: 1px solid var(--border); padding: 26px 0; }
+    .st-src, .st-note { font-size: 0.88rem; color: var(--text-secondary); margin-top: 10px; }
+    .st-tag { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px; }
+    .st-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .st-hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 32px; align-items: center; padding: 8px 0 26px; }
+    .st-hero img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--radius-md); display: block; }
+    .st-hero figcaption { font-size: 0.78rem; color: var(--text-muted); margin-top: 6px; }
+    .st-facts { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--border); margin-bottom: 28px; }
+    .st-facts div { padding: 16px 18px; }
+    .st-facts div + div { border-left: 1px solid var(--border); }
+    .st-facts strong { display: block; font: 800 1.45rem/1.25 'Plus Jakarta Sans', sans-serif; color: var(--primary); }
+    .st-facts span { color: var(--text-secondary); font-size: 0.92rem; }
+    .st-toc { list-style: none; margin-bottom: 22px; }
+    .st-toc button { width: 100%; display: grid; grid-template-columns: 150px 1fr; gap: 14px; text-align: left; padding: 13px 10px; background: none; border: 0; border-bottom: 1px solid var(--border); font: inherit; color: var(--text); cursor: pointer; }
+    .st-toc button:hover, .st-tools button:hover { background: var(--surface-hover); }
+    .st-toc b { color: var(--accent-hover); }
+    .st-bars { display: grid; grid-template-columns: 130px 1fr 90px; gap: 12px; align-items: center; }
+    .st-bars.two { grid-template-columns: 130px 1fr 130px; }
+    .st-bar { display: flex; gap: 2px; height: 34px; }
+    .st-bar i { display: grid; place-items: center; color: #fff; font-style: normal; font-weight: 700; font-size: 0.85rem; min-width: 3px; }
+    .st-bar i:first-child { border-radius: 4px 0 0 4px; } .st-bar i:last-child { border-radius: 0 4px 4px 0; } .st-bar i:only-child { border-radius: 4px; }
+    .story .s1 { background: #0b5f5c; } .story .s2 { background: #b45309; } .story .s3 { background: #c2740c; } .story .s4 { background: #0d8a80; } .story .bad { background: var(--danger); }
+    .st-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-size: 0.88rem; color: var(--text-secondary); }
+    .st-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; }
+    .st-time { list-style: none; border-left: 2px solid var(--accent); margin-left: 6px; }
+    .st-time li { position: relative; display: grid; grid-template-columns: 84px 1fr; gap: 12px; padding: 7px 0 7px 20px; }
+    .st-time li::before { content: ''; position: absolute; left: -7px; top: 14px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+    .st-time li.plan::before { background: var(--surface-canvas); border: 2px solid var(--accent); }
+    .st-time li.plan { color: var(--text-secondary); }
+    .st-gaps { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .st-gap, .st-fixes article, .st-plan article { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px 18px; }
+    .st-gap ul { list-style: none; margin: 10px 0; }
+    .st-gap li { display: grid; grid-template-columns: 82px 1fr; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--border); }
+    .st-gap li span { font-size: 0.86rem; }
+    .st-gap > p { font-size: 0.9rem; color: var(--text-secondary); }
+    .st-sec > p + .st-bars { margin-top: 16px; }
+    [data-theme="dark"] #emiAssetMap .leaflet-tile { filter: invert(1) hue-rotate(180deg) brightness(0.9); }
+    .st-quote { font-size: 1.15rem; margin-bottom: 10px; }
+    .st-quote strong { color: var(--danger); }
+    .st-unknown { background: var(--surface-variant); border-radius: var(--radius-md); padding: 20px 22px; margin-bottom: 26px; }
+    .st-list { padding-left: 20px; } .st-list li { margin: 6px 0; max-width: 72ch; }
+    .st-flow { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+    .st-flow li { position: relative; border-top: 3px solid var(--accent); padding-top: 12px; }
+    .st-flow li:not(:last-child)::after { content: '→'; position: absolute; right: -21px; top: 10px; color: var(--accent); font-weight: 700; }
+    .st-flow p { font-size: 0.93rem; color: var(--text-secondary); margin-bottom: 8px; } .st-flow b { font-size: 0.86rem; }
+    .st-fixes, .st-plan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .st-fixes p + p, .st-plan ul { margin-top: 10px; font-size: 0.94rem; }
+    .st-from { font-size: 0.86rem; color: var(--danger); margin-bottom: 6px; }
+    .st-plan ul { padding-left: 18px; } .st-plan li { margin: 5px 0; } .st-out { font-size: 0.9rem; margin-top: 12px; }
+    .st-proof { display: grid; grid-template-columns: 210px 1fr; gap: 24px; }
+    .st-big { font: 800 2rem/1.2 'Plus Jakarta Sans', sans-serif; color: var(--accent-hover); }
+    .st-tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .st-tools button { text-align: left; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 15px 17px; cursor: pointer; }
+    .st-tools b, .st-tools span { display: block; } .st-tools span { font-size: 0.9rem; color: var(--text-secondary); margin-top: 4px; }
+    .st-foot { border-top: 1px solid var(--border); padding-top: 20px; display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .st-foot p { font-size: 1.05rem; font-weight: 600; } .st-foot div { display: flex; gap: 10px; }
+    .st-progress { display: flex; gap: 5px; } .st-progress i { width: 34px; height: 5px; border-radius: 3px; background: var(--border-strong); } .st-progress i.on { background: var(--accent); }
+    .story button:focus-visible, .story a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    #backToTools::after { content: ' /'; }
+    a.topbar-btn { text-decoration: none; }
+    @media (max-width: 900px) {
+      .st-hero, .st-fixes, .st-plan, .st-tools, .st-flow, .st-proof { grid-template-columns: minmax(0, 1fr); }
+      .st-hero { gap: 18px; } .st-proof { gap: 6px; }
+      .st-facts { grid-template-columns: 1fr; } .st-facts div + div { border-left: 0; border-top: 1px solid var(--border); }
+      .st-toc button { grid-template-columns: 1fr; gap: 2px; }
+      .st-bars, .st-bars.two { grid-template-columns: 1fr auto; gap: 6px 12px; }
+      .st-bars > :nth-child(1), .st-bars > :nth-child(3) { order: 1; } .st-bars > :nth-child(2) { order: 2; grid-column: 1 / -1; margin-bottom: 10px; }
+      .st-bars > :nth-child(4), .st-bars > :nth-child(6) { order: 3; } .st-bars > :nth-child(5) { order: 4; grid-column: 1 / -1; }
+      .story td:first-child { min-width: 130px; }
+      .st-flow li:not(:last-child)::after { content: none; }
+      .st-gaps { grid-template-columns: minmax(0, 1fr); }
+    }
   </style>
 </head>
 <body>
@@ -1372,14 +1445,10 @@
       <button class="icon-btn" id="sidebarToggle" title="Thu gọn / Mở rộng thanh điều hướng" aria-label="Toggle sidebar">
         <span class="ms">menu</span>
       </button>
-      <a href="#overview" class="brand-link" onclick="switchTab('overview'); return false;">
+      <a href="#intro" class="brand-link" onclick="switchTab('intro'); return false;">
         <span class="emi-logo-pill"><img src="./assets/emi_logo.png" alt="EMI — Natural Energy" /></span>
-        <div class="brand-title">WindOps <span>Console</span></div>
+        <div class="brand-title">Câu chuyện <span>377 MW</span></div>
       </a>
-      <div class="project-pill" title="105 MW đang vận hành + 272 MW Pipeline 2026–2028 tại Tây Nguyên">
-        <span class="dot"></span>
-        <span>emi-tay-nguyen-377mw</span>
-      </div>
     </div>
 
     <div class="search-shell">
@@ -1392,15 +1461,12 @@
     </div>
 
     <div class="topbar-right">
-      <button type="button" class="topbar-btn tour" id="startTourBtn" title="Hướng dẫn xem nhanh 6 điểm nhấn JD TRANS-06 trong 60 giây">
-        <span class="ms" style="font-size:16px;">play_circle</span><span class="lbl">Tour 60s</span>
-      </button>
-      <button type="button" class="topbar-btn pdf" id="exportBriefBtn" title="Xuất báo cáo tóm tắt điều hành khổ A4 (PDF / In)">
-        <span class="ms" style="font-size:16px;">picture_as_pdf</span><span class="lbl">Xuất PDF</span>
-      </button>
-      <span class="sim-chip" title="Dự án Portfolio độc lập ứng tuyển TRANS-06 — 100% dữ liệu giả lập, không kết nối SCADA thật">
+      <a class="topbar-btn pdf" href="./brief.pdf" title="Tóm tắt 1 trang, khổ A4">
+        <span class="ms" style="font-size:16px;">picture_as_pdf</span><span class="lbl">Tóm tắt PDF</span>
+      </a>
+      <span class="sim-chip" title="Số liệu vận hành tua-bin là giả lập. Thông tin dự án lấy từ nguồn công khai.">
         <span class="ms" style="font-size:15px;">verified_user</span>
-        Simulated · No SCADA
+        Vận hành: số giả lập
       </span>
       <button class="icon-btn" id="themeToggle" title="Chuyển chế độ Sáng / Tối (Material 3)" aria-label="Toggle dark mode">
         <span class="ms" id="themeIcon">dark_mode</span>
@@ -1413,42 +1479,36 @@
     <!-- COLLAPSIBLE LEFT NAVIGATION DRAWER -->
     <aside class="sidebar" aria-label="Điều hướng chính">
       <div>
-        <div class="nav-section-label">Vận hành &amp; Dữ liệu</div>
-        <button class="nav-item active" data-tab="overview" title="Tổng quan 105 MW & Bản đồ 377 MW">
-          <span class="ms filled">monitoring</span>
-          <span class="nav-label">Tổng quan 105 MW</span>
+        <div class="nav-section-label">Câu chuyện</div>
+        <button class="nav-item active" data-tab="intro" title="Mở đầu">
+          <span class="ms filled">home</span>
+          <span class="nav-label">Mở đầu</span>
         </button>
-        <button class="nav-item" data-tab="audit" title="Kiểm toán Dữ liệu (7 Rules)">
-          <span class="ms">fact_check</span>
-          <span class="nav-label">Kiểm toán Dữ liệu</span>
+        <button class="nav-item" data-tab="ch1" title="Rà soát">
+          <span class="ms">counter_1</span>
+          <span class="nav-label">Rà soát</span>
         </button>
-        <button class="nav-item" data-tab="sql" title="SQL Console Sống (SQLite Read-Only)">
-          <span class="ms">database</span>
-          <span class="nav-label">SQL Console Sống</span>
+        <button class="nav-item" data-tab="ch2" title="Vấn đề">
+          <span class="ms">counter_2</span>
+          <span class="nav-label">Vấn đề</span>
         </button>
-
-        <div class="nav-section-label">Chiến lược &amp; Quản trị</div>
-        <button class="nav-item" data-tab="capstone" title="Case Study EMI 377 MW & Đề tài Cải tiến">
-          <span class="ms">rocket_launch</span>
-          <span class="nav-label">Case Study 377 MW</span>
+        <button class="nav-item" data-tab="ch3" title="Giải pháp">
+          <span class="ms">counter_3</span>
+          <span class="nav-label">Giải pháp</span>
         </button>
-        <button class="nav-item" data-tab="findings" title="Ba Phát hiện & Kiểm chứng AI">
-          <span class="ms">auto_awesome</span>
-          <span class="nav-label">3 Phát hiện &amp; AI</span>
+        <button class="nav-item" data-tab="ch4" title="Bằng chứng">
+          <span class="ms">counter_4</span>
+          <span class="nav-label">Bằng chứng</span>
         </button>
-        <button class="nav-item" data-tab="projects" title="Dự án mới của EMI (nguồn công khai)">
-          <span class="ms">solar_power</span>
-          <span class="nav-label">Dự án mới của EMI</span>
-        </button>
-        <button class="nav-item" data-tab="sop" title="SOP, BPMN 4 Làn & Biểu mẫu Excel">
-          <span class="ms">policy</span>
-          <span class="nav-label">SOP, BPMN &amp; Biểu mẫu</span>
+        <button class="nav-item" data-tab="ch5" title="Lộ trình">
+          <span class="ms">counter_5</span>
+          <span class="nav-label">Lộ trình</span>
         </button>
 
-        <div class="nav-section-label">Năng lực chuyên môn</div>
-        <button class="nav-item" data-tab="learning" title="Trung tâm Kiến thức (Learning Hub)">
-          <span class="ms">school</span>
-          <span class="nav-label">Trung tâm Kiến thức</span>
+        <div class="nav-section-label">Phụ lục</div>
+        <button class="nav-item" data-tab="tools" title="Bộ công cụ">
+          <span class="ms">construction</span>
+          <span class="nav-label">Bộ công cụ</span>
         </button>
       </div>
 
@@ -1466,24 +1526,24 @@
     <div class="workspace">
       <div class="subbar">
         <div class="breadcrumbs">
-          <span>EMI Natural Energy</span>
-          <span class="ms" style="font-size:16px;">chevron_right</span>
-          <span>Danh mục Tây Nguyên (377 MW)</span>
-          <span class="ms" style="font-size:16px;">chevron_right</span>
-          <strong id="breadcrumbCurrent">Tổng quan KPI 105 MW</strong>
+          <button type="button" class="link-btn" id="backToTools" data-go="tools" hidden>Bộ công cụ</button>
+          <strong id="breadcrumbCurrent">Mở đầu</strong>
         </div>
-        <div class="subbar-meta">
-          <span>FIT gió: <strong>8,5 US¢/kWh</strong></span>
-          <span>·</span>
-          <span>Pipeline mới: <strong>272 MW (~6.610 tỷ)</strong></span>
-        </div>
+        <div class="st-progress" id="storyProgress" aria-hidden="true"></div>
       </div>
 
       <main class="content">
-        <div class="lesson-callout" style="margin-top:0;margin-bottom:14px;">Lần đầu ghé trang? Đọc <a href="./brief.html" style="color:var(--accent);font-weight:700;">bản tóm tắt 1 trang</a> của Trần Tuấn Anh (<a href="./brief.pdf" style="color:var(--accent);">PDF</a>).</div>
+        <!-- CÂU CHUYỆN: nội dung dựng bởi data/story.js -->
+        <section id="tab-intro" class="tab-panel story active"></section>
+        <section id="tab-ch1" class="tab-panel story"></section>
+        <section id="tab-ch2" class="tab-panel story"></section>
+        <section id="tab-ch3" class="tab-panel story"></section>
+        <section id="tab-ch4" class="tab-panel story"></section>
+        <section id="tab-ch5" class="tab-panel story"></section>
+        <section id="tab-tools" class="tab-panel story"></section>
 
         <!-- TAB 1: EXECUTIVE OVERVIEW -->
-        <section id="tab-overview" class="tab-panel active">
+        <section id="tab-overview" class="tab-panel">
           <div class="toolbar">
             <div class="chip-row" id="farmChips">
               <span class="chip-group-label">Nhà máy</span>
@@ -1959,6 +2019,7 @@
         <section id="tab-capstone" class="tab-panel">
           <div class="case-hero">
             <div>
+              <button type="button" class="topbar-btn" id="exportBriefBtn" style="float:right;">Bản in case study</button>
               <span class="pill ok" style="background:#ccfbf1;color:#063536;">Nghiên cứu Chuyên sâu Nguồn Công khai · 30/12/2026</span>
               <h2>Case study: EMI tăng từ 105 MW lên 377 MW, dữ liệu và AI hỗ trợ ở đâu?</h2>
               <p>Phân tích thực trạng hệ sinh thái <strong>CTCP Đầu tư EMI – NH1 – NH2 – SPV Nhơn Hòa Thịnh Vượng</strong> trước làn sóng 5 dự án mới (~6.610 tỷ VNĐ tại Gia Lai, QĐ 04–05/2026), đặt 4 giả thuyết về khó khăn và đề xuất giải pháp Tái cơ cấu Dữ liệu &amp; AI Có kiểm soát đúng phạm vi TRANS-06.</p>
@@ -2215,20 +2276,6 @@
     </div>
   </aside>
 
-  <!-- 60-SECOND RECRUITER GUIDED TOUR -->
-  <div class="tour-card" id="recruiterTourCard" role="dialog" aria-label="Tour 60 giây dành cho nhà tuyển dụng EMI">
-    <div class="tour-head">
-      <strong id="tourStepTitle">1/6 · Tổng quan</strong>
-      <button type="button" class="icon-btn" id="tourCloseBtn" style="width:28px;height:28px;" aria-label="Đóng Tour"><span class="ms" style="font-size:18px;">close</span></button>
-    </div>
-    <div class="tour-jd" id="tourJdTag"></div>
-    <div class="tour-desc" id="tourStepDesc"></div>
-    <div class="tour-foot">
-      <button type="button" class="m3-btn-outline" id="tourPrevBtn" style="padding:5px 11px;font-size:0.75rem;">← Trước</button>
-      <button type="button" class="m3-btn" id="tourNextBtn" style="padding:5px 12px;font-size:0.75rem;">Bước tiếp →</button>
-    </div>
-  </div>
-
   <!-- 1-CLICK A4 PDF EXECUTIVE BRIEFING MODAL -->
   <div class="brief-modal" id="execBriefModal" role="dialog" aria-label="Bản tóm tắt điều hành khổ A4">
     <div class="brief-wrap">
@@ -2254,6 +2301,7 @@
     let monthlyChart = null, turbineChart = null, auditRuleChart = null, beforeAfterChart = null;
 
     const TAB_TITLES = {
+      ...window.EMI_STORY.titles,
       overview: 'Tổng quan KPI 105 MW & Bản đồ 377 MW',
       audit: 'Kiểm toán Dữ liệu (7 Rules)',
       sql: 'SQL Console Sống (SQLite Read-Only)',
@@ -2323,16 +2371,23 @@
     }
 
     function switchTab(tabId) {
+      const story = window.EMI_STORY;
+      const isDetail = story.detailTabs.includes(tabId);
+      const navId = isDetail ? 'tools' : tabId;
       document.querySelectorAll('.nav-item').forEach(b => {
-        const active = b.dataset.tab === tabId;
+        const active = b.dataset.tab === navId;
         b.classList.toggle('active', active);
         const icon = b.querySelector('.ms');
         if (icon) icon.classList.toggle('filled', active);
       });
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${tabId}`));
       document.getElementById('breadcrumbCurrent').textContent = TAB_TITLES[tabId] || tabId;
-      if (tabId === 'overview' && window.EMI_WOW) window.EMI_WOW.refreshMap();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.getElementById('backToTools').hidden = !isDetail;
+      const step = story.chapters.findIndex(c => c[0] === tabId);
+      document.getElementById('storyProgress').innerHTML = step < 0 ? '' : story.chapters.slice(1).map((c, i) => `<i class="${i < step ? 'on' : ''}"></i>`).join('');
+      if (tabId === 'ch1' && window.EMI_WOW) window.EMI_WOW.refreshMap();
+      if (location.hash !== `#${tabId}`) history.pushState(null, '', `#${tabId}`);
+      window.scrollTo({ top: 0 });
     }
 
     function setChipSelection(containerId, attr, value) {
@@ -2366,6 +2421,8 @@
 
     function initApp() {
       document.getElementById('meta-generated').textContent = `Cập nhật: ${DATA.metadata.generated_at}`;
+
+      window.EMI_STORY.initAll();
 
       // Sidebar navigation
       document.querySelectorAll('.nav-item').forEach(btn => {
@@ -2415,6 +2472,14 @@
       if (window.EMI_EVIDENCE) window.EMI_EVIDENCE.initAll();
       if (window.EMI_ENTERPRISE) window.EMI_ENTERPRISE.initAll();
       if (window.EMI_CASE_377) window.EMI_CASE_377.initAll();
+
+      // Mỗi chương có đường dẫn riêng, nút Quay lại của trình duyệt hoạt động bình thường
+      const openFromHash = () => {
+        const id = location.hash.slice(1);
+        switchTab(TAB_TITLES[id] ? id : 'intro');
+      };
+      window.addEventListener('popstate', openFromHash);
+      openFromHash();
     }
 
     function setupGlobalSearch() {

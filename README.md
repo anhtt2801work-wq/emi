@@ -3,7 +3,7 @@
 Bài làm cho vị trí **Thực tập sinh Chuyển đổi số và AI (TRANS-06)**, Công ty Cổ phần Đầu tư EMI.
 
 - **Bản tóm tắt 1 trang:** [`docs/brief.pdf`](docs/brief.pdf)
-- **Bảng điều khiển:** https://anhtt2801work-wq.github.io/emi/
+- **Trang web:** https://anhtt2801work-wq.github.io/emi/ (đọc theo 5 chương: Rà soát, Vấn đề, Giải pháp, Bằng chứng, Lộ trình)
 - **Báo cáo đầy đủ:** [`reports/01_executive_findings_and_ai_verification.md`](reports/01_executive_findings_and_ai_verification.md)
 
 ## Ba phần chính
