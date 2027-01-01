@@ -92,7 +92,7 @@
 
     emiMap = L.map(el, { scrollWheelZoom: false }).setView([14.08, 107.98], 8);
     emiTileLayer = L.tileLayer(getMapTileUrl(), {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> | Thông số công khai từ emi.com.vn & QĐ Gia Lai 2026',
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> | Thông số theo emi.com.vn và báo chí 04–05/2026. Vị trí ghim gần đúng',
       maxZoom: 18,
     }).addTo(emiMap);
 

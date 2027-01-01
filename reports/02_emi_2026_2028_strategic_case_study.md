@@ -11,13 +11,13 @@
 
 ### Câu hỏi trung tâm: *Khi danh mục tăng 3,6 lần, việc quản trị dữ liệu dự án cần thay đổi gì?*
 
-> **Sự kiện và suy luận:** quy mô, vốn và tiến độ dự án lấy từ báo chí. Bốn vấn đề bên dưới là **giả thuyết của ứng viên**, chưa được EMI xác nhận. Tôi không tìm thấy nguồn công khai nào nêu lý do EMI lập Ban Tái cơ cấu và Chuyển đổi AI.
+> **Sự kiện và suy luận:** quy mô, vốn và tiến độ dự án lấy từ báo chí. Bốn vấn đề bên dưới là **giả thuyết của ứng viên**, chưa được EMI xác nhận. Chưa tìm thấy nguồn công khai nào nêu lý do EMI lập Ban Tái cơ cấu và Chuyển đổi AI.
 
 Từ tháng 04/2026, **Liên danh CTCP Đầu tư EMI – CTCP Điện gió Nhơn Hòa 1 – CTCP Năng lượng Nhơn Hòa 2** được UBND tỉnh Gia Lai chấp thuận làm nhà đầu tư **5 dự án mới tổng công suất 272 MW với tổng mức đầu tư ~6.610 tỷ VNĐ** — đẩy quy mô danh mục EMI từ **105 MW đang vận hành** lên **377 MW (tăng gấp ~3,6 lần)** trong giai đoạn 2026–2028.
 
 Trong đó, tin ngày 16–17/4/2026 nêu 4 dự án (230 MW, 4.932 tỷ đồng). Dự án thứ năm, Điện gió Nhơn Hòa 4 (42 MW, 1.678 tỷ đồng), được Vietstock ghi là chấp thuận cho cùng liên danh ngày 15/04/2026, rồi giao cho công ty dự án Nhơn Hòa Thịnh Vượng ngày 21/05/2026.
 
-Từ các dữ kiện này, tôi đặt ra **4 giả thuyết cần kiểm chứng với EMI**:
+Các dữ kiện này dẫn tới **4 giả thuyết cần kiểm chứng với EMI**:
 
 | # | Giả thuyết về khó khăn (2026–2028) | Hệ quả nếu không tái cơ cấu | Trụ cột giải pháp TRANS-06 |
 |---|---|---|---|
@@ -55,7 +55,7 @@ Từ các dữ kiện này, tôi đặt ra **4 giả thuyết cần kiểm chứ
 | **Pipeline** | **Điện gió Nhơn Hòa 3** | Wind | Ia Le & Chư Pưh, Gia Lai | **42 MW** | 27,3 ha · **1.720 tỷ** · Hậu FIT / DPPA | Duyệt NĐT 04/2026 · COD 02/2028 hoặc 08/2028 ⚠ |
 | **Pipeline** | **Điện gió Nhơn Hòa 4** | Wind (SPV Thịnh Vượng) | Ia Le & Chư Pưh, Gia Lai | **42 MW** | 27 ha · **1.678 tỷ** (20% VCSH, 80% vay) | Chuyển SPV 05/2026 · COD 02/2028 |
 
-⚠ *Các báo nêu ngày vận hành khác nhau cho cùng 4 dự án:* Báo Đầu tư, báo Pháp luật Việt Nam và Người Quan Sát ghi 02/2028; Việt Nam News, VnExpress và VnEconomy ghi 08/2028. Cần đối chiếu quyết định gốc. Tính đến 31/12/2026, tôi chưa tìm thấy tin xác nhận đã khởi công.
+⚠ *Các báo nêu ngày vận hành khác nhau cho cùng 4 dự án:* Báo Đầu tư, báo Pháp luật Việt Nam và Người Quan Sát ghi 02/2028; Việt Nam News, VnExpress và VnEconomy ghi 08/2028. Cần đối chiếu quyết định gốc. Tính đến 31/12/2026, chưa tìm thấy tin xác nhận đã khởi công.
 
 *Ghi chú công khai:* Tổng 3 nhà máy ĐMT Nhơn Hòa 1, 1A, 2 dự kiến đạt ~**345.715 MWh/năm** trên gần **275 ha** (VNA/VietnamPlus/VnEconomy, 04/2026). Tổng 2 dự án điện gió mới (~84 MW) ước tính ~**276.000 MWh/năm** (giả định CF ~37,5% tương đồng cụm Nhơn Hòa 1 & 2).
 
@@ -67,7 +67,7 @@ Từ các dữ kiện này, tôi đặt ra **4 giả thuyết cần kiểm chứ
    - *Nguyên nhân gốc:* Mỗi dự án đặt tại một pháp nhân SPV riêng (NH1, NH2, Thịnh Vượng...), dùng chung nhân sự chủ chốt và kế toán/dự toán đang tuyển mới. Không có Master Data Code thống nhất giữa mã tài sản gió, ĐMT áp mái và dự án xây mới.
    - *Tác động:* Báo cáo tài chính – kỹ thuật bị độ trễ, dễ phát sinh trùng dòng, lệch đơn vị (`kWh` vs. `MWh` — minh chứng thực nghiệm làm sai **+187,94%** sản lượng thô).
 2. **PMO Critical Path & Tiến độ 2026–2028 (6.610 Tỷ VNĐ CAPEX):**
-   - *Căn cứ:* Báo Đầu tư ghi UBND tỉnh **không cho chuyển nhượng dự án hoặc phần vốn góp** khi chưa có chấp thuận bằng văn bản; vi phạm thì dự án có thể bị chấm dứt. Bản trước của báo cáo này nêu thêm điều khoản thu hồi sau 12 tháng, nhưng tôi **không tìm lại được nguồn** nên đã bỏ.
+   - *Căn cứ:* Báo Đầu tư ghi UBND tỉnh **không cho chuyển nhượng dự án hoặc phần vốn góp** khi chưa có chấp thuận bằng văn bản; vi phạm thì dự án có thể bị chấm dứt. Bản trước của báo cáo này nêu thêm điều khoản thu hồi sau 12 tháng, nhưng **không tìm lại được nguồn** nên đã bỏ.
    - *Tác động:* Rủi ro chậm GPMB 275 ha đất ĐMT, chậm thỏa thuận đấu nối và hợp đồng PPA giai đoạn 05–10/2026 sẽ đẩy lùi khởi công T11/2026 → đội lãi vay thi công và hụt doanh thu.
 3. **Kinh tế Hậu FIT, Cạnh tranh Lưới >5.500 MW tại Gia Lai & Đòn bẩy Nợ 80%:**
    - *Nguyên nhân gốc:* Tỉnh Gia Lai cập nhật **110 dự án nguồn điện (~5.501 MW)** vào quy hoạch; các tên tuổi lớn như VinEnergo, Trung Nam, SCI, Tài Tâm đều dồn vốn về Gia Lai → nguy cơ nghẽn lưới 220kV–500kV tiếp diễn (trong mô phỏng vận hành NH1 & NH2, T11–T02 chiếm tới **75,3%** lượng cắt giảm năm). Trong khi đó 272 MW mới không còn giá FIT ưu đãi và Nhơn Hòa 4 vay tới **80% (~1.342 tỷ VNĐ)**.
@@ -104,7 +104,7 @@ Triển khai 4 use-case **đúng phạm vi dữ liệu văn phòng/ẩn danh**:
 - **Giai đoạn 1 (0–3 tháng — Chuẩn hóa nền tảng):** Ban hành `SOP-TRANS-01`, bộ biểu mẫu `BM-TRANS-01..04`, Data Dictionary chung cho 4 pháp nhân SPV và bảng theo dõi tiến độ dự án.
 - **Giai đoạn 2 (3–9 tháng — Tự động hóa & PMO số):** Đưa Pipeline 7-Rule (Python / Power Query) vào báo cáo định kỳ, kết nối Dashboard kiểm soát ngân sách EPC & giải ngân vốn vay 80% trên 5 dự án mới; theo dõi PR ĐMT & Availability gió tự động.
 - **Giai đoạn 3 (9–18 tháng — Chuyển đổi AI & Hậu FIT):** Xây dựng công cụ RAG nội bộ tra cứu hợp đồng/pháp lý Zero-SCADA; sử dụng dữ liệu thí điểm BESS Nhơn Hòa 1A làm đầu vào tối ưu chào giá DPPA trước COD 2028.
-- **Hiệu quả: chưa đo.** Chưa có số liệu thật về thời gian lập báo cáo tại EMI nên tôi không đưa ra mức tiết kiệm. Cách đo đề xuất: bấm giờ 3–5 kỳ báo cáo trước khi thử, đo lại sau khi thử, rồi so cả thời gian lẫn số lỗi lọt. Công cụ trên web cho phép tự nhập giả định.
+- **Hiệu quả: chưa đo.** Chưa có số liệu thật về thời gian lập báo cáo tại EMI nên báo cáo không đưa ra mức tiết kiệm. Cách đo đề xuất: bấm giờ 3–5 kỳ báo cáo trước khi thử, đo lại sau khi thử, rồi so cả thời gian lẫn số lỗi lọt. Công cụ trên web cho phép tự nhập giả định.
 
 ---
 

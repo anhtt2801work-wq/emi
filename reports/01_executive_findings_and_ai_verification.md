@@ -83,9 +83,9 @@ Về pháp lý, cả hai mô hình không biết Nghị định 57/2025 và 243/
 
 ---
 
-## 4. Đề tài nhỏ: theo dõi 4 dự án mới của EMI
+## 4. Đề tài nhỏ: theo dõi 5 dự án mới của EMI
 
-Tháng 4/2026, liên danh EMI – Nhơn Hòa 1 – Nhơn Hòa 2 được chấp thuận làm nhà đầu tư 4 dự án (188 MW mặt trời, 42 MW gió) tại Gia Lai. Công cụ [`src/project_tracker.py`](../src/project_tracker.py) dùng AI trích dữ kiện từ 5 bài báo. Code chỉ nhận dữ kiện khi câu trích có nguyên văn trong bài và chứa đúng con số đó.
+Tháng 4/2026, liên danh EMI – Nhơn Hòa 1 – Nhơn Hòa 2 được chấp thuận làm nhà đầu tư 5 dự án (188 MW mặt trời, 84 MW gió) tại Gia Lai; phần lớn bài báo chỉ nêu 4 dự án, chưa tính Nhơn Hòa 4. Công cụ [`src/project_tracker.py`](../src/project_tracker.py) dùng AI trích dữ kiện từ 5 bài báo. Code chỉ nhận dữ kiện khi câu trích có nguyên văn trong bài và chứa đúng con số đó.
 
 - **Độ chính xác:** 78/79 dữ kiện đúng so với nhãn chuẩn đọc tay. Lỗi còn lại là AI gán diện tích 135 ha của Nhơn Hòa 2 cho cả cụm.
 - **Giới hạn:** danh mục chỉ tiêu và nhãn chuẩn được lập sau khi đọc chính 5 bài này, nên tỷ lệ trên văn bản mới có thể thấp hơn.

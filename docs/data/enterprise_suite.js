@@ -802,7 +802,7 @@
     },
     {
       tag: 'Slide 5 / 6 · Ước tính theo giả định (chưa đo)',
-      title: 'Tính thử giờ công tiết kiệm theo giả định của bạn',
+      title: 'Tính thử giờ công tiết kiệm theo giả định tự nhập',
       body: `
         <div class="sim-grid">
           <div class="sim-control">
@@ -986,7 +986,7 @@
             <p style="font-size:0.8rem;color:#4a5a5e;">Đơn vị tham chiếu: Ban Tái cơ cấu &amp; Chuyển đổi AI — CTCP Đầu tư EMI | Ngày xuất: ${today}</p>
           </div>
           <div style="text-align:right;font-size:0.74rem;color:#b45309;background:#fef3c7;padding:6px 10px;border-radius:8px;border:1px solid #fcd34d;">
-            <strong>100% Dữ liệu Giả lập</strong><br/>Simulated · Zero-SCADA<br/>Portfolio Ứng tuyển TRANS-06
+            <strong>Số vận hành: giả lập</strong><br/>Dự án: theo báo chí<br/>Portfolio Ứng tuyển TRANS-06
           </div>
         </div>
 
@@ -1027,7 +1027,7 @@
           <div class="brief-sign"><strong>Phê duyệt cuối (A)</strong><span>Trưởng ban Tái cơ cấu &amp; AI</span><em>Quyết định công bố / hành động</em></div>
         </div>
         <div style="margin-top:10px;font-size:0.72rem;color:#66777b;">
-          Nguồn tham chiếu công khai: emi.com.vn · Báo Đầu Tư, VnEconomy, VietnamPlus, Nhà Đầu Tư, Vietstock (04–05/2026) · QĐ UBND Gia Lai · QĐ 39/2018 · NĐ 57/2025 &amp; 243/2026 · NIST AI RMF 1.0 &amp; SP 800-82 Rev. 3.
+          Nguồn tham chiếu công khai: emi.com.vn · Báo Đầu Tư, VnEconomy, VietnamPlus, Nhà Đầu Tư, Vietstock (04–05/2026) · QĐ 39/2018 · NĐ 57/2025 &amp; 243/2026 · NIST AI RMF 1.0 &amp; SP 800-82 Rev. 3.
         </div>
       `;
     };

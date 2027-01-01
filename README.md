@@ -12,7 +12,7 @@ Bài làm cho vị trí **Thực tập sinh Chuyển đổi số và AI (TRANS-0
 |---|---|---|
 | **1. Làm sạch bảng Excel** (mục 7 của JD) | 8.794 dòng thô còn 8.674 dòng sạch, ghi lại 186 lỗi, không tự điền ô trống. Nếu bỏ qua bước này, tổng sản lượng bị thổi phồng 188%. | [`data/clean/nhon_hoa_wind_ops_clean.xlsx`](data/clean/nhon_hoa_wind_ops_clean.xlsx) |
 | **2. Kiểm tra AI thật** | 21 câu hỏi, 2 mô hình Gemini, chấm bằng SQL. Mô hình nhẹ đúng 33/63, mô hình thứ hai đúng 14/19. | [`reports/ai_benchmark/`](reports/ai_benchmark/) |
-| **3. Theo dõi 4 dự án mới của EMI** | AI trích 79 dữ kiện từ 5 bài báo, đúng 78. Tìm ra 5 chỗ các báo nói khác nhau. | [`data/projects/emi_new_projects_tracker.xlsx`](data/projects/emi_new_projects_tracker.xlsx) |
+| **3. Theo dõi 5 dự án mới của EMI** | AI trích 79 dữ kiện từ 5 bài báo, đúng 78. Tìm ra 5 chỗ các báo nói khác nhau. | [`data/projects/emi_new_projects_tracker.xlsx`](data/projects/emi_new_projects_tracker.xlsx) |
 
 ## Phần mở rộng
 
