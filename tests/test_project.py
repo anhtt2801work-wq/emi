@@ -117,7 +117,7 @@ class Site(unittest.TestCase):
 
     def test_every_link_target_has_a_panel(self):
         targets = set(re.findall(r"""data-go="(\w+)"|more\('(\w+)'""", self.STORY))
-        for target in {a or b for a, b in targets} | {"intro", "ch1", "ch2", "ch3", "ch4", "ch5"}:
+        for target in {a or b for a, b in targets} | {"intro", "ch1", "ch2", "ch3", "ch4", "ch5", "ch6"}:
             self.assertIn(f'id="tab-{target}"', self.INDEX)
 
 

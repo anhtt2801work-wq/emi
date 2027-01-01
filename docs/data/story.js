@@ -13,7 +13,8 @@
     ['ch2', 'Vấn đề'],
     ['ch3', 'Giải pháp'],
     ['ch4', 'Bằng chứng'],
-    ['ch5', 'Lộ trình'],
+    ['ch5', 'Năng lực'],
+    ['ch6', 'Lộ trình'],
   ];
   const DETAIL_TABS = ['overview', 'audit', 'sql', 'capstone', 'findings', 'projects', 'sop', 'learning'];
 
@@ -29,7 +30,7 @@
   };
 
   const head = (n, title, lead) => `
-    <header class="st-head"><p class="st-step">Chương ${n}/5 · ${CHAPTERS[n][1]}</p><h1>${title}</h1><p class="st-lead">${lead}</p></header>`;
+    <header class="st-head"><p class="st-step">Chương ${n}/${CHAPTERS.length - 1} · ${CHAPTERS[n][1]}</p><h1>${title}</h1><p class="st-lead">${lead}</p></header>`;
   const foot = (i, bridge) => `
     <footer class="st-foot">
       <p>${bridge}</p>
@@ -46,6 +47,7 @@
       'Số liệu về các dự án mới chưa khớp nhau',
       'Mỗi con số có nguồn, được kiểm tra và có người duyệt',
       'Đã thử trên báo chí công khai và dữ liệu giả lập',
+      'Từng yêu cầu trong JD được đối chiếu với sản phẩm đã làm',
       'Bắt đầu từ một báo cáo thật, đo kết quả sau 90 ngày',
     ];
     return `
@@ -56,6 +58,7 @@
           <p class="st-lead">Bài làm rà soát thông tin công khai về EMI, chỉ ra chỗ số liệu chưa khớp, rồi thử một cách kiểm tra có AI hỗ trợ và con người duyệt.</p>
           <div class="st-actions">
             <button type="button" class="m3-btn" data-go="ch1">Bắt đầu: Rà soát</button>
+            <button type="button" class="m3-btn-outline" data-go="ch5">Xem năng lực theo JD</button>
             <a class="m3-btn-outline" href="./brief.pdf">Tóm tắt 1 trang (PDF)</a>
           </div>
         </div>
@@ -66,9 +69,12 @@
         <div><strong>${sourceGaps.length} chỉ tiêu</strong><span>được các báo nêu khác nhau</span></div>
         <div><strong>${score.correct}/${score.extracted} dữ kiện</strong><span>AI trích đúng từ ${P.sources.length} bài báo</span></div>
       </div>
-      <h2>Câu chuyện trong 5 chương</h2>
+      <h2>Câu chuyện trong 6 chương</h2>
       <ol class="st-toc">${takeaways.map((t, i) => `<li><button type="button" data-go="${CHAPTERS[i + 1][0]}"><b>${i + 1}. ${CHAPTERS[i + 1][1]}</b><span>${t}</span></button></li>`).join('')}</ol>
-      <p class="st-note">Người thực hiện: Trần Tuấn Anh, sinh viên năm cuối Đại học Ngoại thương, từng thực tập Analytics Translator tại Khối Dữ liệu và AI, VietinBank. Đây là dự án cá nhân, không phải sản phẩm của EMI. Mã nguồn được viết với sự hỗ trợ của AI.</p>`;
+      <section class="st-sec st-who"><div><h2>Người thực hiện: Trần Tuấn Anh</h2>
+        <p>Sinh viên năm cuối song ngành Quản trị kinh doanh quốc tế và Phân tích đầu tư tài chính, Đại học Ngoại thương. Từng làm cầu nối giữa nghiệp vụ và đội AI tại Khối Dữ liệu và AI, VietinBank.</p></div>
+        <button type="button" class="m3-btn-outline" data-go="ch5">Xem hồ sơ và đối chiếu JD</button></section>
+      <p class="st-note">Đây là dự án cá nhân, không phải sản phẩm của EMI. Mã nguồn được viết với sự hỗ trợ của AI.</p>`;
   }
 
   function ch1() {
@@ -193,16 +199,73 @@
         <p>Cùng một câu hỏi về tổn thất do bảo trì, AI sai ở mọi lần khi thiếu từ điển dữ liệu và đúng ở mọi lần khi có.</p>
         <p class="st-src">Từ điển không sửa được mọi lỗi. Tính chung ${B.case_count} câu hỏi: ${models.map(([m, s]) => `${esc(m)} đúng ${s.correct}/${s.total} lượt`).join(', ')}. ${more('findings', 'Xem cả bài kiểm tra')}</p></div></section>
       <aside class="st-unknown"><h2>Chưa chứng minh được</h2><ul class="st-list"><li>Tiết kiệm bao nhiêu thời gian: chưa đo.</li><li>Độ chính xác trên quyết định, hợp đồng và biên bản nội bộ: chưa thử.</li><li>Mức phù hợp với cách làm việc hiện tại của EMI: cần hỏi.</li></ul></aside>
-      ${foot(4, 'Ba điều chưa chứng minh được chính là việc của 90 ngày đầu.')}`;
+      ${foot(4, 'Kết quả đã có. Còn lại là câu hỏi: người làm có hợp với vị trí này không?')}`;
   }
 
   function ch5() {
+    const D = window.EMI_DASHBOARD_DATA;
+    const ba = D.before_after;
+    const weak = [...D.turbines].sort((x, y) => x.avg_availability_pct - y.avg_availability_pct).slice(0, 2);
+    const repo = 'https://github.com/anhtt2801work-wq/emi';
+    const file = (path, label) => `<a href="${repo}/${path}">${label}</a>`;
+    const test = [
+      ['Làm sạch một bảng Excel', `${num(ba.raw_row_count)} dòng thô còn ${num(ba.clean_row_count)} dòng sạch. ${ba.total_audit_events} lỗi được ghi lại từng dòng, không tự điền ô trống.`, file('raw/main/data/clean/nhon_hoa_wind_ops_clean.xlsx', 'Tải file Excel')],
+      ['Tóm tắt 3 phát hiện', `<ol><li>Lỗi đơn vị làm tổng sản lượng cao gần gấp ba.</li><li>${num(D.peak_curtailment.peak_share_pct)}% lượng điện bị cắt giảm rơi vào tháng 11 đến tháng 2.</li><li>${weak.map((t) => `${t.turbine_id} (${num(t.avg_availability_pct, 1)}%)`).join(' và ')} chạy dưới mục tiêu sẵn sàng 97%.</li></ol>`, more('findings', 'Xem cách tính')],
+      ['Dùng AI mà vẫn kiểm chứng', `${B.case_count} câu hỏi cho hai mô hình, chấm bằng SQL. Giữ nguyên văn câu trả lời, kể cả câu sai.`, more('findings', 'Xem câu hỏi và kết quả')],
+    ];
+    const duties = [
+      ['Tìm hiểu mô hình điện gió, thuật ngữ, chỉ tiêu', 'Từ điển thuật ngữ, cách tính sản lượng và độ sẵn sàng, chuỗi bán điện', more('learning', 'Trung tâm Kiến thức'), 'done'],
+      ['Làm sạch, đối chiếu dữ liệu, báo cáo sai lệch', 'Cổng kiểm tra 7 quy tắc và nhật ký lỗi', more('audit', 'Chạy thử ngay'), 'done'],
+      ['Sơ đồ quy trình, SOP, biên bản họp, theo dõi tiến độ', 'Một SOP và 4 biểu mẫu Excel, có mẫu biên bản họp', more('sop', 'Mở SOP và biểu mẫu'), 'done'],
+      ['Thử nghiệm AI, ghi lại lỗi và cách kiểm chứng', `${B.case_count} câu hỏi, hai mô hình, lưu đủ câu trả lời`, more('findings', 'Xem bài kiểm tra AI'), 'done'],
+      ['Dashboard đơn giản, tra cứu có nguồn và ngày', `Bảng điều khiển vận hành; ${score.extracted} dữ kiện dự án kèm câu trích`, more('overview', 'Mở dashboard'), 'done'],
+      ['Đề tài cải tiến nhỏ, có sản phẩm minh họa', 'Bảng theo dõi 5 dự án mới. Chưa thử trên hồ sơ nội bộ', more('projects', 'Mở bảng theo dõi'), 'part'],
+    ];
+    const judgement = [
+      ['Một con số không tìm lại được nguồn', 'Bỏ hẳn. Bản nháp case study từng ghi điều khoản thu hồi dự án sau 12 tháng; vì không tìm lại được nguồn, chi tiết này đã bị gỡ.'],
+      ['Hai nguồn báo chí lệch nhau 10 lần', 'Nêu con số có căn cứ hơn và lý do, nhưng vẫn để chuyên viên kết luận theo văn bản gốc.'],
+      ['AI trả lời sai nhiều', 'Công bố cả tỷ lệ sai, rồi đổi cách dùng: AI viết câu lệnh, SQL tính số.'],
+      ['Chưa đo được thời gian tiết kiệm', 'Không đưa ra con số ước lượng. Thay vào đó là cách đo trong 90 ngày.'],
+    ];
+    const profile = [
+      ['Cầu nối nghiệp vụ và AI', 'Thực tập Analytics Translator tại Khối Dữ liệu và AI, VietinBank (4–6/2026): mô tả bài toán nghiệp vụ, tham gia viết tài liệu yêu cầu và kiểm thử với người dùng.'],
+      ['Hồ sơ vốn và hợp đồng', 'Thực tập tín dụng tại VPBank (6–8/2026): kiểm tra hồ sơ khách hàng, soạn và rà soát hợp đồng tín dụng, thế chấp.'],
+      ['Nghiên cứu về triển khai AI', 'Tác giả chính bài mô phỏng tác động của việc chuẩn hóa phối hợp nhiều bên tới hiệu quả triển khai AI trong ngân hàng, được nhận tại hội nghị ICTA 2026.'],
+      ['Làm việc nhóm quốc tế', 'Vô địch toàn cầu cuộc thi Social Business Creation 2024 tại HEC Montréal, Canada; thuyết trình bằng tiếng Anh.'],
+      ['Công cụ dữ liệu', 'Chứng chỉ Microsoft về Power BI, SQL và Azure; MOS Excel, Word, PowerPoint.'],
+      ['Quan tâm tới năng lượng và khí hậu', 'Giải Nhất nghiên cứu khoa học sinh viên cấp Khoa Luật 2025 với đề tài phát triển thị trường các-bon rừng tại Việt Nam.'],
+    ];
+    return `${head(5, 'Mỗi yêu cầu trong JD đều có sản phẩm để kiểm tra', 'Chương này đối chiếu mô tả công việc TRANS-06 với những gì đã làm. Mỗi dòng có đường dẫn để mở sản phẩm, và chỗ chưa làm được cũng ghi rõ.')}
+      <section class="st-sec"><h2>Bài đánh giá tuyển dụng (JD mục 7): đủ ba phần</h2>
+        <p class="st-tag">Dữ liệu giả lập theo yêu cầu đề bài. Các xu hướng vận hành được cài sẵn, nên phát hiện 2 và 3 chỉ minh họa phương pháp</p>
+        <div class="st-fixes">${test.map(([t, d, l]) => `<article><h3>${t}</h3><div>${d}</div><p>${l}</p></article>`).join('')}</div>
+      </section>
+      <section class="st-sec"><h2>Sáu trách nhiệm chính (JD mục 2)</h2>
+        <div class="table-wrap"><table class="st-jd"><thead><tr><th>JD yêu cầu</th><th>Sản phẩm</th><th>Mức độ</th><th>Mở xem</th></tr></thead><tbody>
+          ${duties.map(([q, a, l, st]) => `<tr><td><strong>${q}</strong></td><td>${a}</td><td><span class="pill ${st === 'done' ? 'ok' : 'medium'}">${st === 'done' ? 'Có bản mẫu' : 'Một phần'}</span></td><td>${l}</td></tr>`).join('')}
+        </tbody></table></div>
+      </section>
+      <section class="st-sec"><h2>Cách xử lý khi dữ liệu không rõ ràng</h2>
+        <dl class="st-judge">${judgement.map(([q, a]) => `<div><dt>${q}</dt><dd>${a}</dd></div>`).join('')}</dl>
+      </section>
+      <section class="st-sec"><h2>Nền tảng của người thực hiện</h2>
+        <p class="st-tag">Trần Tuấn Anh, sinh viên năm cuối song ngành Quản trị kinh doanh quốc tế và Phân tích đầu tư tài chính, Đại học Ngoại thương</p>
+        <dl class="st-judge">${profile.map(([q, a]) => `<div><dt>${q}</dt><dd>${a}</dd></div>`).join('')}</dl>
+      </section>
+      <aside class="st-unknown"><h2>AI làm gì, người làm gì, còn phải học gì?</h2><ul class="st-list">
+        <li><strong>AI hỗ trợ:</strong> viết phần lớn mã nguồn và soạn nháp nội dung, qua công cụ Claude Code.</li>
+        <li><strong>Người thực hiện:</strong> chọn đề tài, người đọc và cách trình bày, rồi duyệt trước khi công bố.</li>
+        <li><strong>Còn phải học:</strong> vận hành nhà máy điện gió thực tế, quy trình nội bộ và quy định bảo mật của EMI.</li></ul></aside>
+      ${foot(5, 'Phần còn lại là biến bản thử thành kết quả thật trong kỳ thực tập.')}`;
+  }
+
+  function ch6() {
     const plan = [
       ['30 ngày', 'Hiểu đúng', ['Học quy định bảo mật và dùng AI', 'Chọn một báo cáo dự án đang dùng', 'Lập từ điển dữ liệu, bấm giờ cách làm hiện tại'], 'Từ điển dữ liệu và số đo ban đầu'],
       ['60 ngày', 'Thử nhỏ', ['Đưa một bộ hồ sơ dự án được cấp quyền vào bảng theo dõi', 'Chuyên viên duyệt từng chỗ gắn cờ', 'Ghi lại mọi lỗi của AI'], 'Bảng theo dõi chạy thử và nhật ký lỗi'],
       ['90 ngày', 'Đo và đề xuất', ['So thời gian và số lỗi trước, sau', 'Viết hướng dẫn để người khác dùng được', 'Đề xuất dừng, sửa hoặc mở rộng'], 'Báo cáo kết quả và bản bàn giao'],
     ];
-    return `${head(5, 'Bắt đầu từ một báo cáo thật, rồi để số đo quyết định', 'Chưa cần thay hệ thống. Chỉ cần thử trên một báo cáo, có một chuyên viên hướng dẫn, và dừng nếu không có ích.')}
+    return `${head(6, 'Bắt đầu từ một báo cáo thật, rồi để số đo quyết định', 'Chưa cần thay hệ thống. Chỉ cần thử trên một báo cáo, có một chuyên viên hướng dẫn, và dừng nếu không có ích.')}
       <section class="st-sec"><h2>Kế hoạch 90 ngày</h2>
         <div class="st-plan">${plan.map(([d, t, l, o]) => `<article><p class="st-step">${d}</p><h3>${t}</h3><ul>${l.map((x) => `<li>${x}</li>`).join('')}</ul><p class="st-out"><b>Bàn giao:</b> ${o}</p></article>`).join('')}</div>
       </section>
@@ -217,7 +280,7 @@
         <ol class="st-list"><li>Báo cáo dự án nào đang mất nhiều thời gian đối chiếu nhất?</li><li>Khi hai phòng có hai con số khác nhau, ai là người kết luận?</li><li>Công ty cho phép dùng công cụ AI nào, với loại dữ liệu nào?</li></ol>
       </section>
       <div class="st-actions"><a class="m3-btn" href="./brief.pdf">Tải tóm tắt 1 trang (PDF)</a><button type="button" class="m3-btn-outline" data-go="tools">Mở bộ công cụ</button><a class="m3-btn-outline" href="https://github.com/anhtt2801work-wq/emi">Xem mã nguồn</a></div>
-      ${foot(5, 'Cảm ơn người đọc đã dành thời gian.')}`;
+      ${foot(6, 'Cảm ơn người đọc đã dành thời gian.')}`;
   }
 
   function tools() {
@@ -246,7 +309,7 @@
     detailTabs: DETAIL_TABS,
     titles: { ...Object.fromEntries(CHAPTERS), tools: 'Bộ công cụ' },
     initAll() {
-      const render = { intro, ch1, ch2, ch3, ch4, ch5, tools };
+      const render = { intro, ch1, ch2, ch3, ch4, ch5, ch6, tools };
       Object.entries(render).forEach(([id, fn]) => { document.getElementById(`tab-${id}`).innerHTML = fn(); });
       // Bản đồ tương tác dùng chung: đặt vào chương Rà soát.
       const map = document.getElementById('emiAssetMap');

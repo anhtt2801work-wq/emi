@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta property="og:title" content="EMI: từ 105 lên 377 MW | Bài làm TRANS-06, Trần Tuấn Anh" />
+  <meta property="og:description" content="Rà soát dữ liệu công khai, chỉ ra vấn đề, đề xuất giải pháp và đối chiếu từng yêu cầu trong JD." />
+  <meta property="og:image" content="https://anhtt2801work-wq.github.io/emi/assets/real_nhon_hoa_2.jpg" />
+  <meta property="og:url" content="https://anhtt2801work-wq.github.io/emi/" />
+  <meta property="og:type" content="website" />
   <meta name="description" content="Bài làm ứng tuyển TRANS-06 của Trần Tuấn Anh: rà soát dữ liệu công khai về EMI, chỉ ra vấn đề và đề xuất giải pháp." />
   <title>EMI: từ 105 lên 377 MW | Bài làm TRANS-06, Trần Tuấn Anh</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1421,6 +1426,12 @@
     .st-tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .st-tools button { text-align: left; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 15px 17px; cursor: pointer; }
     .st-tools b, .st-tools span { display: block; } .st-tools span { font-size: 0.9rem; color: var(--text-secondary); margin-top: 4px; }
+    .st-fixes article ol { padding-left: 18px; } .st-fixes article li { margin: 3px 0; } .st-fixes article > div { font-size: 0.94rem; }
+    .st-who { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .st-who button { flex: none; }
+    .st-judge > div { display: grid; grid-template-columns: 250px 1fr; gap: 20px; padding: 11px 0; border-bottom: 1px solid var(--border); }
+    .st-judge > div:last-child { border-bottom: 0; }
+    .st-judge dt { font-weight: 700; } .st-judge dd { max-width: 68ch; color: var(--text-secondary); }
     .st-foot { border-top: 1px solid var(--border); padding-top: 20px; display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
     .st-foot p { font-size: 1.05rem; font-weight: 600; } .st-foot div { display: flex; gap: 10px; }
     .st-progress { display: flex; gap: 5px; } .st-progress i { width: 34px; height: 5px; border-radius: 3px; background: var(--border-strong); } .st-progress i.on { background: var(--accent); }
@@ -1438,6 +1449,10 @@
       .story td:first-child { min-width: 130px; }
       .st-flow li:not(:last-child)::after { content: none; }
       .st-gaps { grid-template-columns: minmax(0, 1fr); }
+      .st-judge > div { grid-template-columns: 1fr; gap: 3px; }
+      .st-who { flex-direction: column; align-items: flex-start; gap: 14px; }
+      .st-jd thead { display: none; } .st-jd tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--border); }
+      .story .st-jd td { display: block; border: 0; padding: 3px 12px; }
     }
   </style>
 </head>
@@ -1503,8 +1518,12 @@
           <span class="ms">counter_4</span>
           <span class="nav-label">Bằng chứng</span>
         </button>
-        <button class="nav-item" data-tab="ch5" title="Lộ trình" aria-label="Lộ trình">
+        <button class="nav-item" data-tab="ch5" title="Năng lực" aria-label="Năng lực">
           <span class="ms">counter_5</span>
+          <span class="nav-label">Năng lực</span>
+        </button>
+        <button class="nav-item" data-tab="ch6" title="Lộ trình" aria-label="Lộ trình">
+          <span class="ms">counter_6</span>
           <span class="nav-label">Lộ trình</span>
         </button>
 
@@ -1544,6 +1563,7 @@
         <section id="tab-ch3" class="tab-panel story"></section>
         <section id="tab-ch4" class="tab-panel story"></section>
         <section id="tab-ch5" class="tab-panel story"></section>
+        <section id="tab-ch6" class="tab-panel story"></section>
         <section id="tab-tools" class="tab-panel story"></section>
 
         <!-- TAB 1: EXECUTIVE OVERVIEW -->
