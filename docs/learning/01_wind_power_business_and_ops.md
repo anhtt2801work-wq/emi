@@ -79,4 +79,4 @@ $$P = \frac{1}{2} \rho A v^3 C_p$$
 1. **EMI Investment JSC:** `https://emi.com.vn/vi/nhon-hoa-1/`, `https://emi.com.vn/vi/nhon-hoa-2/`, `https://emi.com.vn/solar-power/`
 2. **Vestas Wind Systems:** *LCA of Electricity Production from an onshore V150-4.2 MW Wind Plant* (`vestas.com`)
 3. **IEC 61400-26-1:2019:** *Availability for wind energy generation systems* (`https://webstore.iec.ch/en/publication/62548`)
-4. **IRENA & NREL:** *P50/P90 Analysis, Capacity Factor & LCOE* (`https://www.irena.org/`, `https://docs.nlr.gov/docs/fy12osti/54488.pdf`)
+4. **IRENA & NREL:** *P50/P90 Analysis, Capacity Factor & LCOE* (`https://www.irena.org/`, `https://www.osti.gov/biblio/1044455`)

@@ -3,6 +3,7 @@
 import json
 import random
 import sys
+import re
 import unittest
 from pathlib import Path
 
@@ -103,6 +104,21 @@ class PromptStaysAsSent(unittest.TestCase):
         for case in ai_benchmark.build_cases():
             self.assertNotIn("solar_rooftop_monthly", case["prompt"])
             self.assertNotIn("pipeline_projects_2026", case["prompt"])
+
+
+class Site(unittest.TestCase):
+    """Câu chuyện trên web: giọng trung lập và mọi nút đều dẫn tới trang có thật."""
+    STORY = (ROOT / "docs/data/story.js").read_text(encoding="utf-8")
+    INDEX = (ROOT / "docs/index.html").read_text(encoding="utf-8")
+
+    def test_neutral_voice(self):
+        for text in (self.STORY, (ROOT / "docs/brief.html").read_text(encoding="utf-8")):
+            self.assertEqual(re.findall(r"(?i)(?<!\w)(?:tôi|anh chị|bạn)(?!\w)", text), [])
+
+    def test_every_link_target_has_a_panel(self):
+        targets = set(re.findall(r"""data-go="(\w+)"|more\('(\w+)'""", self.STORY))
+        for target in {a or b for a, b in targets} | {"intro", "ch1", "ch2", "ch3", "ch4", "ch5", "ch6"}:
+            self.assertIn(f'id="tab-{target}"', self.INDEX)
 
 
 if __name__ == "__main__":

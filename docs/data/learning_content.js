@@ -109,7 +109,7 @@ window.EMI_LEARNING_CONTENT = {
       readTime: '~25 phút đọc',
       html: `
         <h5><span class="ms" style="font-size:18px;color:var(--accent);">hub</span>1. Bản đồ Thể chế Ngành điện Việt Nam &amp; Cơ chế Điều độ NSMO (VWEM)</h5>
-        <p>Để làm việc trong Ban Tái cơ cấu &amp; Chuyển đổi AI của một doanh nghiệp điện gió, bạn cần phân biệt rạch ròi vai trò của <strong>5 thực thể cốt lõi</strong> trong hệ thống điện Việt Nam hiện nay:</p>
+        <p>Để làm việc trong Ban Tái cơ cấu &amp; Chuyển đổi AI của một doanh nghiệp điện gió, cần phân biệt rạch ròi vai trò của <strong>5 thực thể cốt lõi</strong> trong hệ thống điện Việt Nam hiện nay:</p>
         <div class="table-wrap" style="margin-bottom:12px;">
           <table>
             <thead><tr><th>Đơn vị</th><th>Vai trò &amp; Quyền hạn chính</th><th>Điểm giao tiếp trực tiếp với EMI</th></tr></thead>
@@ -263,7 +263,7 @@ window.EMI_LEARNING_CONTENT = {
           1. <strong>Ẩn danh &amp; Tách dữ liệu mật:</strong> Tuyệt đối không đưa tên đối tác mật, giá hợp đồng nội bộ hay thông tin cá nhân vào prompt.<br/>
           2. <strong>Định nghĩa vai trò &amp; phạm vi:</strong> VD: <em>"Đóng vai chuyên viên kiểm toán dữ liệu điện gió; chỉ phân tích trên bảng dữ liệu giả lập 10 dòng mẫu sau..."</em><br/>
           3. <strong>Cấm suy đoán (Anti-Hallucination Constraint):</strong> Thêm câu bắt buộc: <em>"Nếu thiếu dữ liệu (NULL) hoặc không chắc chắn về văn bản pháp luật, hãy gắn cờ [CẦN XÁC MINH], tuyệt đối không tự điền số."</em><br/>
-          4. <strong>Yêu cầu xuất công thức kiểm chứng:</strong> <em>"Trình bày kèm công thức Excel (SUMIFS) hoặc truy vấn SQL để tôi tự kiểm chứng lại."</em><br/>
+          4. <strong>Yêu cầu xuất công thức kiểm chứng:</strong> <em>"Trình bày kèm công thức Excel (SUMIFS) hoặc truy vấn SQL để tự kiểm chứng lại."</em><br/>
           5. <strong>Kiểm chứng độc lập (Human-in-the-Loop):</strong> Chạy lại công thức trên Excel/SQLite và đối chiếu nguồn gốc (<code>emi.com.vn</code>, <code>chinhphu.vn</code>) trước khi gửi chuyên viên.
         </div>
 
@@ -375,12 +375,12 @@ window.EMI_LEARNING_CONTENT = {
       guide: 'Tài liệu chính hãng về đúng dòng tua-bin Vestas V150 lắp tại Nhơn Hòa 1 & 2 (thông số 100 MW, phát thải vòng đời CO2).',
     },
     {
-      title: 'P50/P90 Energy Yield Analysis Technical Report (PDF)',
+      title: 'P50/P90 Analysis for Solar Energy Systems (NREL, 2012)',
       org: 'NREL (National Renewable Energy Lab)',
       cat: 'Điện gió & NLTT',
       type: 'PDF',
-      url: 'https://docs.nlr.gov/docs/fy12osti/54488.pdf',
-      guide: 'Đọc phần định nghĩa xác suất vượt ngưỡng P50/P90 để hiểu cách ngân hàng thẩm định rủi ro sản lượng & DSCR.',
+      url: 'https://www.osti.gov/biblio/1044455',
+      guide: 'Bài viết về điện mặt trời, nhưng khái niệm dùng chung cho điện gió. Đọc phần định nghĩa xác suất vượt ngưỡng P50/P90 để hiểu cách ngân hàng thẩm định rủi ro sản lượng & DSCR.',
     },
     {
       title: 'Global Wind Atlas — Bản đồ Tốc độ Gió Tương tác Toàn cầu',
