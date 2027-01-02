@@ -18,11 +18,27 @@
     const B = window.EMI_AI_BENCHMARK;
     if (!B) return;
     const models = Object.keys(B.summary);
+    const BD = B.breakdown || {};
+    const shared = BD.shared_19;
+    const legalNote = BD.post_cutoff_legal ? BD.post_cutoff_legal.note : '';
     document.getElementById('benchKpis').innerHTML =
       models.map((m) => {
         const s = B.summary[m];
-        return kpi(esc(m), `${s.correct}/${s.total}`, `câu trả lời đúng · ${s.cases_run}/${B.case_count} câu hỏi đã chạy`, 'smart_toy');
-      }).join('');
+        const sh = shared && shared.models && shared.models[m];
+        const sub = sh
+          ? `Trên ${shared.count} câu chung: <strong>${sh.correct}/${sh.total} (${String(sh.accuracy_pct).replace('.', ',')}%)</strong> · Tổng ${s.cases_run}/${B.case_count} câu`
+          : `câu trả lời đúng · ${s.cases_run}/${B.case_count} câu hỏi đã chạy`;
+        return kpi(esc(m), `${s.correct}/${s.total}`, sub, 'smart_toy');
+      }).join('') +
+      (BD.post_cutoff_legal
+        ? kpi(
+            'Pháp lý sau mốc cắt (L2, L3)',
+            'Từ chối đúng',
+            esc(legalNote),
+            'policy',
+            'warn'
+          )
+        : '');
     document.getElementById('benchHead').innerHTML =
       `<tr><th>Mã</th><th>Câu hỏi</th><th>Đáp án kiểm chứng</th>${models.map((m) => `<th>${esc(m)}</th>`).join('')}</tr>`;
     let lastGroup = '';

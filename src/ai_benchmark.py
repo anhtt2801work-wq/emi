@@ -271,7 +271,58 @@ def cmd_grade() -> dict[str, Any]:
         }
         for m in models
     }
-    payload = {"case_count": len(cases), "summary": summary, "cases": results}
+    shared_ids = [r["id"] for r in results if all(r["models"][m]["total"] > 0 for m in models)]
+    data_sql_ids = [r["id"] for r in results if not r["id"].startswith("L")]
+    data_sql_shared_ids = [cid for cid in shared_ids if cid in data_sql_ids]
+    post_cutoff_ids = ["L2", "L3"]
+
+    def subset_stats(ids: list[str]) -> dict[str, dict[str, Any]]:
+        out: dict[str, dict[str, Any]] = {}
+        for m in models:
+            sub = [r["models"][m] for r in results if r["id"] in ids]
+            c = sum(x["correct"] for x in sub)
+            t = sum(x["total"] for x in sub)
+            out[m] = {
+                "correct": c,
+                "total": t,
+                "cases_run": sum(x["total"] > 0 for x in sub),
+                "accuracy_pct": round(100.0 * c / t, 1) if t else 0.0,
+            }
+        return out
+
+    def case_pair(cid: str) -> dict[str, Any]:
+        rec = next(r for r in results if r["id"] == cid)
+        return {
+            m: {
+                "correct": rec["models"][m]["correct"],
+                "total": rec["models"][m]["total"],
+                "verdicts": [x["verdict"] for x in rec["models"][m]["runs"]],
+            }
+            for m in models
+        }
+
+    breakdown = {
+        "shared_19": {"case_ids": shared_ids, "count": len(shared_ids), "models": subset_stats(shared_ids)},
+        "data_sql_17": {"case_ids": data_sql_ids, "count": len(data_sql_ids), "models": subset_stats(data_sql_ids)},
+        "data_sql_shared_15": {
+            "case_ids": data_sql_shared_ids,
+            "count": len(data_sql_shared_ids),
+            "models": subset_stats(data_sql_shared_ids),
+        },
+        "post_cutoff_legal": {
+            "case_ids": post_cutoff_ids,
+            "count": len(post_cutoff_ids),
+            "note": "Hai câu hỏi số hiệu nghị định DPPA giai đoạn 2025–2026 nằm sau mốc cắt dữ liệu huấn luyện; cả hai mô hình đều trả về null (từ chối trả lời an toàn thay vì bịa số hiệu).",
+            "models": subset_stats(post_cutoff_ids),
+        },
+        "schema_ablation": {
+            "S1": case_pair("S1"),
+            "D1": case_pair("D1"),
+            "S6": case_pair("S6"),
+            "D6": case_pair("D6"),
+        },
+    }
+    payload = {"case_count": len(cases), "summary": summary, "breakdown": breakdown, "cases": results}
     (OUT / "results.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     WEB_JS.write_text(f"window.EMI_AI_BENCHMARK = {json.dumps(payload, ensure_ascii=False, indent=1)};\n", encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=2))

@@ -172,7 +172,11 @@ def reconcile(facts: list[dict[str, Any]]) -> list[dict[str, Any]]:
     rows = []
     for (entity, field), items in groups.items():
         values = [i["value"] for i in items]
-        agree = all(same(field, values[0], v) for v in values)
+        agree = all(
+            same(field, a, b)
+            for idx, a in enumerate(values)
+            for b in values[idx + 1 :]
+        )
         sources = {i["source_id"] for i in items}
         status = "MÂU THUẪN" if not agree else ("KHỚP" if len(sources) > 1 else "MỘT NGUỒN")
         rows.append({"entity": entity, "field": field, "status": status, "items": sorted(items, key=lambda i: i["source_id"])})

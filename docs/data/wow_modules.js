@@ -62,7 +62,7 @@
       mw: '188 MW · 3.212 tỷ VNĐ',
       loc: 'Xã Ia Le, Huyện Chư Pưh, Gia Lai',
       coords: [13.520, 108.015],
-      specs: 'Duyệt NĐT 04/2026 (~275 ha · ~345.715 MWh/năm) · Nhơn Hòa 1A tích hợp pin lưu trữ BESS · Kế hoạch khởi công 11/2026',
+      specs: 'Duyệt NĐT 04/2026 (~275 ha · ~345.715 MWh/năm) · QĐ 2946/QĐ-BCT (05/11/2026): không BESS 1.293,17 đ/kWh · có BESS 1.469,90 đ/kWh · QĐ Gia Lai (NH1A) nêu mốc rà soát 12 tháng',
       img: './assets/real_chu_se_solar.jpg',
     },
     {
@@ -72,7 +72,7 @@
       mw: '84 MW · 3.398 tỷ VNĐ',
       loc: 'Xã Ia Le & Chư Pưh, Gia Lai',
       coords: [13.560, 108.095],
-      specs: 'NH3 (42 MW · 1.720 tỷ) & NH4 (42 MW · 1.678 tỷ, SPV 340 tỷ tách 05/2026) · 20% VCSH / 80% vay · COD 2028 (kế hoạch)',
+      specs: 'NH3 (42 MW · 1.720 tỷ) & NH4 (42 MW · 1.678 tỷ · 27,3 ha, SPV 340 tỷ: EMI 25% · NH1 40% · NH2 35%) · QĐ 2945/QĐ-BCT (05/11/2026): trần 1.893,61 đ/kWh',
       img: './assets/real_nhon_hoa_2.jpg',
     },
   ];
@@ -167,7 +167,7 @@
       fx: 25000,
       bessRecPct: 0,
       fitUsdKwh: 0.085,
-      opexBillionVnd: 94.0, // ~13.5% baseline OPEX for 100 MW fleet
+      opexBillionVnd: 94.0, // 43,94 tỷ O&M kỹ thuật trực tiếp (khớp SQLite DB) + ~50,06 tỷ bảo hiểm, thuê đất, quản lý SPV & dự phòng (~13,5% DT)
       debtServiceBillionVnd: 445.0, // Representative 100 MW project finance annual P+I
       co2Factor: 0.7711,
       bessRte: 0.86,
@@ -469,6 +469,65 @@
 
     dlCleanBtn.addEventListener('click', () => downloadCsv(lastCleanRows, 'emi_windops_clean_output.csv'));
     dlAuditBtn.addEventListener('click', () => downloadCsv(lastAuditRows, 'emi_windops_audit_log.csv'));
+
+    window._EMI_DEMO_AUDITOR = {
+      getRows: () => DEMO_DIRTY_ROWS.slice(),
+      evaluate: (rows) => {
+        const clean = [];
+        const audit = [];
+        const seen = new Set();
+        let rawSum = 0;
+        rows.forEach((r, idx) => {
+          const rowNum = idx + 2;
+          const recId = String(r.record_id || `ROW-${rowNum}`);
+          const rawNetNum = Number(r.net_generation_mwh);
+          if (!Number.isNaN(rawNetNum) && r.net_generation_mwh !== '' && r.net_generation_mwh != null) rawSum += rawNetNum;
+          const dRes = parseDate(r.date);
+          const origTid = r.turbine_id == null ? '' : String(r.turbine_id);
+          const normTid = origTid.trim().toUpperCase().replace(/_/g, '-');
+          if (!dRes.val || !VALID_TURBINES.has(normTid)) {
+            audit.push({ row: rowNum, record_id: recId, rule: 'INVALID_ASSET_OR_DATE', severity: 'HIGH', raw: !dRes.val ? String(r.date) : origTid, action: 'Cách ly' });
+            return;
+          }
+          const origReason = r.downtime_reason == null ? '' : String(r.downtime_reason);
+          const normReason = CANON_REASONS[origReason.trim().toLowerCase()] || origReason.trim();
+          if (dRes.changed) audit.push({ row: rowNum, record_id: recId, rule: 'FORMAT_INCONSISTENCY', severity: 'LOW', raw: String(r.date), action: `→ ${dRes.val}` });
+          if (normTid !== origTid) audit.push({ row: rowNum, record_id: recId, rule: 'FORMAT_INCONSISTENCY', severity: 'LOW', raw: origTid, action: `→ ${normTid}` });
+          if (normReason !== origReason) audit.push({ row: rowNum, record_id: recId, rule: 'FORMAT_INCONSISTENCY', severity: 'LOW', raw: origReason, action: `→ ${normReason}` });
+          const key = `${dRes.val}|${normTid}`;
+          if (seen.has(key)) {
+            audit.push({ row: rowNum, record_id: recId, rule: 'DUPLICATE_RECORD', severity: 'HIGH', raw: key, action: 'Loại trùng' });
+            return;
+          }
+          const toNum = (v) => (v === '' || v == null || Number.isNaN(Number(v)) ? null : Number(v));
+          const wind = toNum(r.avg_wind_speed_ms), gross = toNum(r.gross_potential_mwh), avail = toNum(r.availability_pct), curt = toNum(r.curtailment_mwh);
+          let net = toNum(r.net_generation_mwh);
+          if (wind === null || gross === null || avail === null || curt === null || net === null) {
+            audit.push({ row: rowNum, record_id: recId, rule: 'MISSING_VALUE', severity: 'MEDIUM', raw: 'NULL', action: 'Cách ly (không bịa số)' });
+            return;
+          }
+          if (net > 100.8) {
+            const conv = Math.round((net / 1000) * 100) / 100;
+            if (conv >= 0 && conv <= Math.max(gross * 1.05, 100.8)) {
+              audit.push({ row: rowNum, record_id: recId, rule: 'UNIT_MISMATCH_KWH', severity: 'CRITICAL', raw: `${fmt(net, 0)} kWh`, action: `→ ${conv} MWh` });
+              net = conv;
+            }
+          }
+          if (net < 0 || net > 100.8 || avail < 0 || avail > 100 || wind < 0 || wind > 35) {
+            audit.push({ row: rowNum, record_id: recId, rule: 'PHYSICAL_IMPOSSIBILITY', severity: 'HIGH', raw: `net=${net}, avail=${avail}%, wind=${wind}`, action: 'Cách ly' });
+            return;
+          }
+          if (net + curt > gross * 1.02 + 0.5) {
+            audit.push({ row: rowNum, record_id: recId, rule: 'RECONCILIATION_MISMATCH', severity: 'HIGH', raw: `${fmt(net + curt, 1)} > ${fmt(gross, 1)}`, action: 'Cách ly' });
+            return;
+          }
+          seen.add(key);
+          clean.push({ ...r, date: dRes.val, turbine_id: normTid, net_generation_mwh: net, downtime_reason: normReason });
+        });
+        const cleanSum = clean.reduce((s, x) => s + x.net_generation_mwh, 0);
+        return { rawCount: rows.length, cleanCount: clean.length, audit, rawSum, cleanSum };
+      },
+    };
   }
 
   window.EMI_WOW = {
@@ -481,5 +540,8 @@
       if (emiMap) setTimeout(() => emiMap.invalidateSize(), 120);
     },
     updateMapTheme: updateEmiMapTheme,
+    runInlineDemo() {
+      return window._EMI_DEMO_AUDITOR ? window._EMI_DEMO_AUDITOR.evaluate(window._EMI_DEMO_AUDITOR.getRows()) : null;
+    },
   };
 })();

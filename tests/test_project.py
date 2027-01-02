@@ -121,5 +121,43 @@ class Site(unittest.TestCase):
             self.assertIn(f'id="tab-{target}"', self.INDEX)
 
 
+class DataConsistencyAndBrief(unittest.TestCase):
+    def test_reconcile_checks_all_pairs(self):
+        facts = [
+            {"source_id": "A", "entity": "TOAN_BO", "field": "investment_bn_vnd", "value": 100.0},
+            {"source_id": "B", "entity": "TOAN_BO", "field": "investment_bn_vnd", "value": 102.0},
+            {"source_id": "C", "entity": "TOAN_BO", "field": "investment_bn_vnd", "value": 104.5},
+        ]
+        # Pair (102, 100) <= 2.5% and (104.5, 102) <= 2.5%, but (100, 104.5) > 2.5%!
+        res = tracker.reconcile(facts)
+        self.assertEqual(res[0]["status"], "MÂU THUẪN")
+
+    def test_no_95_percent_spv_typo(self):
+        bad = "EMI 25%, NH1 35%, NH2 35%"
+        for folder in ("src", "reports"):
+            for p in (ROOT / folder).rglob("*"):
+                if p.suffix in {".py", ".md", ".csv"} and p.is_file():
+                    self.assertNotIn(bad, p.read_text(encoding="utf-8"), str(p))
+        for p in (ROOT / "docs").rglob("*"):
+            if p.suffix in {".html", ".js", ".md"} and p.is_file():
+                self.assertNotIn(bad, p.read_text(encoding="utf-8"), str(p))
+
+    def test_kpi_template_meets_jd_threshold(self):
+        wb = openpyxl.load_workbook(ROOT / "docs/templates/EMI_TRANS06_Standard_Templates.xlsx", data_only=False)
+        ws = wb["BM04_Theo_Doi_KPI_Thuc_Tap"]
+        statuses = [ws.cell(r, 7).value for r in range(5, 13)]
+        self.assertEqual(len(statuses), 8)
+        ratio = sum(1 for s in statuses if s == "Hoàn thành") / len(statuses)
+        self.assertGreaterEqual(ratio, 0.9)
+
+    def test_brief_pdf_is_single_page(self):
+        pdf = ROOT / "docs/brief.pdf"
+        self.assertTrue(pdf.exists())
+        raw = pdf.read_bytes()
+        self.assertGreater(len(raw), 20_000)
+        pages = len(re.findall(rb"/Type\s*/Page(?!\w)", raw))
+        self.assertEqual(pages, 1, f"Expected 1-page PDF, found {pages} pages")
+
+
 if __name__ == "__main__":
     unittest.main()

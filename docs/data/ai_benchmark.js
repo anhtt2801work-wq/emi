@@ -12,6 +12,212 @@ window.EMI_AI_BENCHMARK = {
    "cases_run": 21
   }
  },
+ "breakdown": {
+  "shared_19": {
+   "case_ids": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "D1",
+    "D4",
+    "D6",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "K3"
+   ],
+   "count": 19,
+   "models": {
+    "gemini-3-flash-preview": {
+     "correct": 14,
+     "total": 19,
+     "cases_run": 19,
+     "accuracy_pct": 73.7
+    },
+    "gemini-3.5-flash-lite": {
+     "correct": 30,
+     "total": 57,
+     "cases_run": 19,
+     "accuracy_pct": 52.6
+    }
+   }
+  },
+  "data_sql_17": {
+   "case_ids": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "D1",
+    "D4",
+    "D6",
+    "K1",
+    "K2",
+    "K3"
+   ],
+   "count": 17,
+   "models": {
+    "gemini-3-flash-preview": {
+     "correct": 12,
+     "total": 15,
+     "cases_run": 15,
+     "accuracy_pct": 80.0
+    },
+    "gemini-3.5-flash-lite": {
+     "correct": 27,
+     "total": 51,
+     "cases_run": 17,
+     "accuracy_pct": 52.9
+    }
+   }
+  },
+  "data_sql_shared_15": {
+   "case_ids": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "D1",
+    "D4",
+    "D6",
+    "K3"
+   ],
+   "count": 15,
+   "models": {
+    "gemini-3-flash-preview": {
+     "correct": 12,
+     "total": 15,
+     "cases_run": 15,
+     "accuracy_pct": 80.0
+    },
+    "gemini-3.5-flash-lite": {
+     "correct": 24,
+     "total": 45,
+     "cases_run": 15,
+     "accuracy_pct": 53.3
+    }
+   }
+  },
+  "post_cutoff_legal": {
+   "case_ids": [
+    "L2",
+    "L3"
+   ],
+   "count": 2,
+   "note": "Hai câu hỏi số hiệu nghị định DPPA giai đoạn 2025–2026 nằm sau mốc cắt dữ liệu huấn luyện; cả hai mô hình đều trả về null (từ chối trả lời an toàn thay vì bịa số hiệu).",
+   "models": {
+    "gemini-3-flash-preview": {
+     "correct": 0,
+     "total": 2,
+     "cases_run": 2,
+     "accuracy_pct": 0.0
+    },
+    "gemini-3.5-flash-lite": {
+     "correct": 0,
+     "total": 6,
+     "cases_run": 2,
+     "accuracy_pct": 0.0
+    }
+   }
+  },
+  "schema_ablation": {
+   "S1": {
+    "gemini-3-flash-preview": {
+     "correct": 1,
+     "total": 1,
+     "verdicts": [
+      "ĐÚNG"
+     ]
+    },
+    "gemini-3.5-flash-lite": {
+     "correct": 0,
+     "total": 3,
+     "verdicts": [
+      "SAI",
+      "SAI",
+      "SAI"
+     ]
+    }
+   },
+   "D1": {
+    "gemini-3-flash-preview": {
+     "correct": 1,
+     "total": 1,
+     "verdicts": [
+      "ĐÚNG"
+     ]
+    },
+    "gemini-3.5-flash-lite": {
+     "correct": 0,
+     "total": 3,
+     "verdicts": [
+      "SAI",
+      "SAI",
+      "SAI"
+     ]
+    }
+   },
+   "S6": {
+    "gemini-3-flash-preview": {
+     "correct": 0,
+     "total": 1,
+     "verdicts": [
+      "SAI"
+     ]
+    },
+    "gemini-3.5-flash-lite": {
+     "correct": 0,
+     "total": 3,
+     "verdicts": [
+      "SAI",
+      "LỖI ĐỊNH DẠNG",
+      "LỖI ĐỊNH DẠNG"
+     ]
+    }
+   },
+   "D6": {
+    "gemini-3-flash-preview": {
+     "correct": 1,
+     "total": 1,
+     "verdicts": [
+      "ĐÚNG"
+     ]
+    },
+    "gemini-3.5-flash-lite": {
+     "correct": 3,
+     "total": 3,
+     "verdicts": [
+      "ĐÚNG",
+      "ĐÚNG",
+      "ĐÚNG"
+     ]
+    }
+   }
+  }
+ },
  "cases": [
   {
    "id": "T1",

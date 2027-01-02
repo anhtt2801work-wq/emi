@@ -103,7 +103,7 @@ window.EMI_PROJECTS = {
      "source_id": "VNX"
     }
    ],
-   "note": "Đã làm rõ: tin 16–17/4/2026 chỉ nêu 4 dự án; Nhơn Hòa 4 là dự án thứ năm. Vietstock (28/5/2026) ghi cùng liên danh được chấp thuận ngày 15/4/2026 và dự án được giao cho Công ty Nhơn Hòa Thịnh Vượng ngày 21/5/2026. Bài này nằm ngoài 5 bài đã đưa cho AI; nên đối chiếu số quyết định với văn bản gốc.",
+   "note": "Đã làm rõ: tin 16–17/4/2026 chỉ nêu 4 dự án; Nhơn Hòa 4 (27,3 ha, 1.678 tỷ) là dự án thứ năm. Vietstock (28/5/2026) và Nhà Đầu Tư (31/5/2026) ghi SPV CTCP Năng lượng Gió Nhơn Hòa Thịnh Vượng (vốn điều lệ 340 tỷ: EMI 25% [85 tỷ], Điện gió Nhơn Hòa 1 40% [136 tỷ], Năng lượng Nhơn Hòa 2 35% [119 tỷ]). Đối với ĐMT Nhơn Hòa 1A + BESS, văn bản QĐ gốc UBND tỉnh Gia Lai (gialai.dcs.vn/DocFile/Document/file_17751993761.pdf, căn cứ QĐ 243/QĐ-UBND ngày 16/01/2026) quy định xem xét chấm dứt sau 12 tháng nếu không triển khai theo tiến độ đăng ký; 4 dự án còn lại cần đối chiếu QĐ gốc tương ứng.",
    "cause": "source"
   },
   {

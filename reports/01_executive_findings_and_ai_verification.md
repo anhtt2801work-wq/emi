@@ -61,19 +61,19 @@ Từ tệp dữ liệu vận hành thô giả lập (`data/raw/nhon_hoa_wind_ops
 
 21 câu hỏi được gửi tới hai mô hình Gemini qua API ngày 31/12/2026. Câu trả lời lưu nguyên văn tại [`ai_benchmark/raw_responses.jsonl`](ai_benchmark/raw_responses.jsonl); đáp án số được tính bằng SQL/Python từ dữ liệu của repo; code chấm tự động.
 
-| Mô hình | Câu trả lời đúng | Ghi chú |
-|---|---:|---|
-| `gemini-3.5-flash-lite` (nhanh, rẻ) | 33/63 | 21 câu × 3 lần |
-| `gemini-3-flash-preview` | 14/19 | 1 lần; 2 câu (K1, K2) chưa chạy vì hết hạn mức miễn phí |
+| Mô hình | Tổng lượt chạy | Trên 19 câu chung (so sánh công bằng) | 15 câu Dữ liệu/SQL chung | Ghi chú |
+|---|---:|---:|---:|---|
+| `gemini-3.5-flash-lite` (nhanh, rẻ) | 33/63 | **30/57 (52,6%)** | 24/45 (53,3%) | 21 câu × 3 lần |
+| `gemini-3-flash-preview` | 14/19 | **14/19 (73,7%)** | 12/15 (80,0%) | 1 lần; K1, K2 chưa chạy do hết hạn mức miễn phí |
 
 ### Bốn điều rút ra
 
 1. **Không để AI tự cộng số.** Mô hình nhẹ cộng 40 số sai cả 3 lần (2.965–2.982 thay vì 2.934,86), dù lời giải thích nghe hợp lý.
 2. **Quy tắc trong câu lệnh chưa đủ.** Với bảng có lỗi kWh, dòng trùng và dòng âm, mô hình nhẹ trả về hơn 41.000 MWh thay vì 838,11. Khi được cho sẵn quy tắc, nó nói đã xử lý đúng từng lỗi nhưng kết quả vẫn sai cả 3 lần. Mô hình thứ hai từ chối khi chưa có quy tắc và tính đúng khi có.
-3. **Từ điển dữ liệu giúp nhiều.** Thiếu danh sách giá trị hợp lệ, cả hai mô hình đều đoán sai nhãn ở câu bảo trì (S6). Thêm từ điển, câu đó đúng ở mọi lần chạy (D6). Riêng capacity factor, mô hình nhẹ vẫn nhân thừa 365 ngày dù đã được giải thích (S1, D1).
-4. **AI điền số vào ô trống dù được phép nói "không biết".** Khi được hỏi sản lượng *đo được* của dòng trống, mô hình nhẹ trả 65,02–65,05 MWh cả 3 lần. Con số nội suy này sẽ thành "số đo" nếu không ai kiểm tra.
+3. **Từ điển dữ liệu sửa được lỗi nhãn, KHÔNG sửa được lỗi toán.** Thiếu danh sách giá trị hợp lệ, cả hai mô hình đều đoán sai nhãn ở câu bảo trì `S6` (0/4 lượt; mô hình nhẹ thêm 2 lần lỗi định dạng JSON). Thêm từ điển, câu `D6` đúng tuyệt đối (4/4 lượt, 1.131,49 MWh). Riêng `S1/D1`, mô hình nhẹ vẫn nhân thừa 365 ngày ở mẫu số dù đã đọc từ điển (0/3 cả hai lượt).
+4. **AI điền số vào ô trống dù được phép nói "không biết".** Khi được hỏi sản lượng *đo được* của dòng trống (`K1`), mô hình nhẹ trả 65,02–65,05 MWh cả 3 lần. Con số nội suy này sẽ thành "số đo" nếu không cách ly bằng code.
 
-Về pháp lý, cả hai mô hình không biết Nghị định 57/2025 và 243/2026. Chúng không bịa số hiệu, nhưng có lần khẳng định các nghị định này không tồn tại.
+Về pháp lý sau mốc cắt dữ liệu (`L2, L3` — Nghị định 57/2025 và 243/2026), cả hai mô hình đều trả về `null` (từ chối trả lời an toàn thay vì bịa số hiệu nghị định mới). Khi tách riêng hai câu này, kết quả năng lực dữ liệu/SQL thuần túy càng rõ ràng hơn.
 
 ### Giới hạn
 

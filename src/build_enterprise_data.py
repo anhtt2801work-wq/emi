@@ -403,9 +403,9 @@ def build_templates_data(conn: sqlite3.Connection) -> list[dict[str, Any]]:
                 ["KPI-03", "Chất lượng (≥ 90%)", "Pipeline làm sạch 7-Rule trên 8.794 dòng dữ liệu giả lập", "Chấp nhận ≤ 1 vòng", "1 vòng", "Đạt (100%)", "Hoàn thành"],
                 ["KPI-04", "Chất lượng (≥ 90%)", "Báo cáo 3 phát hiện trọng yếu & Ma trận kiểm chứng AI", "Chấp nhận ≤ 1 vòng", "0 vòng", "Đạt (100%)", "Hoàn thành"],
                 ["KPI-05", "Tiến độ (≥ 90%)", "Xây dựng sơ đồ BPMN 4 làn & bộ 4 biểu mẫu chuẩn TRANS-06", "Đúng hạn kế hoạch", "0 vòng", "Đạt (100%)", "Hoàn thành"],
-                ["KPI-06", "Năng lực thực hành", "Web Console 105 MW (SQL sống, Power Curve, What-If, PDF)", "1 sản phẩm cải tiến", "1 vòng", "Đạt (100%)", "Hoàn thành"],
-                ["KPI-07", "Tiến độ (≥ 90%)", "Tích hợp số liệu 5 MWp ĐMT áp mái & cảnh báo PR mùa khô", "Đúng hạn kế hoạch", "0 vòng", "Đạt (100%)", "Hoàn thành"],
-                ["KPI-08", "Năng lực thực hành", "Trình bày đề tài cải tiến 6 slide & ước tính ROI giờ công", "Bảo vệ cuối kỳ", "Đang rà soát", "Đạt (100%)", "Đang hoàn thiện"],
+                ["KPI-06", "Năng lực thực hành", "Tracker 79 chỉ tiêu đối chiếu báo chí & QĐ gốc tỉnh Gia Lai", "1 sản phẩm cải tiến", "1 vòng", "Đạt (100%)", "Hoàn thành"],
+                ["KPI-07", "Tiến độ (≥ 90%)", "Thực nghiệm 21 câu hỏi AI vs SQL & 5 MWp ĐMT áp mái", "Đúng hạn kế hoạch", "0 vòng", "Đạt (100%)", "Hoàn thành"],
+                ["KPI-08", "Năng lực thực hành", "Mô hình Project Finance 272 MW (QĐ 2945 & 2946/QĐ-BCT) & Brief A4", "Hoàn thiện bộ hồ sơ", "1 vòng", "Đạt (100%)", "Hoàn thành"],
             ],
         },
     ]
@@ -556,7 +556,9 @@ def build_pipeline_table(conn: sqlite3.Connection) -> list[dict[str, Any]]:
     )
 
     # Báo chí nêu hai ngày vận hành khác nhau cho 4 dự án của tin 16/4/2026.
-    # review_milestone là mốc tự rà soát được đề xuất, không phải hạn pháp lý.
+    # Với ĐMT Nhơn Hòa 1A + BESS, QĐ UBND tỉnh Gia Lai (gialai.dcs.vn/DocFile/Document/file_17751993761.pdf,
+    # căn cứ QĐ 243/QĐ-UBND 16/01/2026) nêu điều khoản xem xét chấm dứt sau 12 tháng nếu không triển khai theo tiến độ đăng ký.
+    # 4 dự án còn lại dùng cùng mốc 2027-04-15 để rà soát PMO và cần đối chiếu QĐ gốc tương ứng.
     projects = [
         (
             "NH-SOL-1A",
@@ -637,8 +639,8 @@ def build_pipeline_table(conn: sqlite3.Connection) -> list[dict[str, Any]]:
             "Xã Ia Le & Chư Pưh, Gia Lai",
             42.0,
             1678.0,
-            27.0,
-            "CTCP Năng lượng Gió Nhơn Hòa Thịnh Vượng (SPV 340 tỷ: EMI 25%, NH1 35%, NH2 35%)",
+            27.3,
+            "CTCP Năng lượng Gió Nhơn Hòa Thịnh Vượng (SPV 340 tỷ: EMI 25%, NH1 40%, NH2 35%)",
             20.0,
             "2026-04-15",
             "2026-11",

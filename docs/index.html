@@ -1454,6 +1454,33 @@
       .st-jd thead { display: none; } .st-jd tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--border); }
       .story .st-jd td { display: block; border: 0; padding: 3px 12px; }
     }
+    .st-widget { background: var(--surface); border: 1px solid var(--border-strong); border-left: 4px solid var(--accent); border-radius: var(--radius-md); padding: 18px 20px; margin: 18px 0 24px; }
+    .st-widget-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+    .st-widget-head h3 { font-size: 1.02rem; color: var(--text); margin: 2px 0 0; }
+    .st-w-kicker { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); }
+    .st-w-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .st-w-btn { font: inherit; font-size: 0.84rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface-variant); color: var(--text); cursor: pointer; transition: all 0.15s; }
+    .st-w-btn:hover { border-color: var(--accent); }
+    .st-w-btn.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .st-pf-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
+    .st-pf-box { background: var(--surface-variant); border-radius: var(--radius-sm); padding: 10px 12px; }
+    .st-pf-box span { display: block; font-size: 0.76rem; color: var(--text-secondary); }
+    .st-pf-box strong { display: block; font: 800 1.2rem/1.25 'Plus Jakarta Sans', sans-serif; color: var(--text); margin-top: 2px; }
+    .st-pf-box small { display: block; font-size: 0.73rem; color: var(--text-muted); margin-top: 2px; }
+    .st-doc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .st-doc-col { background: var(--surface-variant); border-radius: var(--radius-sm); padding: 12px 14px; font-size: 0.9rem; }
+    .st-doc-col h4 { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); margin-bottom: 6px; }
+    .st-pre { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; font: 0.79rem/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-x: auto; white-space: pre-wrap; word-break: break-word; margin-top: 6px; }
+    .st-bridge { background: var(--surface-variant); border-left: 3px solid var(--accent); border-radius: var(--radius-sm); padding: 14px 16px; margin-top: 10px; font-size: 0.93rem; color: var(--text-secondary); }
+    .st-bridge strong { color: var(--text); }
+    .st-role-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
+    .st-role-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; font-size: 0.9rem; }
+    .st-role-card h4 { font-size: 0.88rem; margin-bottom: 6px; color: var(--text); }
+    .st-w-note { font-size: 0.83rem; color: var(--text-secondary); margin-top: 8px; }
+    .st-mini-audit-wrap { margin-top: 12px; }
+    @media (max-width: 900px) {
+      .st-pf-grid, .st-doc-grid, .st-role-grid { grid-template-columns: minmax(0, 1fr); }
+    }
   </style>
 </head>
 <body>
@@ -1666,6 +1693,7 @@
           </div>
 
           <!-- WOW #1: CENTRAL HIGHLANDS 377 MW EMI ASSET MAP -->
+          <div id="overviewMapSlot">
           <div class="card">
             <div class="card-header">
               <div>
@@ -1683,6 +1711,7 @@
               <button type="button" class="chip" data-fly="dt12">ĐMT Đắk Tô (2 MW)</button>
             </div>
             <div id="emiAssetMap"></div>
+          </div>
           </div>
 
           <!-- WOW #2: FINANCIAL & OPERATIONAL WHAT-IF SIMULATOR -->
@@ -1734,7 +1763,8 @@
                 <div class="sim-hint">% sản lượng cắt giảm được tích pin LFP phát bù giờ khác</div>
               </div>
             </div>
-            <div class="kpi-grid" id="simOutputGrid" style="margin-bottom:0;"></div>
+            <div class="kpi-grid" id="simOutputGrid" style="margin-bottom:8px;"></div>
+            <div class="sim-hint" style="margin-top:4px;"><strong>Ghi chú OPEX 100 MW:</strong> 94,0 tỷ VNĐ/năm gồm <strong>43,94 tỷ O&amp;M kỹ thuật trực tiếp</strong> (khớp SQLite DB <code>om_cost_million_vnd</code>) + <strong>~50,06 tỷ</strong> bảo hiểm tài sản, thuê đất, quản lý SPV và dự phòng thiết bị (~13,5% doanh thu).</div>
           </div>
         </section>
 
@@ -2042,16 +2072,16 @@
         <section id="tab-capstone" class="tab-panel">
           <div class="case-hero">
             <div>
-              <button type="button" class="topbar-btn" id="exportBriefBtn" style="float:right;">Bản in case study</button>
-              <span class="pill ok" style="background:#ccfbf1;color:#063536;">Nghiên cứu Chuyên sâu Nguồn Công khai · 30/12/2026</span>
+              <a class="topbar-btn" href="./brief.pdf" target="_blank" rel="noopener" style="float:right;">Tải bản tóm tắt 1 trang PDF</a>
+              <span class="pill ok" style="background:#ccfbf1;color:#063536;">Nguồn Công khai &amp; Khung giá BCT 11/2026 · 02/01/2027</span>
               <h2>Case study: EMI tăng từ 105 MW lên 377 MW, dữ liệu và AI hỗ trợ ở đâu?</h2>
-              <p>Phân tích thực trạng hệ sinh thái <strong>CTCP Đầu tư EMI – NH1 – NH2 – SPV Nhơn Hòa Thịnh Vượng</strong> trước làn sóng 5 dự án mới (~6.610 tỷ VNĐ tại Gia Lai, QĐ 04–05/2026), đặt 4 giả thuyết về khó khăn và đề xuất giải pháp Tái cơ cấu Dữ liệu &amp; AI Có kiểm soát đúng phạm vi TRANS-06.</p>
+              <p>Phân tích hệ sinh thái <strong>CTCP Đầu tư EMI – NH1 – NH2 – SPV Nhơn Hòa Thịnh Vượng (25%–40%–35%)</strong> trước làn sóng 5 dự án mới (~6.610 tỷ VNĐ tại Gia Lai, QĐ 04–05/2026), đặt 4 giả thuyết về khó khăn và đề xuất mô hình Project Finance CFADS/DSCR theo QĐ 2945 &amp; 2946/QĐ-BCT.</p>
             </div>
             <div class="case-stat-row">
               <div class="case-stat"><span>Vận hành → Tổng</span><strong>105 → 377 MW</strong></div>
               <div class="case-stat"><span>CAPEX Pipeline</span><strong>~6.610 tỷ</strong></div>
-              <div class="case-stat"><span>Khởi công (kế hoạch)</span><strong>11/2026</strong></div>
-              <div class="case-stat"><span>Đòn bẩy vay</span><strong>80% Nợ</strong></div>
+              <div class="case-stat"><span>Trần gió / ĐMT (11/2026)</span><strong>1.894 / 1.293 đ</strong></div>
+              <div class="case-stat"><span>Đòn bẩy vay</span><strong>80% · 15 năm</strong></div>
             </div>
           </div>
 
@@ -2059,7 +2089,7 @@
             <div class="card-header">
               <div>
                 <div class="card-title"><span class="ms" style="color:var(--accent);">troubleshoot</span>A. Bốn giả thuyết cần kiểm chứng với EMI (2026–2028)</div>
-                <div class="card-desc">Suy luận của ứng viên từ dữ kiện công khai, chưa được EMI xác nhận</div>
+                <div class="card-desc">Suy luận của ứng viên từ dữ kiện công khai (báo chí, QĐ gốc Gia Lai NH1A, QĐ 2945 &amp; 2946/QĐ-BCT), chưa được EMI xác nhận</div>
               </div>
               <span class="wow-badge"><span class="ms" style="font-size:14px;">analytics</span>4 giả thuyết</span>
             </div>
@@ -2070,7 +2100,7 @@
             <div class="card-header">
               <div>
                 <div class="card-title"><span class="ms" style="color:var(--accent);">timeline</span>B. Quản trị Đa SPV &amp; Bảng theo dõi Tiến độ (5 Dự án · 272 MW)</div>
-                <div class="card-desc">Tổng hợp từ báo chí tháng 4–5/2026. Các báo nêu ngày vận hành khác nhau (02/2028 hoặc 08/2028), cần đối chiếu quyết định gốc — lưu trực tiếp trong bảng SQLite <code>pipeline_projects_2026</code></div>
+                <div class="card-desc">Tổng hợp từ báo chí tháng 4–5/2026 (NH4: 27,3 ha; SPV 340 tỷ: EMI 25% · NH1 40% · NH2 35%). Các báo nêu ngày vận hành khác nhau (02/2028 hoặc 08/2028) — lưu trong SQLite <code>pipeline_projects_2026</code></div>
               </div>
             </div>
             <div class="chip-row" id="pmoFilterChips" style="margin-bottom:12px;">
@@ -2091,45 +2121,46 @@
           <div class="card">
             <div class="card-header">
               <div>
-                <div class="card-title"><span class="ms" style="color:var(--accent);">calculate</span>C. Bộ Stress-Test Tài chính 272 MW Mới (Hậu FIT · BESS · Đòn bẩy Nợ 80%)</div>
-                <div class="card-desc">Mô phỏng nhạy cảm Giá PPA/DPPA, Lãi suất vay 12 năm, Cắt giảm lưới, BESS Nhơn Hòa 1A &amp; Trễ tiến độ COD lên DSCR và Doanh thu hợp nhất 377 MW (Simulated Model)</div>
+                <div class="card-title"><span class="ms" style="color:var(--accent);">calculate</span>C. Mô hình Project Finance 272 MW (QĐ 2945 &amp; 2946/QĐ-BCT 05/11/2026)</div>
+                <div class="card-desc">Cầu nối <code>Doanh thu → OPEX → EBITDA → Thuế ưu đãi &amp; MRA (4,5%) → CFADS → DSCR (80% nợ, 15 năm)</code>. Đã tính đủ CAPEX/OPEX BESS mở rộng (+12 tỷ/MW) và IDC trễ COD.</div>
               </div>
-              <span class="wow-badge"><span class="ms" style="font-size:14px;">tune</span>6.610 tỷ Stress-Test</span>
+              <span class="wow-badge"><span class="ms" style="font-size:14px;">tune</span>Project Finance</span>
             </div>
             <div class="chip-row" id="pipePresetChips" style="margin-bottom:14px;">
               <span class="chip-group-label">Kịch bản nhanh</span>
-              <button type="button" class="chip selected" data-pipe-preset="base"><span class="ms">check</span>Cơ sở Hậu FIT + BESS 20%</button>
-              <button type="button" class="chip" data-pipe-preset="stress">Stress Test (Giá 1.280 · Lãi 11% · Cắt giảm 18% · Trễ 6T)</button>
-              <button type="button" class="chip" data-pipe-preset="dppa">Tối ưu DPPA (Giá 1.680 · BESS 35% · Đúng hạn)</button>
+              <button type="button" class="chip selected" data-pipe-preset="base"><span class="ms">check</span>Cơ sở · 100% trần BCT 11/2026 (DSCR 1,24x)</button>
+              <button type="button" class="chip" data-pipe-preset="stress">Bất lợi · 92% trần · Lãi 10,5% · Nghẽn 16% · Trễ 6T (0,88x)</button>
+              <button type="button" class="chip" data-pipe-preset="dppa">DPPA + BESS mở rộng 15 MW / 30 MWh (1,33x)</button>
             </div>
             <div class="sim-grid">
               <div class="sim-control">
-                <div class="sim-control-head"><span>Giá PPA / DPPA Hậu FIT</span><span class="sim-val" id="pipePpaVal">1.480 đ/kWh</span></div>
-                <input type="range" class="sim-slider" id="pipePpa" min="1150" max="1850" step="10" value="1480" />
-                <div class="sim-hint">Thấp hơn FIT 2021 (~2.125 đ/kWh)</div>
+                <div class="sim-control-head"><span>% Khung giá trần BCT 11/2026 / DPPA</span><span class="sim-val" id="pipePpaVal">100% (1.585 đ/kWh)</span></div>
+                <input type="range" class="sim-slider" id="pipePpa" min="85" max="115" step="1" value="100" />
+                <div class="sim-hint">Gió 1.893,61 · ĐMT 1.293,17 · ĐMT+BESS 1.469,90 đ/kWh (chưa VAT)</div>
               </div>
               <div class="sim-control">
-                <div class="sim-control-head"><span>Lãi suất vay (80% = 5.288 tỷ)</span><span class="sim-val" id="pipeRateVal">9,00%</span></div>
-                <input type="range" class="sim-slider" id="pipeRate" min="7.0" max="12.5" step="0.25" value="9.0" />
-                <div class="sim-hint">Trả nợ đều trong 12 năm</div>
+                <div class="sim-control-head"><span>Lãi suất vay dự án (80% nợ, 15 năm)</span><span class="sim-val" id="pipeRateVal">8,25%</span></div>
+                <input type="range" class="sim-slider" id="pipeRate" min="7.0" max="12.0" step="0.25" value="8.25" />
+                <div class="sim-hint">Trả nợ gốc + lãi đều hàng năm (PMT 15 năm)</div>
               </div>
               <div class="sim-control">
-                <div class="sim-control-head"><span>Cắt giảm lưới khu vực Ia Le</span><span class="sim-val" id="pipeCurtVal">10,0%</span></div>
-                <input type="range" class="sim-slider" id="pipeCurt" min="0" max="25" step="0.5" value="10.0" />
-                <div class="sim-hint">Áp lực >5.500 MW nguồn tại Gia Lai</div>
+                <div class="sim-control-head"><span>Cắt giảm lưới khu vực Ia Le</span><span class="sim-val" id="pipeCurtVal">6,0%</span></div>
+                <input type="range" class="sim-slider" id="pipeCurt" min="0" max="25" step="0.5" value="6.0" />
+                <div class="sim-hint">Áp lực &gt;5.500 MW nguồn quy hoạch tại Gia Lai</div>
               </div>
               <div class="sim-control">
-                <div class="sim-control-head"><span>BESS Nhơn Hòa 1A thu hồi</span><span class="sim-val" id="pipeBessVal">20%</span></div>
-                <input type="range" class="sim-slider" id="pipeBess" min="0" max="45" step="5" value="20" />
-                <div class="sim-hint">% cắt giảm tích pin phát bù (RTE 86%)</div>
+                <div class="sim-control-head"><span>Lắp thêm BESS mở rộng (LFP 2 giờ)</span><span class="sim-val" id="pipeBessVal">+0 MW (0 MWh · +0 tỷ)</span></div>
+                <input type="range" class="sim-slider" id="pipeBess" min="0" max="30" step="5" value="0" />
+                <div class="sim-hint">Ngoài ~5 MW/10 MWh có sẵn của NH1A; cộng +12 tỷ CAPEX/MW &amp; 1,5% OPEX/năm</div>
               </div>
               <div class="sim-control">
                 <div class="sim-control-head"><span>Trễ tiến độ COD</span><span class="sim-val" id="pipeDelayVal">0 tháng</span></div>
                 <input type="range" class="sim-slider" id="pipeDelay" min="0" max="12" step="1" value="0" />
-                <div class="sim-hint">Mất EBITDA + đội lãi vay thi công</div>
+                <div class="sim-hint">Vốn hóa lãi vay xây dựng (IDC) vào tổng CAPEX &amp; dư nợ vay</div>
               </div>
             </div>
-            <div class="kpi-grid" id="pipeSimOutput" style="margin-bottom:0;"></div>
+            <div class="kpi-grid" id="pipeSimOutput" style="margin-bottom:6px;"></div>
+            <div class="sim-hint"><strong>Lưu ý mô hình:</strong> Lắp thêm +15 MW BESS (+180 tỷ CAPEX) nếu giữ nguyên 100% trần BCT không có DPPA sẽ làm DSCR giảm nhẹ (1,24x → 1,22x) do nghĩa vụ trả nợ tăng nhanh hơn doanh thu cứu được — BESS chỉ phát huy tối đa khi đi kèm DPPA hoặc chênh lệch giá giờ cao điểm.</div>
           </div>
 
           <div class="card">
@@ -2299,17 +2330,6 @@
     </div>
   </aside>
 
-  <!-- 1-CLICK A4 PDF EXECUTIVE BRIEFING MODAL -->
-  <div class="brief-modal" id="execBriefModal" role="dialog" aria-label="Bản tóm tắt điều hành khổ A4">
-    <div class="brief-wrap">
-      <div class="brief-actions">
-        <button type="button" class="m3-btn" id="printBriefBtn"><span class="ms" style="font-size:16px;">print</span>In / Lưu PDF khổ A4</button>
-        <button type="button" class="m3-btn-outline" id="closeBriefBtn" style="background:#fff;color:#182224;"><span class="ms" style="font-size:16px;">close</span>Đóng</button>
-      </div>
-      <div class="brief-sheet" id="execBriefContent"></div>
-    </div>
-  </div>
-
   <div class="snackbar" id="snackbar"></div>
   <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
     <img id="lightboxImg" src="" alt="" />
@@ -2410,7 +2430,13 @@
       document.getElementById('backToTools').hidden = !isDetail;
       const step = story.chapters.findIndex(c => c[0] === tabId);
       document.getElementById('storyProgress').innerHTML = step < 0 ? '' : story.chapters.slice(1).map((c, i) => `<i class="${i < step ? 'on' : ''}"></i>`).join('');
-      if (tabId === 'ch1' && window.EMI_WOW) window.EMI_WOW.refreshMap();
+      if (tabId === 'ch1' || tabId === 'overview') {
+        const mapEl = document.getElementById('emiAssetMap');
+        const mapCard = mapEl && mapEl.closest('.card');
+        const slot = document.getElementById(tabId === 'ch1' ? 'storyMapSlot' : 'overviewMapSlot');
+        if (mapCard && slot && mapCard.parentElement !== slot) slot.append(mapCard);
+        if (window.EMI_WOW) window.EMI_WOW.refreshMap();
+      }
       if (location.hash !== `#${tabId}`) history.pushState(null, '', `#${tabId}`);
       window.scrollTo({ top: 0 });
     }

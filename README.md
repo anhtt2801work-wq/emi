@@ -12,22 +12,22 @@ Bài làm cho vị trí **Thực tập sinh Chuyển đổi số và AI (TRANS-0
 | Phần | Kết quả | Xem ở đâu |
 |---|---|---|
 | **1. Làm sạch bảng Excel** (mục 7 của JD) | 8.794 dòng thô còn 8.674 dòng sạch, ghi lại 186 lỗi, không tự điền ô trống. Nếu bỏ qua bước này, tổng sản lượng bị thổi phồng 188%. | [`data/clean/nhon_hoa_wind_ops_clean.xlsx`](data/clean/nhon_hoa_wind_ops_clean.xlsx) |
-| **2. Kiểm tra AI thật** | 21 câu hỏi, 2 mô hình Gemini, chấm bằng SQL. Mô hình nhẹ đúng 33/63, mô hình thứ hai đúng 14/19. | [`reports/ai_benchmark/`](reports/ai_benchmark/) |
-| **3. Theo dõi 5 dự án mới của EMI** | AI trích 79 dữ kiện từ 5 bài báo, đúng 78. Tìm ra 5 chỗ các báo nói khác nhau. | [`data/projects/emi_new_projects_tracker.xlsx`](data/projects/emi_new_projects_tracker.xlsx) |
+| **2. Kiểm tra AI thật** | 21 câu hỏi, 2 mô hình Gemini, chấm bằng SQL. Trên **19 câu chung**: `flash-lite` đúng **30/57 (52,6%)** (tổng 33/63), `flash-preview` đúng **14/19 (73,7%)**; cả hai từ chối đúng ở `L2, L3` sau mốc cắt. | [`reports/ai_benchmark/`](reports/ai_benchmark/) |
+| **3. Theo dõi 5 dự án mới của EMI** | AI trích 79 dữ kiện từ 5 bài báo, đúng 78; đối chiếu **QĐ gốc Gia Lai (NH1A, mốc 12T)** & SPV Nhơn Hòa Thịnh Vượng (`25%–40%–35%`, `27,3 ha`). | [`data/projects/emi_new_projects_tracker.xlsx`](data/projects/emi_new_projects_tracker.xlsx) |
 
 ## Phần mở rộng
 
-- **Case study 377 MW:** [`reports/02_emi_2026_2028_strategic_case_study.md`](reports/02_emi_2026_2028_strategic_case_study.md), kèm tab tương tác trên web.
-- **Bộ 4 biểu mẫu Excel:** [`docs/templates/EMI_TRANS06_Standard_Templates.xlsx`](docs/templates/EMI_TRANS06_Standard_Templates.xlsx).
-- **Bảng điều khiển mở rộng:** SQL chạy trong trình duyệt, đường cong công suất V150, điện mặt trời áp mái 5 MWp và sơ đồ BPMN 4 làn, dựng bằng [`src/build_enterprise_data.py`](src/build_enterprise_data.py).
+- **Case study 377 MW & Project Finance QĐ 2945/2946:** [`reports/02_emi_2026_2028_strategic_case_study.md`](reports/02_emi_2026_2028_strategic_case_study.md) — mô hình CFADS/DSCR 15 năm theo khung giá Miền Trung 05/11/2026 (`Cơ sở 1,24x · Bất lợi 0,88x · DPPA+BESS 1,33x`).
+- **Bộ 4 biểu mẫu Excel có công thức động:** [`docs/templates/EMI_TRANS06_Standard_Templates.xlsx`](docs/templates/EMI_TRANS06_Standard_Templates.xlsx) (`BM04` đạt `100% ≥ 90%`).
+- **Bảng điều khiển mở rộng:** 4 widget kiểm chứng nhanh ngay trong 6 chương kể chuyện + 8 công cụ phụ lục (SQL chỉ đọc trong trình duyệt, đường cong V150, ĐMT áp mái 5 MWp, BPMN 4 làn), dựng bằng [`src/build_enterprise_data.py`](src/build_enterprise_data.py).
 
 ## Dữ liệu nào là thật?
 
 - **Giả lập:** toàn bộ số liệu vận hành tua-bin. Quy mô được chỉnh theo số công khai trên [emi.com.vn](https://emi.com.vn) (100 MW, khoảng 332.000 MWh/năm). Các "phát hiện" vận hành được cài sẵn khi sinh dữ liệu, nên chỉ minh họa phương pháp.
-- **Thật:** câu trả lời của AI, và dữ kiện về dự án mới lấy từ báo chí có dẫn nguồn.
+- **Thật:** câu trả lời nguyên văn của AI; dữ kiện dự án từ báo chí, văn bản QĐ gốc tỉnh Gia Lai (`gialai.dcs.vn`) và khung giá BCT (`QĐ 2945 & 2946/QĐ-BCT`, 05/11/2026).
 - **Không dùng:** SCADA, dữ liệu nội bộ, dữ liệu cá nhân hoặc tài khoản của EMI.
 
-Đây là dự án cá nhân, không phải sản phẩm chính thức của EMI. Mã nguồn được viết với sự hỗ trợ của AI (Claude Code).
+**Phân vai thực hiện:** Trần Tuấn Anh trực tiếp đặt khung bài toán, đọc tay 79 nhãn chuẩn (`gold_labels.csv`), tra cứu văn bản QĐ gốc Gia Lai & khung giá BCT 11/2026, thiết kế mô hình Project Finance CFADS/DSCR, 7 quy tắc kiểm toán và câu SQL chấm điểm. Công cụ AI hỗ trợ dựng giao diện web và mã phụ trợ theo thiết kế đã duyệt. Đây là dự án cá nhân, không phải sản phẩm chính thức của EMI.
 
 ## Chạy lại
 

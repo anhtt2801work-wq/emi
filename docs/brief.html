@@ -1,42 +1,47 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trần Tuấn Anh · Bài làm TRANS-06</title>
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trần Tuấn Anh · Hồ sơ TRANS-06 EMI</title>
 <style>
-@page{size:A4;margin:0}*{box-sizing:border-box;margin:0}body{font:12.2px/1.45 "Roboto","Noto Sans","DejaVu Sans",sans-serif;color:#16292b;background:#fff}
-main{max-width:210mm;margin:auto;padding:12mm 14mm}h1{font-size:23px;color:#0b3b3c;line-height:1.2}h2{font-size:14.5px;color:#0b3b3c;margin:13px 0 4px}
-.sub{color:#47605f;margin-top:3px}header{border-bottom:2px solid #0d9488;padding-bottom:9px}table{width:100%;border-collapse:collapse;margin-top:5px}
-th,td{text-align:left;padding:4px 7px;border-bottom:1px solid #d5e0df;vertical-align:top}th{background:#eaf4f2;color:#0b3b3c}ul{padding-left:17px}li{margin:2px 0}
-.n{font-weight:700;white-space:nowrap}a{color:#0b7a70}footer{margin-top:11px;padding-top:7px;border-top:1px solid #d5e0df;color:#47605f;font-size:11px}
-@media(max-width:600px){main{padding:18px}}
+@page{size:A4;margin:0}*{box-sizing:border-box;margin:0}body{font:10.5px/1.34 "Roboto","Noto Sans","DejaVu Sans",sans-serif;color:#16292b;background:#fff}
+main{max-width:210mm;margin:auto;padding:8.5mm 12mm}h1{font-size:19.5px;color:#0b3b3c;line-height:1.15}h2{font-size:12.2px;color:#0b3b3c;margin:8px 0 3px}
+.sub{color:#47605f;margin-top:2px}.bridge{background:#f1f7f6;border-left:3px solid #0d9488;padding:5px 8px;margin-top:5px;font-size:10px;color:#274244}
+header{border-bottom:2px solid #0d9488;padding-bottom:6px}table{width:100%;border-collapse:collapse;margin-top:3px}
+th,td{text-align:left;padding:2.8px 5px;border-bottom:1px solid #d5e0df;vertical-align:top}th{background:#eaf4f2;color:#0b3b3c}ul{padding-left:15px}li{margin:1px 0}
+.n{font-weight:700;white-space:nowrap}a{color:#0b7a70}footer{margin-top:7px;padding-top:5px;border-top:1px solid #d5e0df;color:#47605f;font-size:9.6px}
+@media(max-width:600px){main{padding:16px}}
 </style></head><body><main>
-<header><h1>Trần Tuấn Anh</h1>
-<p class="sub"><strong>Bài làm ứng tuyển TRANS-06, Thực tập sinh Chuyển đổi số và AI, EMI</strong><br>Sinh viên năm cuối song ngành Quản trị kinh doanh quốc tế và Phân tích đầu tư tài chính, Đại học Ngoại thương. Thực tập Analytics Translator tại Khối Dữ liệu và AI, VietinBank (4–6/2026). Vô địch toàn cầu Social Business Creation 2024, HEC Montréal. Chứng chỉ Microsoft về Power BI, SQL và Azure.</p></header>
+<header>
+  <h1>Trần Tuấn Anh — Analytics &amp; Finance Translator</h1>
+  <p class="sub"><strong>Hồ sơ ứng tuyển TRANS-06 · Thực tập sinh Chuyển đổi số và AI · CTCP Đầu tư EMI</strong><br>
+  Sinh viên năm cuối song ngành Quản trị kinh doanh quốc tế &amp; Phân tích đầu tư tài chính (ĐH Ngoại thương — FTU). Thực tập Khối Dữ liệu &amp; AI <strong>VietinBank</strong> (4–6/2026) &amp; Tín dụng <strong>VPBank</strong> (6–8/2026). Bài nghiên cứu <strong>ICTA 2026</strong> · Vô địch toàn cầu <strong>SBC 2024</strong> (HEC Montréal) · Microsoft Power BI, SQL, Azure.</p>
+  <p class="bridge"><strong>Cầu nối sang EMI:</strong> Khi danh mục mở rộng 3,6× (105 → 377 MW · ~6.610 tỷ CAPEX · ~80% nợ vay đa SPV), kinh nghiệm dịch nghiệp vụ sang dữ liệu/AI và rà soát hồ sơ tín dụng hỗ trợ trực tiếp việc chuẩn hóa dữ liệu liên phòng, kiểm chứng AI và kiểm soát dòng tiền trả nợ (CFADS/DSCR).</p>
+</header>
 
-<h2>1. Bài đánh giá JD mục 7: làm sạch Excel và 3 phát hiện (dữ liệu giả lập)</h2>
-<p>8.794 dòng thô còn 8.674 dòng sạch. 186 lỗi được ghi lại từng dòng; dòng thiếu được cách ly, không tự điền.</p>
+<h2>1. Kiểm toán Excel 7 quy tắc &amp; 3 phát hiện (JD mục 7 · dữ liệu giả lập)</h2>
+<p>8.794 dòng thô còn 8.674 dòng sạch; 186 lỗi được ghi nhận trong <code>Data_Audit_Log</code>, cách ly dòng thiếu (không tự điền). Biểu mẫu chuẩn <code>BM04</code> đạt 100% hoàn thành (≥ 90%).</p>
 <ul>
-<li><strong>Lỗi đơn vị nguy hiểm nhất.</strong> 18 dòng nhập kWh vào cột MWh, cùng dòng trùng, làm tổng sản lượng tăng từ 328.515 lên 945.921 MWh.</li>
-<li><strong>Cắt giảm lưới dồn vào mùa gió mạnh.</strong> Tháng 11 đến tháng 2 chiếm 75% lượng điện bị cắt giảm cả năm.</li>
-<li><strong>Hai tua-bin cần ưu tiên kiểm tra.</strong> NH2-T09 sẵn sàng 89,7% và NH1-T07 92,4%, trong khi mục tiêu là 97%.</li>
+  <li><strong>Lỗi đơn vị nghiêm trọng:</strong> 18 dòng nhập kWh vào cột MWh cùng dòng trùng làm tổng sản lượng đội từ 328.515 lên 945.921 MWh (+187,9%).</li>
+  <li><strong>Cắt giảm lưới theo mùa:</strong> Tháng 11–02 chiếm 75,3% lượng điện bị cắt giảm cả năm.</li>
+  <li><strong>Hai tua-bin tụt chuẩn 97%:</strong> NH2-T09 sẵn sàng 89,7% và NH1-T07 đạt 92,4% (lưu ý: các xu hướng trên được cài sẵn để minh họa phương pháp, không phản ánh nhà máy thật).</li>
 </ul>
-<p>Xu hướng vận hành được cài sẵn trong dữ liệu giả lập, nên đây là minh họa phương pháp, không phải nhận định về nhà máy của EMI.</p>
 
-<h2>2. Bài đánh giá JD mục 7: dùng AI mà vẫn kiểm chứng</h2>
-<p>Hai mô hình Gemini trả lời 21 câu hỏi, kết quả được chấm bằng SQL. Mô hình nhẹ đúng 33/63 lượt, mô hình thứ hai đúng 14/19 lượt.</p>
-<table><tr><th>AI đã làm gì</th><th>Cách kiểm soát đề xuất</th></tr>
-<tr><td>Mô hình nhẹ cộng 40 số sai cả 3 lần, kèm lời giải thích nghe hợp lý</td><td>AI viết câu lệnh, SQL hoặc Excel tính số</td></tr>
-<tr><td>Mô hình nhẹ trả 65 MWh cho một ô trống dù được phép nói "không biết"</td><td>Cách ly dòng thiếu, chuyển người đối chiếu công tơ</td></tr>
-<tr><td>Cả hai đoán sai nhãn dữ liệu khi viết SQL về tổn thất bảo trì</td><td>Gửi kèm từ điển dữ liệu: câu này đúng ở mọi lượt chạy lại</td></tr></table>
+<h2>2. Thực nghiệm AI thật vs. SQL (so sánh công bằng trên 19 câu chung)</h2>
+<p>Chấm bằng SQL/Python từ dữ liệu gốc và giữ nguyên văn câu trả lời: trên <strong>19 câu chung</strong>, <code>gemini-3.5-flash-lite</code> đúng <strong>30/57 (52,6%)</strong> (tổng 21 câu: 33/63), còn <code>gemini-3-flash-preview</code> đúng <strong>14/19 (73,7%)</strong>. Hai câu pháp lý sau mốc cắt (L2, L3 — NĐ 57/2025 &amp; 243/2026) được cả hai từ chối trả lời (null) thay vì bịa số hiệu.</p>
+<table><tr><th>Lỗi thực tế ghi nhận</th><th>Biện pháp kiểm soát đề xuất</th></tr>
+<tr><td>T1: mô hình nhẹ cộng 40 số sai cả 3 lần kèm giải thích trôi chảy</td><td>AI viết câu lệnh, SQL hoặc Excel tính toán</td></tr>
+<tr><td>K1: tự bịa 65 MWh vào một ô trống dù được phép nói "không biết"</td><td>Cách ly dòng thiếu, chuyển chuyên viên đối chiếu công tơ</td></tr>
+<tr><td>S6→D6 (0/4 → 4/4) nhưng D1 vẫn sai công thức mẫu số (0/3)</td><td>Luôn gửi kèm từ điển dữ liệu; chuyên viên duyệt logic công thức</td></tr></table>
 
-<h2>3. Đề tài nhỏ: theo dõi 5 dự án mới của EMI tại Gia Lai</h2>
-<p>AI trích 79 dữ kiện từ 5 bài báo, đúng 78. Mỗi dữ kiện phải có câu trích nguyên văn chứa đúng con số thì mới được nhận. Bảng theo dõi chỉ ra chỗ cần đối chiếu với văn bản gốc:</p>
-<table><tr><th>Chỉ tiêu</th><th>Các báo nêu</th></tr>
-<tr><td>Ngày vận hành</td><td class="n">12/2027 · 02/2028 · 08/2028</td></tr>
-<tr><td>Khởi công</td><td class="n">09/2026 · 11/2026</td></tr>
-<tr><td>Số dự án và tổng vốn</td><td><span class="n">4 dự án, hơn 4.900 tỷ · 5 dự án, hơn 6.600 tỷ</span> (chênh do tính thêm Điện gió Nhơn Hòa 4, cùng liên danh)</td></tr>
-<tr><td>Vốn điều lệ CTCP Năng lượng Nhơn Hòa 2</td><td class="n">hơn 748 tỷ · hơn 7.478 tỷ</td></tr></table>
+<h2>3. Theo dõi 5 dự án mới (272 MW) &amp; Project Finance theo QĐ 2945 / 2946/QĐ-BCT</h2>
+<p>AI trích 79 dữ kiện từ 5 bài báo (đúng 78; chặn 3 dòng sai định dạng; gắn cờ lỗi gán 135 ha của NH2 cho cả cụm). Kết hợp tra cứu <strong>văn bản QĐ gốc tỉnh Gia Lai</strong> (<a href="https://gialai.dcs.vn/DocFile/Document/file_17751993761.pdf">gialai.dcs.vn</a>, ĐMT Nhơn Hòa 1A) và khung giá phát điện BCT ngày 05/11/2026:</p>
+<table><tr><th>Hạng mục xác minh / Mô hình</th><th>Kết quả &amp; nguồn kiểm chứng</th></tr>
+<tr><td>SPV Nhơn Hòa Thịnh Vượng (NH4: 27,3 ha)</td><td class="n">340 tỷ: EMI 25% (85 tỷ) · NH1 40% (136 tỷ) · NH2 35% (119 tỷ)</td></tr>
+<tr><td>Điều khoản rà soát 12 tháng</td><td>Xác thực trong QĐ gốc Gia Lai (NH1A); 4 dự án còn lại cần thu thập QĐ gốc tương ứng</td></tr>
+<tr><td>Mâu thuẫn báo chí cần văn bản gốc</td><td>COD (12/2027 · 02/2028 · 08/2028); vốn điều lệ NH2 (748 vs. 7.478 tỷ)</td></tr>
+<tr><td>Project Finance 272 MW (nợ 80%, 15 năm)<br><em>QĐ 2945 gió 1.893,61 · QĐ 2946 ĐMT 1.293,17 / BESS 1.469,90 đ/kWh</em></td><td><strong>Cơ sở (100% trần): DSCR 1,24x</strong> (CFADS 777,2 / ADS 627,3 tỷ) · <strong>Bất lợi (nghẽn 16%, trễ 6T): 0,88x</strong> · <strong>DPPA +15 MW BESS (+180 tỷ CAPEX): 1,33x</strong></td></tr></table>
 
-<h2>4. Đề xuất cho 90 ngày đầu</h2>
+<h2>4. Phân vai Con người – AI &amp; Đề xuất 90 ngày đầu</h2>
+<p><strong>Người thực hiện làm chủ:</strong> khung bài toán, 79 nhãn chuẩn, tra QĐ gốc Gia Lai &amp; BCT 11/2026, mô hình CFADS/DSCR, 7 luật kiểm toán &amp; SQL chấm điểm. <strong>AI hỗ trợ:</strong> dựng giao diện web và mã phụ trợ theo thiết kế đã duyệt.</p>
 <table><tr><th>30 ngày</th><th>60 ngày</th><th>90 ngày</th></tr>
-<tr><td>Học quy tắc bảo mật và AI. Lập từ điển dữ liệu cho một báo cáo đang dùng.</td><td>Thử bảng theo dõi trên một bộ hồ sơ dự án được cấp quyền, chuyên viên duyệt từng chỗ gắn cờ.</td><td>Báo cáo thời gian tiết kiệm, tỷ lệ lỗi, giới hạn, và đề xuất dừng, sửa hoặc mở rộng.</td></tr></table>
+<tr><td>Học quy định bảo mật, lập từ điển dữ liệu cho một báo cáo dự án đang dùng và đo thời gian nền.</td><td>Thử bảng theo dõi trên hồ sơ được cấp quyền; chuyên viên duyệt chỗ gắn cờ; ghi nhận đủ lỗi AI.</td><td>So thời gian &amp; tỷ lệ lỗi trước–sau; bàn giao hướng dẫn; đề xuất dừng, sửa hoặc mở rộng.</td></tr></table>
 
-<footer>Xem trực tiếp: <a href="https://anhtt2801work-wq.github.io/emi/">anhtt2801work-wq.github.io/emi</a> · Đối chiếu từng yêu cầu JD: <a href="https://anhtt2801work-wq.github.io/emi/#ch5">chương Năng lực</a> · Mã nguồn: <a href="https://github.com/anhtt2801work-wq/emi">github.com/anhtt2801work-wq/emi</a><br>Tra cứu và chạy AI ngày 31/12/2026. Không dùng dữ liệu nội bộ của EMI. Mã nguồn viết với sự hỗ trợ của AI (Claude Code).</footer>
+<footer>Trực tuyến (có widget kiểm chứng nhanh): <a href="https://anhtt2801work-wq.github.io/emi/">anhtt2801work-wq.github.io/emi</a> · Đối chiếu JD: <a href="https://anhtt2801work-wq.github.io/emi/#ch5">#ch5</a> · Mã nguồn: <a href="https://github.com/anhtt2801work-wq/emi">github.com/anhtt2801work-wq/emi</a><br>Cập nhật 02/01/2027. Không sử dụng dữ liệu nội bộ hay SCADA của EMI. Thông số tài chính 272 MW là mô hình giả định dựa trên khung giá công khai.</footer>
 </main></body></html>

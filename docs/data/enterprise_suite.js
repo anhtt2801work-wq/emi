@@ -671,7 +671,17 @@
 
     if (dlXlsxBtn) {
       dlXlsxBtn.addEventListener('click', () => {
-        // Generate fresh 4-sheet workbook client-side via SheetJS if available (works offline too!)
+        if (location.protocol === 'http:' || location.protocol === 'https:') {
+          const a = document.createElement('a');
+          a.href = './templates/EMI_TRANS06_Standard_Templates.xlsx';
+          a.download = 'EMI_TRANS06_Standard_Templates.xlsx';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          if (window.showToast) window.showToast('Đang tải file Excel 4 biểu mẫu chuẩn có công thức sống (.xlsx)...');
+          return;
+        }
+        // Fallback when opened directly via file://
         if (typeof window.XLSX !== 'undefined') {
           const wb = XLSX.utils.book_new();
           ent.templates.forEach((t) => {
@@ -1051,7 +1061,6 @@
       initSqlConsole();
       initTemplatesHub();
       initCapstoneTab();
-      initExecBriefing();
     },
     refreshTheme() {
       renderSolarSection();
